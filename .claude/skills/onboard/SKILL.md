@@ -1,71 +1,73 @@
 ---
 name: onboard
-description: "Generates a contextual onboarding document for a new contributor or agent joining the project. Summarizes project state, architecture, conventions, and current priorities relevant to the specified role or area."
-argument-hint: "[role|area]"
+description: "通过生成代码库、架构和当前项目状态的个性化演练来帮助新开发者（或重新加入的开发者）入职。"
+argument-hint: "[role: programmer | designer | artist | general]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write
+allowed-tools: Read, Glob, Grep
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the CLAUDE.md** for project overview and standards.
+1. **识别角色**。如果未提供，默认为 `general`（通用）。角色决定了重点：
+   - `programmer`: 架构、编码标准、技术栈、构建流程。
+   - `designer`: 游戏概念、GDD 结构、平衡数据位置、当前正在设计的系统。
+   - `artist`: 资产管线、命名约定、着色器位置、技术美术约束。
+   - `general`: 整体项目状态、高级别架构、沟通协议。
 
-2. **Read the relevant agent definition** from `.claude/agents/` if a specific
-   role is specified.
+2. **收集上下文**：
+   - 读取主 `README.md` 和 `CLAUDE.md`。
+   - 读取 `design/gdd/game-concept.md` 和 `design/gdd/systems-index.md`。
+   - 扫描 `docs/architecture/`（如果是程序员）。
+   - 检查 `production/stage.txt` 或推断当前阶段。
 
-3. **Scan the codebase** for the relevant area:
-   - For programmers: scan `src/` for architecture, patterns, key files
-   - For designers: scan `design/` for existing design documents
-   - For narrative: scan `design/narrative/` for world-building and story docs
-   - For QA: scan `tests/` for existing test coverage
-   - For production: scan `production/` for current sprint and milestone
-
-4. **Read recent changes** (git log if available) to understand current momentum.
-
-5. **Generate the onboarding document**:
+3. **生成入职演练**：
 
 ```markdown
-# Onboarding: [Role/Area]
+# 欢迎来到 [项目名称] 入职指南 ([角色])
 
-## Project Summary
-[2-3 sentence summary of what this game is and its current state]
+## 1. 游戏简介
+**电梯演讲**: [来自 game-concept.md 的核心幻想和概念]
+**核心支柱**:
+- [支柱 1]
+- [支柱 2]
+- [支柱 3]
 
-## Your Role
-[What this role does on this project, key responsibilities, who you report to]
+## 2. 当前项目状态
+**阶段**: [概念 / 制作 / 打磨等]
+**最新里程碑**: [我们目前正在努力实现的目标]
+**近期重点**: [根据最近的冲刺或提交，团队正在处理的事情]
 
-## Project Architecture
-[Relevant architectural overview for this role]
+## 3. [角色] 关注点导航
 
-### Key Directories
-| Directory | Contents | Your Interaction |
-|-----------|----------|-----------------|
+### 关键目录
+[针对角色的相关文件夹列表及其内容说明]
+- `src/` (或特定于角色的相关目录) — [说明]
+- `design/gdd/` — [说明]
+- `assets/` — [说明]
 
-### Key Files
-| File | Purpose | Read Priority |
-|------|---------|--------------|
+### [角色] 的核心文档
+[必读文档列表及其内容说明]
+- [文件 1] — 为什么重要
+- [文件 2] — 为什么重要
 
-## Current Standards and Conventions
-[Summary of conventions relevant to this role from CLAUDE.md and agent definition]
+## 4. 标准和工作流
 
-## Current State of Your Area
-[What has been built, what is in progress, what is planned next]
+### [针对角色的] 标准
+[总结 CLAUDE.md 或特定规则文件中的相关标准。例如，程序员的编码标准，设计师的 GDD 标准。]
 
-## Current Sprint Context
-[What the team is working on now and what is expected of this role]
+### 你的工作流
+[描述典型的任务是如何完成的。例如：获取问题 -> 签出分支 -> 实现 -> 审查 -> 合并。]
 
-## Key Dependencies
-[What other roles/systems this role interacts with most]
+## 5. 立即行动
+这里有几件你可以做的事情来熟悉项目：
+1. **[行动 1]**: [针对角色的可操作建议，例如，"阅读战斗系统 GDD"，"构建并运行项目"，或"查看主菜单资产。"]
+2. **[行动 2]**: [另一条建议]
 
-## Common Pitfalls
-[Things that trip up new contributors in this area]
-
-## First Tasks
-[Suggested first tasks to get oriented and productive]
-
-1. [Read these documents first]
-2. [Review this code/content]
-3. [Start with this small task]
-
-## Questions to Ask
-[Questions the new contributor should ask to get fully oriented]
+## 6. 工具和智能体支持
+在本项目中，作为 [角色]，以下是可以帮助你的关键 Claude 工具：
+- `[技能名称 1]`: [如何使用它]
+- `[技能名称 2]`: [如何使用它]
 ```
+
+4. **交互式演练（可选）**：
+   在呈现摘要后，询问用户是否希望深入了解任何特定领域（例如，“你想让我带你过一遍核心游戏循环代码，还是解释资产导入管线？”）。根据用户的选择使用 `Read` 和 `Glob` 提供特定的代码或文档演练。

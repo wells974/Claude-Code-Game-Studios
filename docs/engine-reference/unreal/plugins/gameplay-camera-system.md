@@ -1,321 +1,68 @@
-# Unreal Engine 5.7 — Gameplay Camera System
+# 玩法摄像机系统 (Gameplay Camera System)
 
-**Last verified:** 2026-02-13
-**Status:** ⚠️ Experimental (introduced in UE 5.5)
-**Plugin:** `GameplayCameras` (built-in, enable in Plugins)
+**最后验证日期:** 2026-02-13
 
----
+## 概述
+在 UE 5.5 中引入并在此后不断改进，**Gameplay Camera System (玩法摄像机系统)** 是用于创建动态、行为驱动型摄像机的现代方式。
 
-## Overview
+它旨在取代传统的 `PlayerCameraManager` 和旧有的组件驱动方法。
 
-**Gameplay Camera System** is a modular camera management framework introduced in UE 5.5.
-It replaces traditional camera setups with a flexible, node-based system that handles
-camera modes, blending, and context-aware camera behavior.
+## 核心概念
 
-**Use Gameplay Cameras for:**
-- Dynamic camera behavior (3rd person, aiming, vehicles, cinematic)
-- Context-aware camera switching (combat, exploration, dialogue)
-- Smooth camera blending between modes
-- Procedural camera motion (camera shake, lag, offset)
+### 1. 摄像机模式 (Camera Modes)
+定义摄像机在特定情况下的行为（例如，“探索”、“战斗”、“瞄准”）。
+- 你不再需要编写复杂的 C++ 逻辑来在跟随摄像机和越肩摄像机之间进行插值(interpolate)。
+- 你可以创建单独的摄像机模式资源并在它们之间混合(blend)。
 
-**⚠️ Warning:** This plugin is experimental in UE 5.5-5.7. Expect API changes in future versions.
+### 2. 摄像机节点图 (Camera Node Graph)
+摄像机模式使用类似蓝图或 Niagara 的基于节点的图表来构建。
+- **驱动器 (Drivers):** 控制摄像机应该看什么（例如，跟随角色）。
+- **修饰器 (Modifiers):** 调整结果（例如，添加屏幕抖动，根据速度调整 FOV）。
+- **混合器 (Blenders):** 组合多个摄像机模式（例如，当按下瞄准键时，平滑过渡到“瞄准”模式）。
 
----
+### 3. 摄像机组件 (Camera Component)
+- 新系统使用 `UGameplayCameraComponent`，而不是标准的 `UCameraComponent`。
+- 它管理当前处于活动状态的摄像机模式和混合状态。
 
-## Core Concepts
+## 现代工作流 (UE 5.7)
 
-### 1. **Camera Rig**
-- Defines camera configuration (position, rotation, FOV, etc.)
-- Modular node graph (similar to Material Editor)
+### 1. 启用插件
+必须启用 `Gameplay Camera` 插件。
 
-### 2. **Camera Director**
-- Manages which camera rig is active
-- Handles blending between camera rigs
+### 2. 创建摄像机模式
+1. 在内容浏览器(Content Browser)中，创建一个新的 **Camera Mode (摄像机模式)** 资源。
+2. 打开它并使用节点图来定义其行为：
+   - 添加一个 **Follow (跟随)** 节点以跟踪目标。
+   - 添加一个 **Boom (摇臂)** 节点以保持距离并处理碰撞。
+   - 添加一个 **Look At (注视)** 节点（可选）以将摄像机聚焦在特定对象上。
 
-### 3. **Camera Nodes**
-- Building blocks for camera behavior:
-  - **Position Nodes**: Orbit, Follow, Fixed Position
-  - **Rotation Nodes**: Look At, Match Actor Rotation
-  - **Modifiers**: Camera Shake, Lag, Offset
-
----
-
-## Setup
-
-### 1. Enable Plugin
-
-`Edit > Plugins > Gameplay Cameras > Enabled > Restart`
-
-### 2. Add Camera Component
-
+### 3. C++ 示例：切换模式
 ```cpp
-#include "GameplayCameras/Public/GameplayCameraComponent.h"
+// AMyCharacter.cpp
+#include "GameplayCameraComponent.h"
 
-UCLASS()
-class AMyCharacter : public ACharacter {
-    GENERATED_BODY()
-
-public:
-    AMyCharacter() {
-        // Create camera component
-        CameraComponent = CreateDefaultSubobject<UGameplayCameraComponent>(TEXT("GameplayCamera"));
-        CameraComponent->SetupAttachment(RootComponent);
+void AMyCharacter::BeginAiming()
+{
+    if (GameplayCameraComponent)
+    {
+        // Pushing 模式会将其添加到堆栈中。
+        // 系统会自动处理从当前模式到新模式的混合。
+        GameplayCameraComponent->PushCameraMode(AimingCameraModeClass);
     }
+}
 
-protected:
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
-    TObjectPtr<UGameplayCameraComponent> CameraComponent;
-};
-```
-
----
-
-## Create Camera Rig
-
-### 1. Create Camera Rig Asset
-
-1. Content Browser > Gameplay > Gameplay Camera Rig
-2. Open Camera Rig Editor (node-based graph)
-
-### 2. Build Camera Rig (Example: Third Person)
-
-**Node Setup:**
-```
-Actor Position (Character)
-  ↓
-Orbit Node (Orbit around character)
-  ↓
-Offset Node (Shoulder offset)
-  ↓
-Look At Node (Look at character)
-  ↓
-Camera Output
-```
-
----
-
-## Camera Nodes
-
-### Position Nodes
-
-#### Orbit Node (Third Person)
-- Orbits around target actor
-- Configure:
-  - **Orbit Distance**: Distance from target (e.g., 300 units)
-  - **Pitch Range**: Min/Max pitch angles
-  - **Yaw Range**: Min/Max yaw angles
-
-#### Follow Node (Smooth Follow)
-- Follows target with lag
-- Configure:
-  - **Lag Speed**: How quickly camera catches up
-  - **Offset**: Fixed offset from target
-
-#### Fixed Position Node
-- Static camera position in world space
-
----
-
-### Rotation Nodes
-
-#### Look At Node
-- Points camera at target
-- Configure:
-  - **Target**: Actor or component to look at
-  - **Offset**: Look-at offset (e.g., aim at head instead of feet)
-
-#### Match Actor Rotation
-- Matches target actor's rotation
-- Useful for first-person or vehicle cameras
-
----
-
-### Modifier Nodes
-
-#### Camera Shake
-- Adds procedural shake (e.g., footsteps, explosions)
-- Configure:
-  - **Shake Pattern**: Perlin noise, sine wave, custom
-  - **Amplitude**: Shake strength
-
-#### Camera Lag
-- Smooth dampening of camera movement
-- Configure:
-  - **Lag Speed**: Damping factor (0 = instant, higher = more lag)
-
-#### Offset Node
-- Static offset from calculated position
-- Useful for shoulder camera offset
-
----
-
-## Camera Director (Switching Between Rigs)
-
-### Assign Camera Rig
-
-```cpp
-#include "GameplayCameras/Public/GameplayCameraComponent.h"
-
-void AMyCharacter::SetCameraMode(UGameplayCameraRig* NewRig) {
-    if (CameraComponent) {
-        CameraComponent->SetCameraRig(NewRig);
+void AMyCharacter::EndAiming()
+{
+    if (GameplayCameraComponent)
+    {
+        // 移除模式，退回到之前的模式
+        GameplayCameraComponent->PopCameraMode(AimingCameraModeClass);
     }
 }
 ```
 
-### Blend Between Camera Rigs
+## 何时使用它
 
-```cpp
-// Blend to aiming camera over 0.5 seconds
-CameraComponent->BlendToCameraRig(AimingCameraRig, 0.5f);
-```
-
----
-
-## Example: Third Person + Aiming
-
-### 1. Create Two Camera Rigs
-
-**Third Person Rig:**
-```
-Actor Position → Orbit (distance: 300) → Look At → Output
-```
-
-**Aiming Rig:**
-```
-Actor Position → Orbit (distance: 150) → Offset (shoulder) → Look At → Output
-```
-
-### 2. Switch on Aim
-
-```cpp
-UPROPERTY(EditAnywhere, Category = "Camera")
-TObjectPtr<UGameplayCameraRig> ThirdPersonRig;
-
-UPROPERTY(EditAnywhere, Category = "Camera")
-TObjectPtr<UGameplayCameraRig> AimingRig;
-
-void StartAiming() {
-    CameraComponent->BlendToCameraRig(AimingRig, 0.3f); // Blend over 0.3s
-}
-
-void StopAiming() {
-    CameraComponent->BlendToCameraRig(ThirdPersonRig, 0.3f);
-}
-```
-
----
-
-## Common Patterns
-
-### Over-the-Shoulder Camera
-
-```
-Actor Position
-  ↓
-Orbit Node (distance: 250, yaw offset: 30°)
-  ↓
-Offset Node (X: 0, Y: 50, Z: 50) // Shoulder offset
-  ↓
-Look At Node (target: Character head)
-  ↓
-Output
-```
-
----
-
-### Vehicle Camera
-
-```
-Vehicle Position
-  ↓
-Follow Node (lag: 0.2)
-  ↓
-Offset Node (behind vehicle: X: -400, Z: 150)
-  ↓
-Look At Node (target: Vehicle)
-  ↓
-Output
-```
-
----
-
-### First Person Camera
-
-```
-Character Head Socket
-  ↓
-Match Actor Rotation
-  ↓
-Output
-```
-
----
-
-## Camera Shake
-
-### Trigger Camera Shake
-
-```cpp
-#include "GameplayCameras/Public/GameplayCameraShake.h"
-
-void TriggerExplosionShake() {
-    if (APlayerController* PC = GetWorld()->GetFirstPlayerController()) {
-        if (UGameplayCameraComponent* CameraComp = PC->FindComponentByClass<UGameplayCameraComponent>()) {
-            CameraComp->PlayCameraShake(ExplosionShakeClass, 1.0f);
-        }
-    }
-}
-```
-
----
-
-## Performance Tips
-
-- Limit camera shake frequency (don't trigger every frame)
-- Use camera lag sparingly (expensive for high lag values)
-- Cache camera rig references (don't search every frame)
-
----
-
-## Debugging
-
-### Camera Debug Visualization
-
-```cpp
-// Console commands:
-// GameplayCameras.Debug 1 - Show active camera rig info
-// showdebug camera - Show camera debug info
-```
-
----
-
-## Migration from Legacy Cameras
-
-### Old Spring Arm + Camera Component
-
-```cpp
-// ❌ OLD: Spring Arm Component
-USpringArmComponent* SpringArm;
-UCameraComponent* Camera;
-
-// ✅ NEW: Gameplay Camera Component
-UGameplayCameraComponent* CameraComponent;
-// Build orbit + look-at rig in Camera Rig asset
-```
-
----
-
-## Limitations (Experimental Status)
-
-- **API Instability**: Expect breaking changes in UE 5.8+
-- **Limited Documentation**: Official docs still evolving
-- **Blueprint Support**: Primarily C++ focused (Blueprint support improving)
-- **Production Risk**: Test thoroughly before shipping
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/gameplay-cameras-in-unreal-engine/
-- UE 5.5+ Release Notes
-- **Note:** This system is experimental. Always check latest official docs for API changes.
+- **应该使用:** 适用于大多数具有复杂摄像机需求（例如，探索、战斗、锁定、过场动画混合）的新 3D 游戏（第三人称、自上而下）。
+- **可能不需要:** 适用于不需要摄像机逻辑的简单 2D 游戏或纯第一人称游戏（简单的附加摄像机可能就足够了）。
+- **旧项目:** 如果一个项目已经严重依赖 `PlayerCameraManager`，请权衡迁移成本。对于新系统，强烈建议使用它。

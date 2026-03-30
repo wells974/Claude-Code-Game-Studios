@@ -1,130 +1,129 @@
-# Economy Model: [System Name]
+# 经济模型: [系统名称]
 
-*Created: [Date]*
-*Owner: economy-designer*
-*Status: [Draft / Balanced / Live]*
-
----
-
-## Overview
-
-[What resources, currencies, and exchange systems does this economy cover?
-What player behaviors does it incentivize?]
+*创建日期: [日期]*
+*所有者: economy-designer (经济设计师)*
+*状态: [草稿 (Draft) / 已平衡 (Balanced) / 上线 (Live)]*
 
 ---
 
-## Currencies
+## 概述 (Overview)
 
-| Currency | Type | Earn Rate | Sink Rate | Cap | Notes |
+[此经济模型涵盖了哪些资源、货币和交换系统？
+它激励了玩家的哪些行为？]
+
+---
+
+## 货币 (Currencies)
+
+| 货币 | 类型 | 获取率 (Earn Rate) | 消耗率 (Sink Rate) | 上限 (Cap) | 备注 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
-| [Gold] | Soft | [per hour] | [per hour] | [max or none] | [Primary transaction currency] |
-| [Gems] | Premium | [per day F2P] | [varies] | [max] | [Premium currency, purchasable] |
-| [XP] | Progression | [per action] | [level-up cost] | [none] | [Cannot be traded] |
+| [金币] | 软通货 | [每小时] | [每小时] | [最大值 或 无] | [主要交易货币] |
+| [宝石] | 优质通货 | [免费玩家每天] | [不同] | [最大值] | [优质货币，可购买] |
+| [经验值] | 进度 | [每次行动] | [升级成本] | [无] | [不可交易] |
 
-### Currency Rules
-- [Rule 1 — e.g., "Soft currency has no cap but inflation is controlled via sinks"]
-- [Rule 2 — e.g., "Premium currency cannot be converted back to real money"]
-- [Rule 3]
+### 货币规则 (Currency Rules)
+- [规则 1 — 例如，"软通货没有上限，但通过消耗点控制通货膨胀"]
+- [规则 2 — 例如，"优质通货不能兑换回真实货币"]
+- [规则 3]
 
 ---
 
-## Sources (Faucets)
+## 产出点 (Sources/Faucets)
 
-| Source | Currency | Amount | Frequency | Conditions |
+| 产出点 | 货币 | 数量 | 频率 | 条件 |
 | ---- | ---- | ---- | ---- | ---- |
-| [Quest completion] | Gold | [50-200] | [per quest] | [Scales with quest difficulty] |
-| [Enemy drops] | Gold | [1-10] | [per kill] | [Modified by luck stat] |
-| [Daily login] | Gems | [5] | [daily] | [Streak bonus: +1 per consecutive day] |
-| [Achievement] | XP | [100-500] | [one-time] | [Per achievement tier] |
+| [完成任务] | 金币 | [50-200] | [每个任务] | [随任务难度扩展] |
+| [敌人掉落] | 金币 | [1-10] | [每次击杀] | [受幸运属性修正] |
+| [每日登录] | 宝石 | [5] | [每天] | [连胜奖励: 连续每天 +1] |
+| [成就] | 经验值 | [100-500] | [一次性] | [每个成就层级] |
 
 ---
 
-## Sinks (Drains)
+## 消耗点 (Sinks/Drains)
 
-| Sink | Currency | Cost | Frequency | Purpose |
+| 消耗点 | 货币 | 成本 | 频率 | 目的 |
 | ---- | ---- | ---- | ---- | ---- |
-| [Equipment purchase] | Gold | [100-5000] | [as needed] | [Power progression] |
-| [Repair costs] | Gold | [10-100] | [per death] | [Death penalty, gold drain] |
-| [Cosmetic shop] | Gems | [50-500] | [optional] | [Vanity, premium sink] |
-| [Respec] | Gold | [1000] | [rare] | [Build experimentation tax] |
+| [购买装备] | 金币 | [100-5000] | [按需] | [能力提升] |
+| [修理费用] | 金币 | [10-100] | [每次死亡] | [死亡惩罚，金币消耗] |
+| [外观商店] | 宝石 | [50-500] | [可选] | [虚荣，优质消耗] |
+| [洗点] | 金币 | [1000] | [罕见] | [构建实验税] |
 
 ---
 
-## Balance Targets
+## 平衡目标 (Balance Targets)
 
-| Metric | Target | Rationale |
+| 指标 | 目标 | 理由 |
 | ---- | ---- | ---- |
-| Time to first meaningful purchase | [X minutes] | [Player should feel spending power early] |
-| Hourly gold earn rate (mid-game) | [X gold/hr] | [Based on session length and purchase cadence] |
-| Days to max level (F2P) | [X days] | [Enough to retain, not so long it frustrates] |
-| Sink-to-source ratio | [0.7-0.9] | [Slight surplus keeps players feeling wealthy] |
-| Premium currency F2P earn rate | [X/week] | [Enough to buy something monthly, not everything] |
+| 首次有意义购买的时间 | [X 分钟] | [玩家应尽早感受到购买力] |
+| 每小时金币获取率 (游戏中期) | [X 金币/小时] | [基于会话长度和购买节奏] |
+| 达到最高等级的天数 (免费玩家) | [X 天] | [足以留存，但不会长到让人沮丧] |
+| 消耗-产出比 | [0.7-0.9] | [轻微的盈余让玩家感觉富有] |
+| 优质货币免费获取率 | [X/周] | [足以每月买点东西，但不能买全部] |
 
 ---
 
-## Progression Curves
+## 进度曲线 (Progression Curves)
 
-### Level XP Requirements
-| Level | XP Required | Cumulative XP | Estimated Time |
+### 等级经验值要求 (Level XP Requirements)
+| 等级 | 所需 XP | 累计 XP | 预计时间 |
 | ---- | ---- | ---- | ---- |
-| 1→2 | [100] | [100] | [10 min] |
-| 5→6 | [500] | [1,500] | [2 hrs] |
-| 10→11 | [1,500] | [7,500] | [8 hrs] |
-| 20→21 | [5,000] | [50,000] | [40 hrs] |
+| 1→2 | [100] | [100] | [10 分钟] |
+| 5→6 | [500] | [1,500] | [2 小时] |
+| 10→11 | [1,500] | [7,500] | [8 小时] |
+| 20→21 | [5,000] | [50,000] | [40 小时] |
 
-*Formula*: `XP(n) = [formula, e.g., 100 * n^1.5]`
+*公式*: `XP(n) = [公式, 例如, 100 * n^1.5]`
 
-### Item Price Scaling
-*Formula*: `Price(tier) = [formula, e.g., base_price * 2^(tier-1)]`
+### 物品价格缩放 (Item Price Scaling)
+*公式*: `Price(tier) = [公式, 例如, base_price * 2^(tier-1)]`
 
 ---
 
-## Loot Tables
+## 战利品表 (Loot Tables)
 
-### [Drop Source Name]
-| Item | Rarity | Drop Rate | Pity Timer | Notes |
+### [掉落来源名称]
+| 物品 | 稀有度 | 掉落率 | 保底计时器 | 备注 |
 | ---- | ---- | ---- | ---- | ---- |
-| [Common item] | Common | [60%] | [N/A] | [Always useful, never feels bad] |
-| [Uncommon item] | Uncommon | [25%] | [N/A] | [Noticeable upgrade] |
-| [Rare item] | Rare | [12%] | [10 drops] | [Exciting, build-defining] |
-| [Legendary item] | Legendary | [3%] | [30 drops] | [Game-changing, celebration moment] |
+| [普通物品] | 普通 (Common) | [60%] | [无] | [总是有用，从不觉得糟糕] |
+| [罕见物品] | 罕见 (Uncommon) | [25%] | [无] | [明显的升级] |
+| [稀有物品] | 稀有 (Rare) | [12%] | [10 次掉落] | [令人兴奋，定义构建] |
+| [传奇物品] | 传奇 (Legendary) | [3%] | [30 次掉落] | [改变游戏，庆祝时刻] |
 
-### Pity System
-[Describe how the pity system works to prevent extreme bad luck streaks.]
+### 保底系统 (Pity System)
+[描述保底系统如何运作以防止极端的坏运气连串发生。]
 
 ---
 
-## Economy Health Metrics
+## 经济健康指标 (Economy Health Metrics)
 
-| Metric | Healthy Range | Warning Threshold | Action if Breached |
+| 指标 | 健康范围 | 警告阈值 | 违反时的行动 |
 | ---- | ---- | ---- | ---- |
-| Average player gold | [X-Y at level Z] | [>Y or <X] | [Adjust faucets/sinks] |
-| Gold Gini coefficient | [<0.4] | [>0.5] | [Wealth too concentrated] |
-| % players hitting currency cap | [<5%] | [>10%] | [Raise cap or add sinks] |
-| Premium conversion rate | [2-5%] | [<1% or >10%] | [Rebalance F2P earn rate] |
-| Average time between purchases | [X minutes] | [>Y minutes] | [Nothing worth buying] |
+| 玩家平均金币 | [等级 Z 时 X-Y] | [>Y 或 <X] | [调整产出/消耗] |
+| 金币基尼系数 | [<0.4] | [>0.5] | [财富过于集中] |
+| 达到货币上限的玩家百分比 | [<5%] | [>10%] | [提高上限或增加消耗] |
+| 优质货币转化率 | [2-5%] | [<1% 或 >10%] | [重新平衡免费获取率] |
+| 两次购买之间的平均时间 | [X 分钟] | [>Y 分钟] | [没有值得买的东西] |
 
 ---
 
-## Ethical Guardrails
+## 道德护栏 (Ethical Guardrails)
 
-- [No pay-to-win: premium currency cannot buy gameplay power advantages]
-- [Pity timers on all random drops: guaranteed outcome within X attempts]
-- [Transparent drop rates displayed to players]
-- [Spending limits for minor accounts]
-- [No artificial scarcity pressure (FOMO timers) on essential items]
-
----
-
-## Simulation Results
-
-[Include results from economy simulations if available: player wealth
-distribution over time, sink effectiveness, inflation rate, etc.]
+- [不氪金致胜 (No pay-to-win)：优质货币不能购买玩法上的能力优势]
+- [所有随机掉落都有保底：保证在 X 次尝试内获得结果]
+- [向玩家公开显示的掉落率]
+- [未成年账户的消费限制]
+- [对必需物品没有人为的稀缺压力 (FOMO 计时器)]
 
 ---
 
-## Dependencies
+## 模拟结果 (Simulation Results)
 
-- Depends on: [combat balance, quest design, crafting system]
-- Affects: [difficulty curve, player retention, monetization]
-- Must coordinate with: `game-designer`, `live-ops-designer`, `analytics-engineer`
+[如果可用，包含经济模拟的结果：随时间推移的玩家财富分布、消耗点有效性、通货膨胀率等。]
+
+---
+
+## 依赖关系 (Dependencies)
+
+- 依赖于: [战斗平衡, 任务设计, 制作系统]
+- 影响: [难度曲线, 玩家留存, 变现]
+- 必须协调: `game-designer` (游戏设计师), `live-ops-designer` (在线运营设计师), `analytics-engineer` (分析工程师)

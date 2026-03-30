@@ -1,57 +1,54 @@
-# Unity Engine — Version Reference
+# Unity 引擎 — 版本参考
 
-| Field | Value |
+| 字段 | 值 |
 |-------|-------|
-| **Engine Version** | Unity 6.3 LTS |
-| **Release Date** | December 2025 |
-| **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-02-13 |
-| **LLM Knowledge Cutoff** | May 2025 |
+| **引擎版本** | Unity 6.3 LTS |
+| **发布日期** | 2025 年 12 月 |
+| **项目固定日期** | 2026-02-13 |
+| **最后文档验证** | 2026-02-13 |
+| **LLM 知识截止日期** | 2025 年 5 月 |
 
-## Knowledge Gap Warning
+## 知识差距警告
 
-The LLM's training data likely covers Unity up to ~2022 LTS (2022.3). The entire
-Unity 6 release series (formerly Unity 2023 Tech Stream) introduced significant
-changes that the model does NOT know about. Always cross-reference this directory
-before suggesting Unity API calls.
+LLM 的训练数据可能只覆盖到 Unity 的 ~2022 LTS (2022.3) 版本。整个 Unity 6 发布系列（以前称为 Unity 2023 Tech Stream）引入了模型**不知道**的重大更改。在建议 Unity API 调用之前，请务必交叉引用此目录。
 
-## Post-Cutoff Version Timeline
+## 截止日期后的版本时间线
 
-| Version | Release | Risk Level | Key Theme |
+| 版本 | 发布时间 | 风险级别 | 关键主题 |
 |---------|---------|------------|-----------|
-| 6.0 | Oct 2024 | HIGH | Unity 6 rebrand, new rendering features, Entities 1.3, DOTS improvements |
-| 6.1 | Nov 2024 | MEDIUM | Bug fixes, stability improvements |
-| 6.2 | Dec 2024 | MEDIUM | Performance optimizations, new input system improvements |
-| 6.3 LTS | Dec 2025 | HIGH | First LTS since 6.0, production-ready DOTS, enhanced graphics features |
+| 6.0 | 2024 年 10 月 | 高 (HIGH) | Unity 6 品牌重塑，新的渲染功能，Entities 1.3，DOTS 改进 |
+| 6.1 | 2024 年 11 月 | 中 (MEDIUM) | Bug 修复，稳定性改进 |
+| 6.2 | 2024 年 12 月 | 中 (MEDIUM) | 性能优化，新的输入系统改进 |
+| 6.3 LTS | 2025 年 12 月 | 高 (HIGH) | 6.0 以来的首个 LTS 版本，生产就绪的 DOTS，增强的图形功能 |
 
-## Major Changes from 2022 LTS to Unity 6.3 LTS
+## 从 2022 LTS 到 Unity 6.3 LTS 的主要更改
 
-### Breaking Changes
-- **Entities/DOTS**: Major API overhaul in Entities 1.0+, complete redesign of ECS patterns
-- **Input System**: Legacy Input Manager deprecated, new Input System is default
-- **Rendering**: URP/HDRP significant upgrades, SRP Batcher improvements
-- **Addressables**: Asset management workflow changes
-- **Scripting**: C# 9 support, new API patterns
+### 破坏性更改 (Breaking Changes)
+- **Entities/DOTS**: Entities 1.0+ 中的重大 API 彻底改革，完全重新设计了 ECS 模式
+- **输入系统 (Input System)**: 旧版 Input Manager 被弃用，新的 Input System 成为默认设置
+- **渲染 (Rendering)**: URP/HDRP 的重大升级，SRP Batcher 的改进
+- **Addressables**: 资产管理工作流更改
+- **脚本 (Scripting)**: 支持 C# 9，新的 API 模式
 
-### New Features (Post-Cutoff)
-- **DOTS**: Production-ready Entity Component System (Entities 1.3+)
-- **Graphics**: Enhanced URP/HDRP pipelines, GPU Resident Drawer
-- **Multiplayer**: Netcode for GameObjects improvements
-- **UI Toolkit**: Production-ready for runtime UI (replaces UGUI for new projects)
-- **Async Asset Loading**: Improved Addressables performance
-- **Web**: WebGPU support
+### 新功能（截止日期后）
+- **DOTS**: 生产就绪的实体组件系统 (Entity Component System) (Entities 1.3+)
+- **图形 (Graphics)**: 增强的 URP/HDRP 管线，GPU 常驻绘制器 (GPU Resident Drawer)
+- **多人游戏 (Multiplayer)**: Netcode for GameObjects 的改进
+- **UI Toolkit**: 生产就绪的运行时 UI（在新项目中取代 UGUI）
+- **异步资产加载**: Addressables 性能的改进
+- **Web**: 支持 WebGPU
 
-### Deprecated Systems
-- **Legacy Input Manager**: Use new Input System package
-- **Legacy Particle System**: Use Visual Effect Graph
-- **UGUI**: Still supported, but UI Toolkit recommended for new projects
-- **Old ECS (GameObjectEntity)**: Replaced by modern DOTS/Entities
+### 弃用的系统
+- **旧版 Input Manager**: 请使用新的 Input System 包
+- **旧版粒子系统 (Particle System)**: 请使用视觉效果图 (Visual Effect Graph)
+- **UGUI**: 仍然受支持，但建议新项目使用 UI Toolkit
+- **旧的 ECS (GameObjectEntity)**: 被现代的 DOTS/Entities 取代
 
-## Verified Sources
+## 验证来源
 
-- Official docs: https://docs.unity3d.com/6000.0/Documentation/Manual/index.html
-- Unity 6 release: https://unity.com/releases/unity-6
-- Unity 6.3 LTS announcement: https://unity.com/blog/unity-6-3-lts-is-now-available
-- Migration guide: https://docs.unity3d.com/6000.0/Documentation/Manual/upgrade-guides.html
-- Unity 6 support: https://unity.com/releases/unity-6/support
-- C# API reference: https://docs.unity3d.com/6000.0/Documentation/ScriptReference/index.html
+- 官方文档: https://docs.unity3d.com/6000.0/Documentation/Manual/index.html
+- Unity 6 发布说明: https://unity.com/releases/unity-6
+- Unity 6.3 LTS 公告: https://unity.com/blog/unity-6-3-lts-is-now-available
+- 迁移指南: https://docs.unity3d.com/6000.0/Documentation/Manual/upgrade-guides.html
+- Unity 6 支持: https://unity.com/releases/unity-6/support
+- C# API 参考: https://docs.unity3d.com/6000.0/Documentation/ScriptReference/index.html

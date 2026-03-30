@@ -1,292 +1,57 @@
-# Unreal Engine 5.7 — Animation Module Reference
+# 虚幻引擎 5.7 - 动画 (Animation)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 animation authoring improvements, Control Rig 2.0
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统
 
-## Overview
+1. **动画蓝图 (Animation Blueprints)**
+   - 动画逻辑和混合(blending)的基础。
+   - 使用 **状态机 (State Machines)** 处理一般运动。
+   - 使用 **动画图表 (Anim Graph)** 节点（混合空间(Blend Spaces), 骨骼控制(Skeletal Controls)）。
 
-UE 5.7 animation systems:
-- **Animation Blueprint**: State machine-based animation logic
-- **Control Rig**: Runtime procedural animation (production-ready in UE5)
-- **IK Rig + Retargeter**: Modern retargeting system
-- **Sequencer**: Cinematic animation
+2. **蒙太奇 (Montages)**
+   - 包含部分、通知(notifies)和插槽(slots)的预先设定的动画序列。
+   - 非常适合攻击、装弹、受击反应。
+   - 可以在 C++ 或蓝图中播放（例如，`PlayAnimMontage`）。
 
----
+3. **动画通知 (Anim Notifies) / 通知状态 (Notify States)**
+   - 在动画的特定点触发事件（例如，脚步声，生成粒子）。
+   - **Notify (通知):** 瞬间事件。
+   - **Notify State (通知状态):** 持续的事件（例如，武器碰撞的开启/关闭）。
 
-## Animation Blueprint
+## UE 5 现代工作流 (5.7)
 
-### Create Animation Blueprint
+### 1. 运动变形 (Motion Warping)
+动态调整动画以匹配目标（例如，金库跳跃越过不同高度的墙）。
+- 在角色上启用 `MotionWarpingComponent`。
+- 在动画序列中添加运动变形通知状态。
+- 在 C++ / 蓝图中更新变形目标（位置/旋转）。
 
-1. Content Browser > Right Click > Animation > Animation Blueprint
-2. Select parent class: `AnimInstance`
-3. Select skeleton
+### 2. Control Rig 2.0
+引擎内程序化动画和 IK（反向运动学）。
+- 取代了许多旧的动画图表骨骼控制。
+- 用于：脚部 IK、动态瞄准、程序化调整。
 
-### Animation State Machine
+### 3. 重定向 (Retargeting) (IK Rig / IK Retargeter)
+在不同骨架之间共享动画（取代了旧的重定向管理器）。
+- 创建 **IK Rig** 来定义骨骼链和解算器。
+- 创建 **IK Retargeter** 将动画从源骨架映射到目标骨架。
 
-```cpp
-// In Animation Blueprint Event Graph:
-// - State Machine drives animation states (Idle, Walk, Run, Jump)
-// - Blend Spaces for directional movement
+## 性能最佳实践
 
-// Access in C++:
-UAnimInstance* AnimInstance = Mesh->GetAnimInstance();
-AnimInstance->Montage_Play(AttackMontage);
-```
+- **快速路径 (Fast Path):** 启用动画蓝图的快速路径（避免在动画图表中执行复杂的蓝图逻辑，而是读取变量）。
+- **更新速率优化 (Update Rate Optimization - URO):** 减少远处角色的动画更新频率。
+- **工作线程 (Worker Threads):** 允许在多线程上进行动画更新。
 
----
-
-## Play Animation Montages
-
-### Animation Montage
-
-```cpp
-// Play montage
-UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
-AnimInstance->Montage_Play(AttackMontage, 1.0f);
-
-// Stop montage
-AnimInstance->Montage_Stop(0.2f, AttackMontage);
-
-// Check if montage is playing
-bool bIsPlaying = AnimInstance->Montage_IsPlaying(AttackMontage);
-```
-
-### Montage Notify Events
+## C++ 示例: 播放蒙太奇 (Play Montage)
 
 ```cpp
-// Add notify event in Animation Montage (right-click timeline > Add Notify > New Notify)
-// Implement in C++:
-
-UCLASS()
-class UMyAnimInstance : public UAnimInstance {
-    GENERATED_BODY()
-
-public:
-    UFUNCTION()
-    void AnimNotify_AttackHit() {
-        // Called when notify is reached
-        DealDamage();
+// AMyCharacter.cpp
+void AMyCharacter::PlayAttackAnimation()
+{
+    if (AttackMontage && GetMesh() && GetMesh()->GetAnimInstance())
+    {
+        GetMesh()->GetAnimInstance()->Montage_Play(AttackMontage, 1.f);
     }
-};
+}
 ```
-
----
-
-## Blend Spaces
-
-### 1D Blend Space (Speed Blending)
-
-```cpp
-// Create: Content Browser > Animation > Blend Space 1D
-// Horizontal Axis: Speed (0 = Idle, 1 = Walk, 2 = Run)
-// Add animations at key points
-
-// Use in Anim Blueprint:
-// - Get speed from character
-// - Feed into Blend Space
-```
-
-### 2D Blend Space (Directional Movement)
-
-```cpp
-// Create: Content Browser > Animation > Blend Space
-// Horizontal Axis: Direction X (-1 to 1)
-// Vertical Axis: Direction Y (-1 to 1)
-// Place animations (Fwd, Back, Left, Right, diagonal)
-```
-
----
-
-## Control Rig (Procedural Animation)
-
-### Create Control Rig
-
-1. Content Browser > Animation > Control Rig
-2. Select skeleton
-3. Build rig hierarchy (bones, controls, IK)
-
-### Use Control Rig in Animation Blueprint
-
-```cpp
-// Add "Control Rig" node to Anim Blueprint
-// Assign Control Rig asset
-// Procedurally modify bones at runtime
-```
-
-### Control Rig in C++
-
-```cpp
-// Get control rig component
-UControlRig* ControlRig = /* Get from animation instance */;
-
-// Set control value
-ControlRig->SetControlValue<FVector>(TEXT("IK_Hand_R"), TargetLocation);
-```
-
----
-
-## IK Rig & Retargeting (UE5)
-
-### Create IK Rig
-
-1. Content Browser > Animation > IK Rig
-2. Select skeleton
-3. Add IK goals (hands, feet)
-4. Set up solver chains
-
-### Retarget Animations
-
-1. Create IK Rig for source skeleton
-2. Create IK Rig for target skeleton
-3. Create IK Retargeter asset
-4. Assign source and target IK Rigs
-5. Batch retarget animations
-
-### Retargeting in C++
-
-```cpp
-// Retargeting is primarily editor-based
-// Animations are retargeted once, then used normally
-```
-
----
-
-## Animation Notify States
-
-### Custom Notify State (Duration-Based Events)
-
-```cpp
-UCLASS()
-class UAnimNotifyState_Invulnerable : public UAnimNotifyState {
-    GENERATED_BODY()
-
-public:
-    virtual void NotifyBegin(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, float TotalDuration, const FAnimNotifyEventReference& EventReference) override {
-        // Start invulnerability
-        AMyCharacter* Character = Cast<AMyCharacter>(MeshComp->GetOwner());
-        Character->bIsInvulnerable = true;
-    }
-
-    virtual void NotifyEnd(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference) override {
-        // End invulnerability
-        AMyCharacter* Character = Cast<AMyCharacter>(MeshComp->GetOwner());
-        Character->bIsInvulnerable = false;
-    }
-};
-```
-
----
-
-## Skeletal Mesh & Sockets
-
-### Attach Objects to Sockets
-
-```cpp
-// Create socket in Skeletal Mesh Editor (Skeleton Tree > Add Socket)
-
-// Attach component to socket
-UStaticMeshComponent* Weapon = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Weapon"));
-Weapon->SetupAttachment(GetMesh(), TEXT("hand_r_socket"));
-```
-
----
-
-## Animation Curves
-
-### Use Animation Curves
-
-```cpp
-// Add curve to animation:
-// Animation Editor > Curves > Add Curve
-
-// Read curve value in Anim Blueprint or C++:
-UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
-float CurveValue = AnimInstance->GetCurveValue(TEXT("MyCurve"));
-```
-
----
-
-## Root Motion
-
-### Enable Root Motion
-
-```cpp
-// In Animation Sequence: Asset Details > Root Motion > Enable Root Motion
-
-// In Character class:
-GetCharacterMovement()->bAllowPhysicsRotationDuringAnimRootMotion = true;
-```
-
----
-
-## Animation Layers (Linked Anim Graphs)
-
-### Use Linked Anim Layers
-
-```cpp
-// Create separate Anim Blueprints for layers (e.g., upper body, lower body)
-// Link in main Anim Blueprint: Add "Linked Anim Graph" node
-
-// Dynamically switch layers:
-UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
-AnimInstance->LinkAnimClassLayers(NewLayerClass);
-```
-
----
-
-## Sequencer (Cinematic Animation)
-
-### Create Sequence
-
-1. Content Browser > Cinematics > Level Sequence
-2. Add tracks: Camera, Character, Animation, etc.
-
-### Play Sequence from C++
-
-```cpp
-#include "LevelSequenceActor.h"
-#include "LevelSequencePlayer.h"
-
-ALevelSequenceActor* SequenceActor = /* Spawn or find in level */;
-SequenceActor->GetSequencePlayer()->Play();
-```
-
----
-
-## Performance Tips
-
-### Animation Optimization
-
-```cpp
-// LOD (Level of Detail) for skeletal meshes
-// Reduce bone count for distant characters
-
-// Anim Blueprint optimization:
-// - Use "Anim Node Relevancy" (skip updates when not visible)
-// - Disable updates when off-screen:
-GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
-```
-
----
-
-## Debugging
-
-### Animation Debug Visualization
-
-```cpp
-// Console commands:
-// showdebug animation - Show animation state info
-// a.VisualizeSkeletalMeshBones 1 - Show skeleton bones
-
-// Draw debug bones:
-DrawDebugCoordinateSystem(GetWorld(), BoneLocation, BoneRotation, 50.0f, false, -1.0f, 0, 2.0f);
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/animation-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/control-rig-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/ik-rig-in-unreal-engine/

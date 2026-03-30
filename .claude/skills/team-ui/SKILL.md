@@ -1,70 +1,67 @@
 ---
 name: team-ui
-description: "Orchestrate the UI team: coordinates ux-designer, ui-programmer, and art-director to design, implement, and polish a user interface feature from wireframe to final."
-argument-hint: "[UI feature description]"
+description: "编排 UI 团队：协调 ux-designer、ui-programmer 和 art-director，设计、实现并打磨从线框图到最终成品的用户界面功能。"
+argument-hint: "[UI 功能描述]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite
 ---
-When this skill is invoked, orchestrate the UI team through a structured pipeline.
+当调用此技能时，通过结构化的流水线编排 UI 团队。
 
-**Decision Points:** At each phase transition, use `AskUserQuestion` to present
-the user with the subagent's proposals as selectable options. Write the agent's
-full analysis in conversation, then capture the decision with concise labels.
-The user must approve before moving to the next phase.
+**决策点：** 在每个阶段过渡时，使用 `AskUserQuestion` 向用户展示子智能体的提议作为可选选项。在对话中写出智能体的完整分析，然后使用简明的标签捕捉决策。用户必须批准后才能进入下一个阶段。
 
-## Team Composition
-- **ux-designer** — User flows, wireframes, accessibility, input handling
-- **ui-programmer** — UI framework, screens, widgets, data binding, implementation
-- **art-director** — Visual style, layout polish, consistency with art bible
+## 团队组成
+- **ux-designer (UX 设计师)** — 用户流程、线框图、无障碍性、输入处理
+- **ui-programmer (UI 程序员)** — UI 框架、屏幕、小部件、数据绑定、实现
+- **art-director (美术总监)** — 视觉风格、布局打磨、与美术圣经的连贯性
 
-## How to Delegate
+## 如何委派
 
-Use the Task tool to spawn each team member as a subagent:
-- `subagent_type: ux-designer` — User flows, wireframes, accessibility, input handling
-- `subagent_type: ui-programmer` — UI framework, screens, widgets, data binding
-- `subagent_type: art-director` — Visual style, layout polish, art bible consistency
+使用 Task 工具将每个团队成员作为子智能体生成：
+- `subagent_type: ux-designer` — 用户流程、线框图、无障碍性、输入处理
+- `subagent_type: ui-programmer` — UI 框架、屏幕、小部件、数据绑定
+- `subagent_type: art-director` — 视觉风格、布局打磨、美术圣经连贯性
 
-Always provide full context in each agent's prompt (feature requirements, existing UI patterns, platform targets). Launch independent agents in parallel where the pipeline allows it (e.g., Phase 4 review agents can run simultaneously).
+始终在每个智能体的提示中提供完整的上下文（功能要求、现有 UI 模式、目标平台）。在流水线允许的情况下并行启动独立的智能体（例如，阶段 4 的审查智能体可以同时运行）。
 
-## Pipeline
+## 流水线
 
-### Phase 1: UX Design
-Delegate to **ux-designer**:
-- Define the user flow for this feature (entry points, states, exit points)
-- Create wireframes for each screen/state
-- Specify interaction patterns: how does keyboard/mouse AND gamepad navigate this?
-- Define accessibility requirements: text sizes, contrast, colorblind safety
-- Identify data the UI needs to display (what game state does it read?)
-- Output: UX spec with wireframes and interaction map
+### 阶段 1: UX 设计 (UX Design)
+委派给 **ux-designer**:
+- 定义此功能的用户流程（入口点、状态、出口点）
+- 为每个屏幕/状态创建线框图
+- 指定交互模式：键盘/鼠标 AND 手柄如何导航此界面？
+- 定义无障碍性要求：文本大小、对比度、色盲安全
+- 识别 UI 需要显示的数据（它读取什么游戏状态？）
+- 输出：带有线框图和交互映射的 UX 规范
 
-### Phase 2: Visual Design
-Delegate to **art-director**:
-- Review wireframes against the art bible
-- Define visual treatment: colors, typography, spacing, animations
-- Specify asset requirements (icons, backgrounds, decorative elements)
-- Ensure consistency with existing UI screens
-- Output: visual design spec with style notes
+### 阶段 2: 视觉设计 (Visual Design)
+委派给 **art-director**:
+- 根据美术圣经审查线框图
+- 定义视觉处理：颜色、排版、间距、动画
+- 指定资产要求（图标、背景、装饰元素）
+- 确保与现有 UI 屏幕保持连贯
+- 输出：带有风格说明的视觉设计规范
 
-### Phase 3: Implementation
-Delegate to **ui-programmer**:
-- Implement the UI following the UX spec and visual design
-- Ensure UI NEVER owns or modifies game state — display only, events for actions
-- All text through localization system — no hardcoded strings
-- Support both input methods (keyboard/mouse + gamepad)
-- Implement accessibility features (text scaling, colorblind mode support)
-- Wire up data binding to game state
-- Output: implemented UI feature
+### 阶段 3: 实现 (Implementation)
+委派给 **ui-programmer**:
+- 按照 UX 规范和视觉设计实现 UI
+- 确保 UI 永远不拥有或修改游戏状态 — 仅显示，动作通过事件触发
+- 所有文本通过本地化系统 — 无硬编码字符串
+- 支持两种输入方法（键盘/鼠标 + 手柄）
+- 实现无障碍功能（文本缩放、色盲模式支持）
+- 将数据绑定连接到游戏状态
+- 输出：已实现的 UI 功能
 
-### Phase 4: Review (parallel)
-Delegate in parallel:
-- **ux-designer**: Verify implementation matches wireframes and interaction spec. Test keyboard-only and gamepad-only navigation. Check accessibility.
-- **art-director**: Verify visual consistency with art bible. Check at minimum and maximum supported resolutions.
+### 阶段 4: 审查 (Review) (并行)
+并行委派：
+- **ux-designer**: 验证实现是否匹配线框图和交互规范。测试纯键盘和纯手柄导航。检查无障碍性。
+- **art-director**: 验证与美术圣经的视觉连贯性。在最低和最高支持的分辨率下进行检查。
 
-### Phase 5: Polish
-- Address review feedback
-- Verify animations are skippable and respect motion preferences
-- Confirm UI sounds trigger through audio event system
-- Test at all supported resolutions and aspect ratios
+### 阶段 5: 打磨 (Polish)
+- 解决审查反馈
+- 验证动画是可跳过的，并尊重运动偏好设置
+- 确认 UI 声音通过音频事件系统触发
+- 在所有支持的分辨率和纵横比下进行测试
 
-## Output
-A summary report covering: UX spec status, visual design status, implementation status, accessibility compliance, input method support, and any outstanding issues.
+## 输出
+一份涵盖以下内容的总结报告：UX 规范状态、视觉设计状态、实现状态、无障碍合规性、输入方法支持以及任何未解决的问题。

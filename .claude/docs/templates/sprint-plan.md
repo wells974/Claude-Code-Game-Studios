@@ -1,75 +1,75 @@
-# Sprint [N] -- [Start Date] to [End Date]
+# 冲刺 [N] -- [开始日期] 至 [结束日期]
 
-## Sprint Goal
+## 冲刺目标
 
-[One sentence: what does this sprint achieve toward the current milestone?]
+[一句话描述：本次冲刺为实现当前里程碑达成了什么目标？]
 
-## Milestone Context
+## 里程碑上下文
 
-- **Current Milestone**: [Name]
-- **Milestone Deadline**: [Date]
-- **Sprints Remaining**: [N]
+- **当前里程碑**: [名称]
+- **里程碑截止日期**: [日期]
+- **剩余冲刺次数**: [N]
 
-## Capacity
+## 容量
 
-| Resource | Available Days | Allocated | Buffer (20%) | Remaining |
+| 资源 | 可用天数 | 已分配 | 缓冲 (20%) | 剩余 |
 |----------|---------------|-----------|-------------|-----------|
-| Programming | | | | |
-| Design | | | | |
-| Art | | | | |
-| Audio | | | | |
+| 编程 | | | | |
+| 设计 | | | | |
+| 美术 | | | | |
+| 音频 | | | | |
 | QA | | | | |
-| **Total** | | | | |
+| **总计** | | | | |
 
-## Tasks
+## 任务
 
-### Must Have (Critical Path)
+### 必须完成 (关键路径)
 
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria | Status |
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 | 状态 |
 |----|------|-------------|-----------|-------------|-------------------|--------|
-| S[N]-001 | | | | None | | Not Started |
-| S[N]-002 | | | | S[N]-001 | | Not Started |
+| S[N]-001 | | | | 无 | | 未开始 |
+| S[N]-002 | | | | S[N]-001 | | 未开始 |
 
-### Should Have
+### 应该完成
 
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria | Status |
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 | 状态 |
 |----|------|-------------|-----------|-------------|-------------------|--------|
-| S[N]-010 | | | | | | Not Started |
+| S[N]-010 | | | | | | 未开始 |
 
-### Nice to Have (Cut First)
+### 最好完成 (最先被砍)
 
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria | Status |
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 | 状态 |
 |----|------|-------------|-----------|-------------|-------------------|--------|
-| S[N]-020 | | | | | | Not Started |
+| S[N]-020 | | | | | | 未开始 |
 
-## Carryover from Sprint [N-1]
+## 从冲刺 [N-1] 结转
 
-| Original ID | Task | Reason for Carryover | New Estimate | Priority Change |
+| 原始 ID | 任务 | 结转原因 | 新预估 | 优先级变更 |
 |------------|------|---------------------|-------------|----------------|
 
-## Risks to This Sprint
+## 本次冲刺的风险
 
-| Risk | Probability | Impact | Mitigation | Owner |
+| 风险 | 概率 | 影响 | 缓解措施 | 负责人 |
 |------|------------|--------|-----------|-------|
 
-## External Dependencies
+## 外部依赖
 
-| Dependency | Status | Impact if Delayed | Contingency |
+| 依赖项 | 状态 | 延迟时的影响 | 应急预案 |
 |-----------|--------|------------------|-------------|
 
-## Definition of Done
+## 完成的定义 (Definition of Done)
 
-- [ ] All Must Have tasks completed and passing acceptance criteria
-- [ ] No S1 or S2 bugs in delivered features
-- [ ] Code reviewed and merged to develop
-- [ ] Design documents updated for any deviations from spec
-- [ ] Test cases written and executed for all new features
-- [ ] Asset naming and format standards met
+- [ ] 所有“必须完成”任务已完成并符合验收标准
+- [ ] 交付的功能中没有 S1 或 S2 级别的 Bug
+- [ ] 代码已审查并合并到 develop 分支
+- [ ] 设计文档已针对任何偏离规范的地方进行更新
+- [ ] 已为所有新功能编写并执行测试用例
+- [ ] 符合资产命名和格式标准
 
-## Daily Status Tracking
+## 每日状态跟踪
 
-| Day | Tasks Completed | Tasks In Progress | Blockers | Notes |
+| 第几天 | 已完成任务 | 进行中任务 | 阻塞项 | 备注 |
 |-----|----------------|------------------|----------|-------|
-| Day 1 | | | | |
-| Day 2 | | | | |
-| Day 3 | | | | |
+| 第 1 天 | | | | |
+| 第 2 天 | | | | |
+| 第 3 天 | | | | |

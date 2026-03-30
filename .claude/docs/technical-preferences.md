@@ -1,48 +1,48 @@
-# Technical Preferences
+# 技术偏好
 
-<!-- Populated by /setup-engine. Updated as the user makes decisions throughout development. -->
-<!-- All agents reference this file for project-specific standards and conventions. -->
+<!-- 由 /setup-engine 填充。在开发过程中随着用户做出决策而更新。 -->
+<!-- 所有智能体都参考此文件以获取项目特定的标准和约定。 -->
 
-## Engine & Language
+## 引擎和语言
 
-- **Engine**: [TO BE CONFIGURED — run /setup-engine]
-- **Language**: [TO BE CONFIGURED]
-- **Rendering**: [TO BE CONFIGURED]
-- **Physics**: [TO BE CONFIGURED]
+- **引擎 (Engine)**: [待配置 — 运行 /setup-engine]
+- **语言 (Language)**: [待配置]
+- **渲染 (Rendering)**: [待配置]
+- **物理 (Physics)**: [待配置]
 
-## Naming Conventions
+## 命名约定
 
-- **Classes**: [TO BE CONFIGURED]
-- **Variables**: [TO BE CONFIGURED]
-- **Signals/Events**: [TO BE CONFIGURED]
-- **Files**: [TO BE CONFIGURED]
-- **Scenes/Prefabs**: [TO BE CONFIGURED]
-- **Constants**: [TO BE CONFIGURED]
+- **类 (Classes)**: [待配置]
+- **变量 (Variables)**: [待配置]
+- **信号/事件 (Signals/Events)**: [待配置]
+- **文件 (Files)**: [待配置]
+- **场景/预制体 (Scenes/Prefabs)**: [待配置]
+- **常量 (Constants)**: [待配置]
 
-## Performance Budgets
+## 性能预算
 
-- **Target Framerate**: [TO BE CONFIGURED]
-- **Frame Budget**: [TO BE CONFIGURED]
-- **Draw Calls**: [TO BE CONFIGURED]
-- **Memory Ceiling**: [TO BE CONFIGURED]
+- **目标帧率 (Target Framerate)**: [待配置]
+- **帧预算 (Frame Budget)**: [待配置]
+- **Draw Calls**: [待配置]
+- **内存上限 (Memory Ceiling)**: [待配置]
 
-## Testing
+## 测试
 
-- **Framework**: [TO BE CONFIGURED]
-- **Minimum Coverage**: [TO BE CONFIGURED]
-- **Required Tests**: Balance formulas, gameplay systems, networking (if applicable)
+- **框架 (Framework)**: [待配置]
+- **最低覆盖率 (Minimum Coverage)**: [待配置]
+- **必需的测试 (Required Tests)**: 平衡公式，玩法系统，网络（如果适用）
 
-## Forbidden Patterns
+## 禁止的模式 (Forbidden Patterns)
 
-<!-- Add patterns that should never appear in this project's codebase -->
-- [None configured yet — add as architectural decisions are made]
+<!-- 添加永远不应出现在此项目代码库中的模式 -->
+- [尚未配置 — 随着架构决策的制定而添加]
 
-## Allowed Libraries / Addons
+## 允许的库 / 插件 (Allowed Libraries / Addons)
 
-<!-- Add approved third-party dependencies here -->
-- [None configured yet — add as dependencies are approved]
+<!-- 在此处添加已批准的第三方依赖项 -->
+- [尚未配置 — 随着依赖项的批准而添加]
 
-## Architecture Decisions Log
+## 架构决策日志 (Architecture Decisions Log)
 
-<!-- Quick reference linking to full ADRs in docs/architecture/ -->
-- [No ADRs yet — use /architecture-decision to create one]
+<!-- 指向 docs/architecture/ 中完整 ADR 的快速参考链接 -->
+- [尚无 ADR — 使用 /architecture-decision 创建一个]

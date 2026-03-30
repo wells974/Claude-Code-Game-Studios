@@ -1,105 +1,105 @@
-# Unreal Engine 5.7 — Deprecated APIs
+# 虚幻引擎 5.7 — 弃用的 API
 
-**Last verified:** 2026-02-13
+**最后验证日期:** 2026-02-13
 
-Quick lookup table for deprecated APIs and their replacements.
-Format: **Don't use X** → **Use Y instead**
+此表用于快速查找弃用的 API 及其替代方案。
+格式: **不要使用 X** → **请使用 Y**
 
 ---
 
-## Input
+## 输入 (Input)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| `InputComponent->BindAction()` | Enhanced Input `BindAction()` | New input system |
-| `InputComponent->BindAxis()` | Enhanced Input `BindAxis()` | New input system |
-| `PlayerController->GetInputAxisValue()` | Enhanced Input Action Values | New input system |
+| `InputComponent->BindAction()` | Enhanced Input `BindAction()` | 新输入系统 |
+| `InputComponent->BindAxis()` | Enhanced Input `BindAxis()` | 新输入系统 |
+| `PlayerController->GetInputAxisValue()` | Enhanced Input Action Values | 新输入系统 |
 
-**Migration:** Install Enhanced Input plugin, create Input Actions and Input Mapping Contexts.
+**迁移方法:** 安装 Enhanced Input 插件，创建 Input Actions (输入操作) 和 Input Mapping Contexts (输入映射上下文)。
 
 ---
 
-## Rendering
+## 渲染 (Rendering)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| Legacy material nodes | Substrate material nodes | Substrate is production-ready in 5.7 |
-| Forward shading (default) | Deferred + Lumen | Lumen is default in UE5 |
-| Old lighting workflow | Lumen Global Illumination | Real-time GI |
+| 传统材质节点 | Substrate 材质节点 | Substrate 在 5.7 中已可用于生产环境 |
+| 正向渲染 (Forward shading, 默认) | 延迟渲染 (Deferred) + Lumen | Lumen 是 UE5 中的默认选项 |
+| 旧的光照工作流 | Lumen 全局光照 | 实时 GI (全局光照) |
 
 ---
 
-## World Building
+## 世界构建 (World Building)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| UE4 World Composition | World Partition (UE5) | Streaming large worlds |
-| Level Streaming Volumes | World Partition Data Layers | Better level streaming |
+| UE4 世界构成 (World Composition) | 世界分区 (World Partition, UE5) | 用于流式传输大型世界 |
+| 关卡流式传输体积 (Level Streaming Volumes) | 世界分区数据层 (World Partition Data Layers) | 更好的关卡流式传输 |
 
 ---
 
-## Animation
+## 动画 (Animation)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| Old animation retargeting | IK Rig + IK Retargeter | UE5 retargeting system |
-| Legacy control rig | Control Rig 2.0 | Production-ready rigging |
+| 旧的动画重定向 | IK Rig + IK Retargeter | UE5 重定向系统 |
+| 传统的控制绑定 (Legacy control rig) | Control Rig 2.0 | 生产就绪的绑定系统 |
 
 ---
 
-## Gameplay
+## 玩法 (Gameplay)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| `UGameplayStatics::LoadStreamLevel()` | World Partition streaming | Use Data Layers |
-| Hardcoded input bindings | Enhanced Input system | Rebindable, modular input |
+| `UGameplayStatics::LoadStreamLevel()` | 世界分区流式传输 | 使用数据层 (Data Layers) |
+| 硬编码的输入绑定 | Enhanced Input 系统 | 可重新绑定、模块化的输入 |
 
 ---
 
-## Niagara (VFX)
+## Niagara (VFX / 视觉特效)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| Cascade particle system | Niagara | Cascade is fully deprecated |
+| Cascade 粒子系统 | Niagara | Cascade 已被完全弃用 |
 
 ---
 
-## Audio
+## 音频 (Audio)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| Old audio mixer | MetaSounds | Procedural audio system |
-| Sound Cue (for complex logic) | MetaSounds | More powerful, node-based |
+| 旧的混音器 (Audio mixer) | MetaSounds | 程序化音频系统 |
+| Sound Cue (用于复杂逻辑) | MetaSounds | 更强大，基于节点 |
 
 ---
 
-## Networking
+## 网络 (Networking)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| `DOREPLIFETIME()` (basic) | `DOREPLIFETIME_CONDITION()` | Conditional replication for optimization |
+| `DOREPLIFETIME()` (基础版) | `DOREPLIFETIME_CONDITION()` | 条件复制以优化性能 |
 
 ---
 
-## C++ Scripting
+## C++ 脚本 (C++ Scripting)
 
-| Deprecated | Replacement | Notes |
+| 弃用 API | 替代方案 | 备注 |
 |------------|-------------|-------|
-| `TSharedPtr<T>` for UObjects | `TObjectPtr<T>` | UE5 type-safe pointers |
-| Manual RTTI checks | `Cast<T>()` / `IsA<T>()` | Type-safe casting |
+| 用于 UObjects 的 `TSharedPtr<T>` | `TObjectPtr<T>` | UE5 类型安全的指针 |
+| 手动 RTTI 检查 | `Cast<T>()` / `IsA<T>()` | 类型安全的转换 |
 
 ---
 
-## Quick Migration Patterns
+## 快速迁移模式
 
-### Input Example
+### 输入示例
 ```cpp
-// ❌ Deprecated
+// ❌ 弃用
 void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) {
     PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
 }
 
-// ✅ Enhanced Input
+// ✅ Enhanced Input (增强输入)
 #include "EnhancedInputComponent.h"
 
 void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) {
@@ -110,61 +110,61 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 }
 ```
 
-### Material Example
+### 材质示例
 ```cpp
-// ❌ Deprecated: Legacy material
-// Use standard material graph (still works but not recommended)
+// ❌ 弃用: 传统材质
+// 使用标准的材质图 (仍然有效但不推荐)
 
-// ✅ Substrate Material
-// Enable: Project Settings > Engine > Substrate > Enable Substrate
-// Use Substrate nodes in material editor
+// ✅ Substrate 材质
+// 启用: Project Settings > Engine > Substrate > Enable Substrate
+// 在材质编辑器中使用 Substrate 节点
 ```
 
-### World Partition Example
+### 世界分区示例
 ```cpp
-// ❌ Deprecated: Level streaming volumes
-// Load/unload levels manually
+// ❌ 弃用: 关卡流式传输体积
+// 手动加载/卸载关卡
 
-// ✅ World Partition
-// Enable: World Settings > Enable World Partition
-// Use Data Layers for streaming
+// ✅ 世界分区 (World Partition)
+// 启用: World Settings > Enable World Partition
+// 使用数据层 (Data Layers) 进行流式传输
 ```
 
-### Particle System Example
+### 粒子系统示例
 ```cpp
-// ❌ Deprecated: Cascade
+// ❌ 弃用: Cascade
 UParticleSystemComponent* PSC = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("Particles"));
 
 // ✅ Niagara
 UNiagaraComponent* NiagaraComp = CreateDefaultSubobject<UNiagaraComponent>(TEXT("Niagara"));
 ```
 
-### Audio Example
+### 音频示例
 ```cpp
-// ❌ Deprecated: Sound Cue for complex logic
-// Use Sound Cue editor nodes
+// ❌ 弃用: 用于复杂逻辑的 Sound Cue
+// 使用 Sound Cue 编辑器节点
 
 // ✅ MetaSounds
-// Create MetaSound Source asset, use node-based audio
+// 创建 MetaSound Source 资源，使用基于节点的音频
 ```
 
 ---
 
-## Summary: UE 5.7 Tech Stack
+## 总结: UE 5.7 技术栈
 
-| Feature | Use This (2026) | Avoid This (Legacy) |
+| 功能 | 请使用 (2026) | 避免使用 (传统) |
 |---------|------------------|----------------------|
-| **Input** | Enhanced Input | Legacy Input Bindings |
-| **Materials** | Substrate | Legacy Material System |
-| **Lighting** | Lumen + Megalights | Lightmaps + Limited Lights |
-| **Particles** | Niagara | Cascade |
-| **Audio** | MetaSounds | Sound Cue (for logic) |
-| **World Streaming** | World Partition | World Composition |
-| **Animation Retarget** | IK Rig + Retargeter | Old Retargeting |
-| **Geometry** | Nanite (high-poly) | Standard Static Mesh LODs |
+| **输入** | Enhanced Input | 传统的输入绑定 |
+| **材质** | Substrate | 传统的材质系统 |
+| **光照** | Lumen + Megalights | 光照贴图 (Lightmaps) + 数量受限的光源 |
+| **粒子** | Niagara | Cascade |
+| **音频** | MetaSounds | Sound Cue (用于逻辑) |
+| **世界流式传输** | 世界分区 (World Partition) | 世界构成 (World Composition) |
+| **动画重定向** | IK Rig + Retargeter | 旧的重定向系统 |
+| **几何体** | Nanite (高多边形) | 标准的静态网格体 LOD |
 
 ---
 
-**Sources:**
+**参考来源:**
 - https://docs.unrealengine.com/5.7/en-US/deprecated-and-removed-features/
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes

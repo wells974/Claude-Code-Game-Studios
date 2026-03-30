@@ -1,121 +1,120 @@
-# Reverse Documentation Workflow Example
+# 逆向生成文档工作流示例
 
-## Scenario
-Developer built a working skill tree system but never wrote a design doc.
-Code exists in `src/gameplay/skills/`, but `design/gdd/` has no skill-system.md.
-
----
-
-## Session Transcript
-
-**User:**
-```
-I have a working skill tree system in src/gameplay/skills/ with about 1200 lines
-of code. I never wrote a design doc. Can we create one from the implementation?
-```
-
-**Game-Designer (reads code, analyzes):**
-```
-I've analyzed your skill tree implementation. Here's what I found:
-
-STRUCTURE:
-- 3 skill trees: Combat, Survival, Tech
-- 5 tiers per tree (unlock via level + prerequisites)
-- Total 45 skills (15 per tree)
-- Cost: skill points (1 per level, can respec for gold)
-
-MECHANICS:
-- Passive skills (stat bonuses)
-- Active skills (abilities with cooldowns)
-- Synergy bonuses (cross-tree unlocks at tier 4+)
-
-IMPLEMENTATION DETAILS:
-- Data-driven (JSON files in assets/data/skills/)
-- Save-compatible (skill state serialized)
-- UI shows locked/unlocked/available states
-
-QUESTIONS before I draft the design doc:
-
-1. **Design Intent:** Was the 3-tree structure meant to represent player archetypes
-   (fighter/survivor/engineer) or playstyle flexibility?
-
-2. **Respec Cost:** Respec costs gold - is this meant to:
-   - Discourage frequent respecs (commitment to builds)?
-   - Create a gold sink (economy balance)?
-   - Or should it be free (experimentation encouraged)?
-
-3. **Synergy System:** Cross-tree synergies appear at tier 4. Was this:
-   - Intentional (reward hybrid builds late-game)?
-   - Or emergent (accidentally creates hybrid meta)?
-
-4. **Balance Philosophy:** I see some skills are clearly better (tier-5 passive
-   is +50% damage). Is this:
-   - Power fantasy (late-game should feel OP)?
-   - Or unbalanced (needs tuning)?
-```
-
-**User:**
-```
-Good questions! Here's the intent:
-
-1. Yes, the 3 trees are archetypes but I want flexibility
-2. Respec should be cheap - I want experimentation
-3. Synergies were intentional - hybrid builds are a feature
-4. Yeah, tier 5 is meant to be powerful, but +50% might be too much
-```
-
-**Game-Designer:**
-```
-Perfect, that clarifies the vision. Let me draft the design doc:
-
-[Shows draft of design/gdd/skill-system.md]
-
-SECTIONS:
-1. Overview (3-tree system, hybrid-friendly, respec-encouraged)
-2. Design Pillars:
-   - Archetype clarity (each tree has identity)
-   - Build flexibility (no lock-in, cheap respec)
-   - Synergy rewards (cross-tree combinations viable)
-3. Detailed Design (tree structure, unlock rules, respec)
-4. Balance Framework (tier power curve, synergy limits)
-5. Edge Cases (respec during combat? max skills? cap?)
-6. Dependencies (UI, save system, tutorial)
-7. Acceptance Criteria (all trees viable, 10+ hybrid builds, clear tooltips)
-8. Open Questions:
-   - Should respec cost scale with level or stay flat?
-   - Tier 5 damage bonus: tune to +30% or keep +50%?
-
-**May I write this to design/gdd/skill-system.md?**
-```
-
-**User:**
-```
-Yes, write it. But let's tune tier 5 to +30% and make respec cost scale.
-```
-
-**Game-Designer:**
-```
-✅ Written to design/gdd/skill-system.md
-✅ Marked as [REVERSE-DOCUMENTED FROM IMPLEMENTATION]
-✅ Added TODO: Update tier-5 passive to +30% in assets/data/skills/combat-tree.json
-✅ Added TODO: Implement scaling respec cost formula
-
-Next steps:
-- Run /balance-check to validate skill tree progression curve?
-- Create ADR documenting why 3 trees instead of 5?
-- Update tutorial to explain hybrid synergies?
-```
+## 场景
+开发者构建了一个可用的技能树系统，但从未编写过设计文档。
+代码存在于 `src/gameplay/skills/` 中，但 `design/gdd/` 目录下没有 `skill-system.md`。
 
 ---
 
-## Key Observations
+## 会话记录
 
-1. **Agent asked clarifying questions** - didn't just describe code
-2. **Separated intent from implementation** - user corrected "accidental" imbalance
-3. **Design doc captures "why"** - not just "what the code does"
-4. **Identified missing pieces** - edge cases not in code
-5. **Flagged follow-up work** - balance tuning, ADRs, tutorial
+**用户:**
+```
+我在 src/gameplay/skills/ 中有一个可用的技能树系统，大约有 1200 行代码。
+我从未写过设计文档。我们能根据实现代码创建一个吗？
+```
 
-## Outcome
+**游戏设计师 (game-designer) (阅读代码并分析):**
+```
+我分析了你的技能树实现代码。这是我的发现：
 
-The design doc now exists and **matches reality** while also capturing the **intended vision**. Future changes will reference this doc, and new team members understand the *why* behind decisions.
+结构 (STRUCTURE):
+- 3 个技能树：战斗 (Combat)、生存 (Survival)、科技 (Tech)
+- 每棵树 5 个阶级 (通过等级 + 前置条件解锁)
+- 总共 45 个技能 (每棵树 15 个)
+- 成本：技能点 (每升一级获得 1 点，可以用金币重置)
+
+机制 (MECHANICS):
+- 被动技能 (属性加成)
+- 主动技能 (有冷却时间的能力)
+- 协同奖励 (在 4 阶及以上跨树解锁)
+
+实现细节 (IMPLEMENTATION DETAILS):
+- 数据驱动 (JSON 文件位于 assets/data/skills/)
+- 兼容存档 (技能状态可序列化)
+- UI 显示锁定/解锁/可用状态
+
+在起草设计文档之前的几个问题 (QUESTIONS)：
+
+1. **设计意图:** 这 3 棵树的结构是为了代表玩家的原型 (战士/生存者/工程师)，
+   还是为了提供游玩风格的灵活性？
+
+2. **重置成本:** 重置需要花费金币 - 这是为了：
+   - 阻止频繁的重置 (鼓励对构建的承诺)？
+   - 作为一个金币回收机制 (经济平衡)？
+   - 还是应该免费 (鼓励实验)？
+
+3. **协同系统:** 跨树协同在第 4 阶出现。这是：
+   - 有意为之的 (奖励游戏后期的混合构建)？
+   - 还是涌现出来的 (意外创造了混合流派 meta)？
+
+4. **平衡哲学:** 我看到有些技能明显更好 (5 阶被动是 +50% 伤害)。这是：
+   - 力量幻想 (游戏后期应该感觉很 OP)？
+   - 还是不平衡 (需要调整)？
+```
+
+**用户:**
+```
+问得好！这里是我的意图：
+
+1. 是的，这 3 棵树是原型，但我希望有灵活性。
+2. 重置应该很便宜 - 我希望玩家去实验。
+3. 协同是有意的 - 混合构建是一项特性。
+4. 没错，第 5 阶本来就应该很强大，但是 +50% 可能有点太多了。
+```
+
+**游戏设计师 (game-designer):**
+```
+完美，这澄清了愿景。让我起草设计文档：
+
+[展示 design/gdd/skill-system.md 的草稿]
+
+章节 (SECTIONS):
+1. 概述 (3 树系统，对混合构建友好，鼓励重置)
+2. 设计支柱：
+   - 原型清晰度 (每棵树都有自己的特征)
+   - 构建灵活性 (不锁定，廉价重置)
+   - 协同奖励 (跨树组合是可行的)
+3. 详细设计 (树结构，解锁规则，重置)
+4. 平衡框架 (阶级力量曲线，协同限制)
+5. 边缘情况 (战斗中重置？技能升满？上限？)
+6. 依赖项 (UI，存档系统，教程)
+7. 验收标准 (所有树都可行，10+ 种混合构建，清晰的工具提示)
+8. 未决问题：
+   - 重置成本应该随等级递增还是保持固定？
+   - 5 阶伤害加成：调整为 +30% 还是保持 +50%？
+
+**我可以将此内容写入 design/gdd/skill-system.md 吗？**
+```
+
+**用户:**
+```
+可以，写吧。不过让我们把 5 阶调整为 +30%，并让重置成本随等级递增。
+```
+
+**游戏设计师 (game-designer):**
+```
+✅ 已写入 design/gdd/skill-system.md
+✅ 已标记为 [根据实现代码逆向生成的文档 (REVERSE-DOCUMENTED FROM IMPLEMENTATION)]
+✅ 添加了 TODO: 在 assets/data/skills/combat-tree.json 中更新 5 阶被动至 +30%
+✅ 添加了 TODO: 实现递增的重置成本公式
+
+后续步骤：
+- 运行 /balance-check 来验证技能树的进度曲线？
+- 创建一个 ADR 记录为什么是 3 棵树而不是 5 棵？
+- 更新教程以解释混合协同作用？
+```
+
+---
+
+## 关键观察
+
+1. **智能体提出了澄清性问题** - 没有仅仅描述代码是什么。
+2. **将意图与实现分开** - 用户纠正了“意外”的不平衡。
+3. **设计文档捕捉到了“为什么”** - 而不仅仅是“代码做了什么”。
+4. **识别出了缺失的部分** - 代码中没有的边缘情况。
+5. **标记了后续工作** - 平衡调整，ADR，教程。
+
+## 结果
+
+设计文档现在不仅存在且**符合实际情况**，同时还捕捉到了**预期的愿景**。未来的更改将参考此文档，新的团队成员也能理解决策背后的*原因*。

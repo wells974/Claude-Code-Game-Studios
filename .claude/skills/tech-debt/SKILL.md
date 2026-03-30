@@ -1,70 +1,70 @@
 ---
 name: tech-debt
-description: "Track, categorize, and prioritize technical debt across the codebase. Scans for debt indicators, maintains a debt register, and recommends repayment scheduling."
+description: "跟踪、分类并确定整个代码库中的技术债务优先级。扫描债务指标，维护债务登记册，并建议偿还计划。"
 argument-hint: "[scan|add|prioritize|report]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 ---
-When this skill is invoked:
+当调用此技能时：
 
-1. **Parse the subcommand** from the argument:
-   - `scan` — Scan the codebase for tech debt indicators
-   - `add` — Add a new tech debt entry manually
-   - `prioritize` — Re-prioritize the existing debt register
-   - `report` — Generate a summary report of current debt status
+1. **从参数中解析子命令**：
+   - `scan` (扫描) — 扫描代码库寻找技术债务指标
+   - `add` (添加) — 手动添加新的技术债务条目
+   - `prioritize` (排优先级) — 重新确定现有债务登记册的优先级
+   - `report` (报告) — 生成当前债务状态的摘要报告
 
-2. **For `scan`**:
-   - Search the codebase for debt indicators:
-     - `TODO` comments (count and categorize)
-     - `FIXME` comments (these are bugs disguised as debt)
-     - `HACK` comments (workarounds that need proper solutions)
-     - `@deprecated` markers
-     - Duplicated code blocks (similar patterns in multiple files)
-     - Files over 500 lines (potential god objects)
-     - Functions over 50 lines (potential complexity)
-   - Categorize each finding:
-     - **Architecture Debt**: Wrong abstractions, missing patterns, coupling issues
-     - **Code Quality Debt**: Duplication, complexity, naming, missing types
-     - **Test Debt**: Missing tests, flaky tests, untested edge cases
-     - **Documentation Debt**: Missing docs, outdated docs, undocumented APIs
-     - **Dependency Debt**: Outdated packages, deprecated APIs, version conflicts
-     - **Performance Debt**: Known slow paths, unoptimized queries, memory issues
-   - Update the debt register at `docs/tech-debt-register.md`
+2. **对于 `scan`**:
+   - 在代码库中搜索债务指标：
+     - `TODO` 注释（统计并分类）
+     - `FIXME` 注释（这些是伪装成债务的错误）
+     - `HACK` 注释（需要适当解决方案的临时变通方法）
+     - `@deprecated` 标记
+     - 重复的代码块（多个文件中相似的模式）
+     - 超过 500 行的文件（潜在的上帝对象 (god objects)）
+     - 超过 50 行的函数（潜在的复杂度过高）
+   - 对每个发现进行分类：
+     - **架构债务 (Architecture Debt)**：错误的抽象、缺失的模式、耦合问题
+     - **代码质量债务 (Code Quality Debt)**：重复、复杂度过高、命名不当、缺失类型
+     - **测试债务 (Test Debt)**：缺失测试、不稳定的测试、未测试的边缘情况
+     - **文档债务 (Documentation Debt)**：缺失文档、过时的文档、未记录的 API
+     - **依赖债务 (Dependency Debt)**：过时的包、废弃的 API、版本冲突
+     - **性能债务 (Performance Debt)**：已知的慢路径、未优化的查询、内存问题
+   - 更新位于 `docs/tech-debt-register.md` 的债务登记册
 
-3. **For `add`**:
-   - Prompt for: description, category, affected files, estimated fix effort, impact if left unfixed
-   - Append to the debt register
+3. **对于 `add`**:
+   - 提示输入：描述、类别、受影响的文件、预估修复工作量、如果不修复的影响
+   - 追加到债务登记册中
 
-4. **For `prioritize`**:
-   - Read the debt register
-   - Score each item by: `(impact_if_unfixed * frequency_of_encounter) / fix_effort`
-   - Re-sort the register by priority score
-   - Recommend which items to include in the next sprint
+4. **对于 `prioritize`**:
+   - 读取债务登记册
+   - 对每个项目进行评分：`(如果不修复的影响 * 遇到频率) / 修复工作量`
+   - 根据优先级得分重新排序登记册
+   - 建议在下一个冲刺中包含哪些项目
 
-5. **For `report`**:
-   - Read the debt register
-   - Generate summary statistics:
-     - Total items by category
-     - Total estimated fix effort
-     - Items added vs resolved since last report
-     - Trending direction (growing / stable / shrinking)
-   - Flag any items that have been in the register for more than 3 sprints
-   - Output the report
+5. **对于 `report`**:
+   - 读取债务登记册
+   - 生成摘要统计信息：
+     - 按类别划分的项目总数
+     - 总预估修复工作量
+     - 自上次报告以来新增与已解决的项目
+     - 趋势方向（增长 / 稳定 / 减少）
+   - 标记任何在登记册中存在超过 3 个冲刺的项目
+   - 输出报告
 
-### Debt Register Format
+### 债务登记册格式
 
 ```markdown
-## Technical Debt Register
-Last updated: [Date]
-Total items: [N] | Estimated total effort: [T-shirt sizes summed]
+## 技术债务登记册
+最后更新: [日期]
+项目总数: [N] | 预估总工作量: [T恤尺码加总，例如 S/M/L]
 
-| ID | Category | Description | Files | Effort | Impact | Priority | Added | Sprint |
+| ID | 类别 | 描述 | 文件 | 工作量 | 影响 | 优先级 | 添加日期 | 冲刺 |
 |----|----------|-------------|-------|--------|--------|----------|-------|--------|
-| TD-001 | [Cat] | [Description] | [files] | [S/M/L/XL] | [Low/Med/High/Critical] | [Score] | [Date] | [Sprint to fix or "Backlog"] |
+| TD-001 | [类别] | [描述] | [文件列表] | [S/M/L/XL] | [低/中/高/致命] | [得分] | [日期] | [修复的冲刺或"待办"] |
 ```
 
-### Rules
-- Tech debt is not inherently bad — it is a tool. The register tracks conscious decisions.
-- Every debt entry must explain WHY it was accepted (deadline, prototype, missing info)
-- "Scan" should run at least once per sprint to catch new debt
-- Items older than 3 sprints without action should either be fixed or consciously accepted with a documented reason
+### 规则
+- 技术债务本质上并不坏 —— 它是一个工具。登记册跟踪的是有意识的决定。
+- 每个债务条目都必须解释**为什么**它被接受（截止日期、原型设计、信息缺失）。
+- “扫描”应该每个冲刺至少运行一次以捕捉新的债务。
+- 超过 3 个冲刺未采取行动的较旧项目，要么应该被修复，要么应该带着记录在案的原因被有意识地接受。

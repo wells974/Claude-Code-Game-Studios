@@ -1,10 +1,10 @@
-# Hook Input/Output Schemas
+# 钩子输入/输出 Schema (Schema)
 
-This documents the JSON payloads each Claude Code hook receives on stdin for every event type.
+本文档记录了每个 Claude Code 钩子在每次事件类型时，通过标准输入 (stdin) 接收的 JSON 载荷 (payloads)。
 
-## PreToolUse
+## PreToolUse (工具使用前)
 
-Fired before a tool is executed. Can **allow** (exit 0) or **block** (exit 2).
+在工具执行之前触发。可以**允许 (allow)** (退出状态 0) 或**阻止 (block)** (退出状态 2)。
 
 ### PreToolUse: Bash
 
@@ -19,7 +19,7 @@ Fired before a tool is executed. Can **allow** (exit 0) or **block** (exit 2).
 }
 ```
 
-### PreToolUse: Write
+### PreToolUse: Write (写入)
 
 ```json
 {
@@ -31,7 +31,7 @@ Fired before a tool is executed. Can **allow** (exit 0) or **block** (exit 2).
 }
 ```
 
-### PreToolUse: Edit
+### PreToolUse: Edit (编辑)
 
 ```json
 {
@@ -44,7 +44,7 @@ Fired before a tool is executed. Can **allow** (exit 0) or **block** (exit 2).
 }
 ```
 
-### PreToolUse: Read
+### PreToolUse: Read (读取)
 
 ```json
 {
@@ -55,11 +55,11 @@ Fired before a tool is executed. Can **allow** (exit 0) or **block** (exit 2).
 }
 ```
 
-## PostToolUse
+## PostToolUse (工具使用后)
 
-Fired after a tool completes. **Cannot block** (exit code ignored for blocking). Stderr messages are shown as warnings.
+在工具执行完成后触发。**不能阻止 (Cannot block)**（阻止时的退出状态码会被忽略）。标准错误 (Stderr) 消息将作为警告显示。
 
-### PostToolUse: Write
+### PostToolUse: Write (写入)
 
 ```json
 {
@@ -72,7 +72,7 @@ Fired after a tool completes. **Cannot block** (exit code ignored for blocking).
 }
 ```
 
-### PostToolUse: Edit
+### PostToolUse: Edit (编辑)
 
 ```json
 {
@@ -86,9 +86,9 @@ Fired after a tool completes. **Cannot block** (exit code ignored for blocking).
 }
 ```
 
-## SubagentStart
+## SubagentStart (子智能体启动)
 
-Fired when a subagent is spawned via the Task tool.
+当通过 Task (任务) 工具生成子智能体时触发。
 
 ```json
 {
@@ -98,29 +98,29 @@ Fired when a subagent is spawned via the Task tool.
 }
 ```
 
-## SessionStart
+## SessionStart (会话开始)
 
-Fired when a Claude Code session begins. **No stdin input** — the hook just runs and its stdout is shown to Claude as context.
+当 Claude Code 会话开始时触发。**没有标准输入 (No stdin input)** — 钩子只是运行，其标准输出 (stdout) 将作为上下文显示给 Claude。
 
-## PreCompact
+## PreCompact (压缩前)
 
-Fired before context window compression. **No stdin input** — the hook runs to save state before compression occurs.
+在上下文窗口压缩之前触发。**没有标准输入 (No stdin input)** — 钩子运行以在发生压缩之前保存状态。
 
-## Stop
+## Stop (停止)
 
-Fired when the Claude Code session ends. **No stdin input** — the hook runs for cleanup and logging.
+当 Claude Code 会话结束时触发。**没有标准输入 (No stdin input)** — 钩子运行以进行清理和记录。
 
-## Exit Code Reference
+## 退出状态码参考
 
-| Exit Code | Meaning | Applicable Events |
+| 退出状态码 | 含义 | 适用的事件 |
 |-----------|---------|-------------------|
-| 0 | Allow / Success | All events |
-| 2 | Block (stderr shown to Claude) | PreToolUse only |
-| Other | Treated as error, tool proceeds | All events |
+| 0 | 允许 (Allow) / 成功 (Success) | 所有事件 |
+| 2 | 阻止 (Block) (stderr 显示给 Claude) | 仅限 PreToolUse |
+| 其他 | 被视为错误，工具继续执行 | 所有事件 |
 
-## Notes
+## 注意事项
 
-- Hooks receive JSON on **stdin** (pipe). Use `INPUT=$(cat)` to capture.
-- Parse with `jq` if available, fall back to `grep` for cross-platform compatibility.
-- On Windows, `grep -P` (Perl regex) is often unavailable. Use `grep -E` (POSIX extended) instead.
-- Path separators may be `\` on Windows. Normalize with `sed 's|\\|/|g'` when comparing paths.
+- 钩子通过**标准输入 (stdin)** (管道) 接收 JSON。使用 `INPUT=$(cat)` 进行捕获。
+- 如果可用，使用 `jq` 进行解析；为了跨平台兼容性，可以退而使用 `grep`。
+- 在 Windows 上，`grep -P` (Perl 正则表达式) 通常不可用。请改用 `grep -E` (POSIX 扩展)。
+- Windows 上的路径分隔符可能是 `\`。在比较路径时，请使用 `sed 's|\\|/|g'` 进行规范化。

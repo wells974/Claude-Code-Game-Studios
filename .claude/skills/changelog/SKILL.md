@@ -1,6 +1,6 @@
 ---
 name: changelog
-description: "Auto-generates a changelog from git commits, sprint data, and design documents. Produces both internal and player-facing versions."
+description: "从 git 提交、冲刺数据和设计文档自动生成更新日志。生成内部版本和面向玩家的版本。"
 argument-hint: "[version|sprint-number]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash
@@ -9,125 +9,107 @@ context: |
   !git tag --list --sort=-v:refname 2>/dev/null | head -5
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the argument** for the target version or sprint number. If a version
-   is given, use the corresponding git tag. If a sprint number is given, use
-   the sprint date range.
+1. **读取参数**以获取目标版本或冲刺编号。如果给定了版本，请使用相应的 git 标签。如果给定了冲刺编号，请使用冲刺日期范围。
 
-1b. **Check git availability** — Verify the repository is initialized:
-   - Run `git rev-parse --is-inside-work-tree` to confirm git is available
-   - If not a git repo, inform the user and abort gracefully
+1b. **检查 git 可用性** —— 验证代码库是否已初始化：
+   - 运行 `git rev-parse --is-inside-work-tree` 以确认 git 可用
+   - 如果不是 git 代码库，请通知用户并优雅地中止
 
-2. **Read the git log** since the last tag or release:
-   ```
+2. **读取 git 日志**，从上一个标签或版本发布开始：
+   ```bash
    git log --oneline [last-tag]..HEAD
    ```
-   If no tags exist, read the full log or a reasonable recent range (last 100
-   commits).
+   如果没有标签，则读取完整日志或合理的近期范围（最后 100 次提交）。
 
-3. **Read sprint reports** from `production/sprints/` for the relevant period
-   to understand planned work and context behind changes.
+3. **读取冲刺报告**（来自 `production/sprints/` 对应时期），以了解计划的工作和更改背后的上下文。
 
-4. **Read completed design documents** from `design/gdd/` for any new features
-   that were implemented during this period.
+4. **读取已完成的设计文档**（来自 `design/gdd/`），以查找在此期间实现的任何新功能。
 
-5. **Categorize every change** into one of these categories:
-   - **New Features**: Entirely new gameplay systems, modes, or content
-   - **Improvements**: Enhancements to existing features, UX improvements,
-     performance gains
-   - **Bug Fixes**: Corrections to broken behavior
-   - **Balance Changes**: Tuning of gameplay values, difficulty, economy
-   - **Known Issues**: Issues the team is aware of but have not yet resolved
+5. **将每项更改分类**到以下类别之一：
+   - **新功能 (New Features)**：全新的玩法系统、模式或内容
+   - **改进 (Improvements)**：对现有功能的增强、UX 改进、性能提升
+   - **错误修复 (Bug Fixes)**：纠正损坏的行为
+   - **平衡性调整 (Balance Changes)**：调整玩法数值、难度、经济
+   - **已知问题 (Known Issues)**：团队已知但尚未解决的问题
 
-6. **Generate the INTERNAL changelog** (full technical detail):
+6. **生成内部更新日志 (INTERNAL changelog)**（完整的技术细节）：
 
 ```markdown
-# Internal Changelog: [Version]
-Date: [Date]
-Sprint(s): [Sprint numbers covered]
-Commits: [Count] ([first-hash]..[last-hash])
+# 内部更新日志: [版本]
+日期: [日期]
+冲刺: [涵盖的冲刺编号]
+提交数: [数量] ([first-hash]..[last-hash])
 
-## New Features
-- [Feature Name] -- [Technical description, affected systems]
-  - Commits: [hash1], [hash2]
-  - Owner: [who implemented it]
-  - Design doc: [link if applicable]
+## 新功能
+- [功能名称] -- [技术描述，受影响的系统]
+  - 提交: [hash1], [hash2]
+  - 负责人: [谁实现的]
+  - 设计文档: [链接，如果适用]
 
-## Improvements
-- [Improvement] -- [What changed technically and why]
-  - Commits: [hashes]
-  - Owner: [who]
+## 改进
+- [改进项] -- [技术上改变了什么以及为什么]
+  - 提交: [hashes]
+  - 负责人: [谁]
 
-## Bug Fixes
-- [BUG-ID] [Description of bug and root cause]
-  - Fix: [What was changed]
-  - Commits: [hashes]
-  - Owner: [who]
+## 错误修复
+- [BUG-ID] [错误的描述和根本原因]
+  - 修复: [更改了什么]
+  - 提交: [hashes]
+  - 负责人: [谁]
 
-## Balance Changes
-- [What was tuned] -- [Old value -> New value] -- [Design intent]
-  - Owner: [who]
+## 平衡性调整
+- [调整了什么] -- [旧值 -> 新值] -- [设计意图]
+  - 负责人: [谁]
 
-## Technical Debt / Refactoring
-- [What was cleaned up and why]
-  - Commits: [hashes]
+## 技术债务 / 重构
+- [清理了什么以及为什么]
+  - 提交: [hashes]
 
-## Known Issues
-- [Issue description] -- [Severity] -- [ETA for fix if known]
+## 已知问题
+- [问题描述] -- [严重程度] -- [预计修复时间，如果已知]
 
-## Metrics
-- Total commits: [N]
-- Files changed: [N]
-- Lines added: [N]
-- Lines removed: [N]
+## 指标
+- 总提交数: [N]
+- 更改的文件数: [N]
+- 增加的行数: [N]
+- 删除的行数: [N]
 ```
 
-7. **Generate the PLAYER-FACING changelog** (friendly, non-technical):
+7. **生成面向玩家的更新日志 (PLAYER-FACING changelog)**（友好、非技术性）：
 
 ```markdown
-# What is New in [Version]
+# [版本] 更新内容
 
-## New Features
-- **[Feature Name]**: [Player-friendly description of what they can now do
-  and why it is exciting. Focus on the experience, not the implementation.]
+## 新功能
+- **[功能名称]**: [以玩家友好的方式描述他们现在能做什么以及为什么这很令人兴奋。专注于体验，而不是实现细节。]
 
-## Improvements
-- **[What improved]**: [How this makes the game better for the player.
-  Be specific but avoid jargon.]
+## 改进
+- **[改进了什么]**: [这如何让玩家获得更好的游戏体验。要具体但避免使用专业术语。]
 
-## Bug Fixes
-- Fixed an issue where [describe what the player experienced, not what was
-  wrong in the code]
-- Fixed [player-visible symptom]
+## 错误修复
+- 修复了 [描述玩家体验到的问题，而不是代码里错了什么] 的问题
+- 修复了 [玩家可见的症状]
 
-## Balance Changes
-- [What changed in player-understandable terms and the design intent.
-  Example: "Healing potions now restore 50 HP (up from 30) -- we felt
-  players needed more recovery options in late-game encounters."]
+## 平衡性调整
+- [用玩家能理解的语言描述发生了什么变化以及设计意图。例如：“生命药水现在恢复 50 点生命值（从 30 点上调） —— 我们觉得玩家在游戏后期的战斗中需要更多的恢复选项。”]
 
-## Known Issues
-- We are aware of [issue description in player terms] and are working on a
-  fix. [Workaround if one exists.]
+## 已知问题
+- 我们已知晓 [用玩家语言描述的问题] 并正在努力修复。[如果存在解决方法，请提供。]
 
 ---
-Thank you for playing! Your feedback helps us make the game better.
-Report issues at [link].
+感谢您的游玩！您的反馈有助于我们把游戏做得更好。
+在 [链接] 报告问题。
 ```
 
-8. **Output both changelogs** to the user. The internal changelog is the
-   primary working document. The player-facing changelog is ready for
-   community posting after review.
+8. **将两份更新日志输出**给用户。内部更新日志是主要的工作文档。面向玩家的更新日志在审核后可准备发布给社区。
 
-### Guidelines
+### 指南
 
-- Never expose internal code references, file paths, or developer names in
-  the player-facing changelog
-- Group related changes together rather than listing individual commits
-- If a commit message is unclear, check the associated files and sprint data
-  for context
-- Balance changes should always include the design reasoning, not just the
-  numbers
-- Known issues should be honest -- players appreciate transparency
-- If the git history is messy (merge commits, reverts, fixup commits), clean
-  up the narrative rather than listing every commit literally
+- **永远不要**在面向玩家的更新日志中暴露内部代码引用、文件路径或开发者姓名
+- 将相关的更改组合在一起，而不是列出单独的提交
+- 如果提交信息不清楚，请检查相关文件和冲刺数据以获取上下文
+- 平衡性调整应该始终包含设计原因，而不仅仅是数字
+- 已知问题应该诚实 —— 玩家欣赏透明度
+- 如果 git 历史很乱（合并提交、还原、修复提交），请清理叙述，而不是按字面意思列出每一次提交

@@ -3,13 +3,13 @@ paths:
   - "src/networking/**"
 ---
 
-# Network Code Rules
+# 网络代码规则
 
-- Server is AUTHORITATIVE for all gameplay-critical state — never trust the client
-- All network messages must be versioned for forward/backward compatibility
-- Client predicts locally, reconciles with server — implement rollback for mispredictions
-- Handle disconnection, reconnection, and host migration gracefully
-- Rate-limit all network logging to prevent log flooding
-- All networked values must specify replication strategy: reliable/unreliable, frequency, interpolation
-- Bandwidth budget: define and track per-message-type bandwidth usage
-- Security: validate all incoming packet sizes and field ranges
+- 服务器对所有影响玩法的关键状态具有**权威性** —— 永远不要信任客户端
+- 所有网络消息必须进行版本控制，以实现向前/向后兼容性
+- 客户端在本地进行预测，并与服务器进行协调 —— 针对错误预测实现回滚 (rollback)
+- 优雅地处理断开连接、重新连接和主机迁移
+- 对所有网络日志进行速率限制，以防止日志泛滥
+- 所有联网的数值必须指定复制策略：可靠/不可靠、频率、插值
+- 带宽预算：定义并跟踪每种消息类型的带宽使用情况
+- 安全性：验证所有传入数据包的大小和字段范围

@@ -1,356 +1,44 @@
-# Unreal Engine 5.7 — PCG (Procedural Content Generation)
+# 程序化内容生成 (Procedural Content Generation - PCG)
 
-**Last verified:** 2026-02-13
-**Status:** Production-Ready (as of UE 5.7)
-**Plugin:** `PCG` (built-in, enable in Plugins)
+**最后验证日期:** 2026-02-13
 
----
+## 概述
+PCG 框架是虚幻引擎用于世界构建的内置工具集。在 UE 5.7 中，它已生产就绪。
+它旨在自动执行生成环境、植被、建筑结构甚至游戏元素的过程。
 
-## Overview
+## 核心组件
 
-**Procedural Content Generation (PCG)** is Unreal's node-based framework for generating
-procedural content at massive scale. It's designed for populating large open worlds with
-foliage, rocks, props, buildings, and other environmental detail.
+### 1. PCG 图 (PCG Graph)
+定义生成逻辑的基于节点的资源。
+- **输入:** 可以是样条线(splines)、景观(landscapes)、边界体积(bounding volumes)或来自其他 Actor 的数据。
+- **操作:** 采样点、过滤数据、投影到表面、执行数学运算。
+- **输出:** 生成静态网格体(Static Meshes)、Actor 甚至其他数据结构。
 
-**Use PCG for:**
-- Procedural foliage placement (trees, grass, rocks)
-- Biome-based environment generation
-- Road/path generation
-- Building/structure placement
-- World detail population (props, clutter)
+### 2. PCG 组件 (PCG Component)
+附加到关卡中的 Actor 上（例如，一个 `PCG Volume`）以执行 PCG 图。
 
-**DON'T use PCG for:**
-- Gameplay logic (use Blueprints/C++)
-- One-off manual placement (use editor tools)
+### 3. 属性与数据 (Attributes & Data)
+PCG 节点传递携带数据的点云 (Point Clouds)。每个点可以具有位置、旋转、缩放，以及自定义属性（如密度、生物群落类型等）。
 
-**⚠️ Note:** PCG was experimental in UE 5.0-5.6, became production-ready in UE 5.7.
+## 现代工作流 (UE 5.7)
 
----
+### 1. 替代传统植被 (Foliage)
+PCG 越来越多地被用来取代旧的 Foliage 画笔工具，用于大规模环境的构建。
+- **旧方法:** 用刷子手动绘制树木。
+- **PCG 方法:** 创建一个图表，在地形斜坡 < 30 度且高度 > 1000 个单位的地方对点进行采样。在该图中添加树木的网格体生成器(Mesh Spawner)。将 PCG 体积拖放到你的世界中；树木会自动填充。
 
-## Core Concepts
+### 2. 与世界分区 (World Partition) 集成
+PCG 在设计时就考虑了 World Partition。
+- 巨大的 PCG 图可以跨越整个世界，并且在运行时只执行加载的部分。
+- 使用 **PCG Partition Actor** 将大型生成任务划分为可管理的块(chunks)。
 
-### 1. **PCG Graph**
-- Node-based graph (similar to Material Editor)
-- Defines generation rules
+### 3. 蓝图和 C++ 扩展
+虽然 PCG 图有许多内置节点，但你可以通过创建自定义节点来扩展它：
+- **蓝图:** 创建 `UPCGBlueprintElement` 的子类。
+- **C++:** 创建自定义的 PCG 节点和执行类，以实现对性能要求极高的程序化操作。
 
-### 2. **PCG Component**
-- Placed in level, executes PCG Graph
-- Generates content in defined volume
+## 最佳实践
 
-### 3. **PCG Data**
-- Point data (positions, rotations, scales)
-- Spline data (paths, roads, rivers)
-- Volume data (density, biome masks)
-
-### 4. **Nodes**
-- **Samplers**: Generate points (Grid, Poisson, Surface)
-- **Filters**: Remove points based on rules (Density, Tag, Bounds)
-- **Modifiers**: Transform points (Offset, Rotate, Scale)
-- **Spawners**: Instantiate meshes/actors at points
-
----
-
-## Setup
-
-### 1. Enable Plugin
-
-`Edit > Plugins > PCG > Enabled > Restart`
-
-### 2. Create PCG Volume
-
-1. Place Actors > Volumes > PCG Volume
-2. Scale volume to desired generation area
-
-### 3. Create PCG Graph
-
-1. Content Browser > PCG > PCG Graph
-2. Open PCG Graph Editor
-
----
-
-## Basic Workflow
-
-### Example: Forest Generation
-
-#### 1. Create PCG Graph
-
-**Node Setup:**
-```
-Input (Volume)
-  ↓
-Surface Sampler (sample volume surface, points per m²: 0.5)
-  ↓
-Density Filter (use texture mask or noise)
-  ↓
-Static Mesh Spawner (tree meshes)
-  ↓
-Output
-```
-
-#### 2. Assign Graph to Volume
-
-1. Select PCG Volume
-2. Details Panel > PCG Component > Graph = Your PCG Graph
-3. Click "Generate" button
-
----
-
-## Key Node Types
-
-### Samplers (Point Generation)
-
-#### Grid Sampler
-- Regular grid of points
-- Configure:
-  - **Grid Size**: Distance between points
-  - **Offset**: Random offset per point
-
-#### Poisson Disk Sampler
-- Random points with minimum distance
-- Configure:
-  - **Points Per m²**: Density
-  - **Min Distance**: Spacing between points
-
-#### Surface Sampler
-- Points on mesh surfaces or landscape
-- Configure:
-  - **Points Per m²**: Density
-  - **Surface Only**: Only surface, not volume
-
----
-
-### Filters (Point Removal)
-
-#### Density Filter
-- Remove points based on density value
-- Input: Texture or noise
-- Use for: Biome masks, clearings, paths
-
-#### Tag Filter
-- Filter points by tag
-- Use for: Conditional spawning
-
-#### Bounds Filter
-- Keep only points within bounds
-- Use for: Limiting generation to specific areas
-
----
-
-### Modifiers (Point Transformation)
-
-#### Rotate
-- Randomize point rotation
-- Configure:
-  - **Min/Max Rotation**: Rotation range per axis
-
-#### Scale
-- Randomize point scale
-- Configure:
-  - **Min/Max Scale**: Scale range
-
-#### Project to Ground
-- Snap points to landscape surface
-
----
-
-### Spawners (Mesh/Actor Instantiation)
-
-#### Static Mesh Spawner
-- Spawn static meshes at points
-- Configure:
-  - **Mesh List**: Array of meshes (random selection)
-  - **Culling Distance**: LOD/culling settings
-
-#### Actor Spawner
-- Spawn Blueprint actors at points
-- Use for: Gameplay actors, interactive objects
-
----
-
-## Data Sources
-
-### Landscape
-- Use landscape as input for sampling
-- Automatically projects to landscape height
-
-### Splines
-- Generate content along splines (roads, rivers, paths)
-- Example: Trees along path
-
-### Textures
-- Use textures as density masks
-- Paint biomes, clearings, areas
-
----
-
-## Biome Example (Mixed Forest)
-
-### Graph Setup
-
-```
-Input (Landscape)
-  ↓
-Surface Sampler (density: 1.0)
-  ↓
-┌─────────────────┬─────────────────┐
-│ Tree Biome      │ Rock Biome      │
-│ (density > 0.5) │ (density < 0.5) │
-├─────────────────┼─────────────────┤
-│ Tree Spawner    │ Rock Spawner    │
-└─────────────────┴─────────────────┘
-  ↓
-Merge
-  ↓
-Output
-```
-
----
-
-## Spline-Based Generation (Road with Trees)
-
-### 1. Create PCG Graph
-
-```
-Spline Input
-  ↓
-Spline Sampler (sample along spline)
-  ↓
-Offset (offset from spline path)
-  ↓
-Tree Spawner
-  ↓
-Output
-```
-
-### 2. Add Spline Component to PCG Volume
-
-1. PCG Volume > Add Component > Spline
-2. Draw spline path
-3. PCG Graph reads spline data
-
----
-
-## Runtime Generation
-
-### Trigger Generation from C++
-
-```cpp
-#include "PCGComponent.h"
-
-UPCGComponent* PCGComp = /* Get PCG Component */;
-PCGComp->Generate(); // Execute PCG graph
-```
-
-### Stream Generation (Large Worlds)
-
-- PCG automatically streams with World Partition
-- Only generates content in loaded cells
-
----
-
-## Performance
-
-### Optimization Tips
-
-- Use **culling distance** on spawned meshes (LOD)
-- Limit **density** (fewer points = better performance)
-- Use **Hierarchical Instanced Static Meshes (HISM)** for repeated meshes
-- Enable **streaming** for large worlds
-
-### Debug Performance
-
-```cpp
-// Console commands:
-// pcg.graph.debug 1 - Show PCG debug info
-// stat pcg - Show PCG performance stats
-```
-
----
-
-## Common Patterns
-
-### Forest with Clearings
-
-```
-Surface Sampler
-  ↓
-Density Filter (noise texture with clearings)
-  ↓
-Tree Spawner (pine, oak, birch)
-```
-
----
-
-### Rocks on Steep Slopes
-
-```
-Landscape Input
-  ↓
-Surface Sampler
-  ↓
-Slope Filter (angle > 30°)
-  ↓
-Rock Spawner
-```
-
----
-
-### Props Along Road
-
-```
-Spline Input (road spline)
-  ↓
-Spline Sampler
-  ↓
-Offset (side of road)
-  ↓
-Street Light Spawner
-```
-
----
-
-## Debugging
-
-### PCG Debug Visualization
-
-```cpp
-// Console commands:
-// pcg.debug.display 1 - Show points and generation bounds
-// pcg.debug.colormode points - Color-code points
-```
-
-### Graph Debugging
-
-- PCG Graph Editor > Debug > Show Debug Points
-- Visualize points at each node in the graph
-
----
-
-## Migration from UE 5.6 (Experimental) to 5.7 (Production)
-
-### API Changes
-
-```cpp
-// ❌ OLD (5.6 experimental API):
-// Some nodes renamed, API unstable
-
-// ✅ NEW (5.7 production API):
-// Stable node types, documented API
-```
-
-**Migration:** Rebuild PCG graphs using stable 5.7 nodes. Test thoroughly.
-
----
-
-## Limitations
-
-- **Not for gameplay logic**: Use Blueprints/C++ for game rules
-- **Large graphs can be slow**: Optimize with filters and density reduction
-- **Runtime generation overhead**: Pre-generate when possible
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/procedural-content-generation-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/pcg-quick-start-in-unreal-engine/
-- UE 5.7 Release Notes (PCG Production-Ready announcement)
+- **保持模块化:** 不要构建一个巨大的图来完成整个森林。构建较小的图（一个用于大树，一个用于地面覆盖物，一个用于岩石）并通过子图(Subgraphs)将它们组合起来。
+- **调试:** 使用 PCG 图中的 "A" 热键检查任何节点的输出点。这会以可视化的方式显示在你的关卡中，让你确切地看到数据在每一步的情况。
+- **确定性 (Determinism):** PCG 是确定性的。相同的图和相同的输入总是产生相同的输出。如果你想要变化，请更改图实例上的随机种子(Random Seed)。

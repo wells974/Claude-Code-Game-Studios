@@ -1,72 +1,72 @@
 ---
 name: balance-check
-description: "Analyzes game balance data files, formulas, and configuration to identify outliers, broken progressions, degenerate strategies, and economy imbalances. Use after modifying any balance-related data or design."
+description: "分析游戏平衡数据文件、公式和配置，以识别异常值、损坏的进度、退化的策略和经济失衡。在修改任何与平衡相关的数据或设计后使用。"
 argument-hint: "[system-name|path-to-data-file]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Identify the balance domain** from the argument.
+1. **从参数中识别平衡领域**。
 
-2. **Read relevant data files** from `assets/data/` and `design/balance/`.
+2. **阅读相关数据文件**，从 `assets/data/` 和 `design/balance/` 获取。
 
-3. **Read the design document** for the system being checked from `design/gdd/`.
+3. **阅读设计文档**，从 `design/gdd/` 获取正在检查的系统的文档。
 
-4. **Perform analysis**:
+4. **进行分析**：
 
-   For **combat balance**:
-   - Calculate DPS for all weapons/abilities at each power tier
-   - Check time-to-kill at each tier
-   - Identify any options that dominate all others (strictly better)
-   - Check if defensive options can create unkillable states
-   - Verify damage type/resistance interactions are balanced
+   对于 **战斗平衡 (combat balance)**：
+   - 计算每个能力层级的所有武器/技能的 DPS (每秒伤害)
+   - 检查每个层级的击杀时间 (time-to-kill)
+   - 识别任何在所有情况下都占据绝对优势的选项 (strictly better)
+   - 检查防御选项是否会造成无法被击杀的状态
+   - 验证伤害类型/抗性交互是否平衡
 
-   For **economy balance**:
-   - Map all resource faucets and sinks with flow rates
-   - Project resource accumulation over time
-   - Check for infinite resource loops
-   - Verify gold sinks scale with gold generation
-   - Check if any items are never worth purchasing
+   对于 **经济平衡 (economy balance)**：
+   - 映射所有资源的产出点 (faucets) 和消耗点 (sinks) 及其流动率
+   - 预测资源随时间的积累情况
+   - 检查是否存在无限的资源循环
+   - 验证金币消耗是否随金币产出成比例缩放
+   - 检查是否有任何物品永远不值得购买
 
-   For **progression balance**:
-   - Plot the XP curve and power curve
-   - Check for dead zones (no meaningful progression for too long)
-   - Check for power spikes (sudden jumps in capability)
-   - Verify content gates align with expected player power
-   - Check if skip/grind strategies break intended pacing
+   对于 **进度平衡 (progression balance)**：
+   - 绘制经验值 (XP) 曲线和能力曲线
+   - 检查是否存在“死区” (长时间没有有意义的进度)
+   - 检查能力飙升点 (能力的突然跃升)
+   - 验证内容门槛是否与预期的玩家能力相符
+   - 检查跳过/刷怪 (skip/grind) 策略是否破坏了预期的节奏
 
-   For **loot balance**:
-   - Calculate expected time to acquire each rarity tier
-   - Check pity timer math
-   - Verify no loot is strictly useless at any stage
-   - Check inventory pressure vs acquisition rate
+   对于 **战利品平衡 (loot balance)**：
+   - 计算获得每个稀有度层级的预期时间
+   - 检查保底机制 (pity timer) 的数学计算
+   - 验证在任何阶段都没有完全无用的战利品
+   - 检查背包压力与获取率的关系
 
-5. **Output the analysis**:
+5. **输出分析结果**：
 
-```
-## Balance Check: [System Name]
+```markdown
+## 平衡性检查: [系统名称]
 
-### Data Sources Analyzed
-- [List of files read]
+### 分析的数据源
+- [读取的文件列表]
 
-### Health Summary: [HEALTHY / CONCERNS / CRITICAL ISSUES]
+### 健康状况摘要: [健康 (HEALTHY) / 有隐患 (CONCERNS) / 严重问题 (CRITICAL ISSUES)]
 
-### Outliers Detected
-| Item/Value | Expected Range | Actual | Issue |
+### 检测到的异常值
+| 物品/数值 | 预期范围 | 实际值 | 问题 |
 |-----------|---------------|--------|-------|
 
-### Degenerate Strategies Found
-- [Strategy description and why it is problematic]
+### 发现的退化策略
+- [策略描述以及为什么它是有问题的]
 
-### Progression Analysis
-[Graph description or table showing progression curve health]
+### 进度分析
+[描述进度曲线健康状况的图表说明或表格]
 
-### Recommendations
-| Priority | Issue | Suggested Fix | Impact |
+### 建议
+| 优先级 | 问题 | 建议修复 | 影响 |
 |----------|-------|--------------|--------|
 
-### Values That Need Attention
-[Specific values with suggested adjustments and rationale]
+### 需要注意的数值
+[具有建议调整和基本原理的具体数值]
 ```

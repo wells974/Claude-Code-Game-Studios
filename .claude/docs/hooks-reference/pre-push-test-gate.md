@@ -1,26 +1,23 @@
-# Hook: pre-push-test-gate
+# 钩子: pre-push-test-gate (推送前测试门控)
 
-## Trigger
+## 触发器 (Trigger)
 
-Runs before any push to a remote branch. Mandatory for pushes to `develop`
-and `main`.
+在向远程分支进行任何推送 (push) 之前运行。对于推送到 `develop` 和 `main` 分支是强制性的。
 
-## Purpose
+## 目的 (Purpose)
 
-Ensures the build compiles, unit tests pass, and critical smoke tests pass
-before code reaches shared branches. This is the last automated quality gate
-before code affects other developers.
+确保构建能够编译、单元测试通过，并且关键的冒烟测试通过后，代码才能到达共享分支。这是代码影响其他开发者之前的最后一道自动化质量关卡。
 
-## Implementation
+## 实现 (Implementation)
 
 ```bash
 #!/bin/bash
-# Pre-push hook: Build and test gate
+# 推送前钩子: 构建和测试门控
 
 REMOTE="$1"
 URL="$2"
 
-# Only enforce full gate for develop and main
+# 仅对 develop 和 main 分支强制执行完整的关卡检查
 PROTECTED_BRANCHES="develop main"
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
 
@@ -32,49 +29,48 @@ for branch in $PROTECTED_BRANCHES; do
     fi
 done
 
-echo "=== Pre-Push Quality Gate ==="
+echo "=== 推送前质量关卡 ==="
 
-# Step 1: Build
-echo "Building..."
-# Adapt to your build system:
+# 步骤 1: 构建
+echo "构建中 (Building)..."
+# 适配您的构建系统:
 # make build || exit 1
 # dotnet build || exit 1
 # cargo build || exit 1
-echo "Build: PASS"
+echo "构建: 通过 (PASS)"
 
-# Step 2: Unit tests
-echo "Running unit tests..."
-# Adapt to your test framework:
+# 步骤 2: 单元测试
+echo "运行单元测试..."
+# 适配您的测试框架:
 # python -m pytest tests/unit/ -x || exit 1
 # dotnet test tests/unit/ || exit 1
 # cargo test || exit 1
-echo "Unit tests: PASS"
+echo "单元测试: 通过 (PASS)"
 
 if [ "$FULL_GATE" = true ]; then
-    # Step 3: Integration tests (only for protected branches)
-    echo "Running integration tests..."
+    # 步骤 3: 集成测试 (仅针对受保护的分支)
+    echo "运行集成测试..."
     # python -m pytest tests/integration/ -x || exit 1
-    echo "Integration tests: PASS"
+    echo "集成测试: 通过 (PASS)"
 
-    # Step 4: Smoke tests
-    echo "Running smoke tests..."
+    # 步骤 4: 冒烟测试
+    echo "运行冒烟测试..."
     # python -m pytest tests/playtest/smoke/ -x || exit 1
-    echo "Smoke tests: PASS"
+    echo "冒烟测试: 通过 (PASS)"
 
-    # Step 5: Performance regression check
-    echo "Checking performance baselines..."
+    # 步骤 5: 性能衰退检查
+    echo "检查性能基准..."
     # python tools/ci/perf_check.py || exit 1
-    echo "Performance: PASS"
+    echo "性能: 通过 (PASS)"
 fi
 
-echo "=== All gates passed ==="
+echo "=== 所有关卡均已通过 ==="
 exit 0
 ```
 
-## Agent Integration
+## 智能体集成 (Agent Integration)
 
-When this hook fails:
-1. Build failure: invoke `lead-programmer` to diagnose
-2. Unit test failure: invoke `qa-tester` to identify the failing test and
-   `gameplay-programmer` or relevant programmer to fix
-3. Performance regression: invoke `performance-analyst` to analyze
+当此钩子检查失败时：
+1. 构建失败：调用 `lead-programmer` (主程序员) 进行诊断
+2. 单元测试失败：调用 `qa-tester` (QA 测试员) 识别失败的测试，并调用 `gameplay-programmer` 或相关程序员进行修复
+3. 性能衰退：调用 `performance-analyst` (性能分析师) 进行分析

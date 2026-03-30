@@ -1,93 +1,93 @@
 ---
 name: perf-profile
-description: "Structured performance profiling workflow. Identifies bottlenecks, measures against budgets, and generates optimization recommendations with priority rankings."
+description: "结构化的性能分析工作流。识别瓶颈，与预算进行对比测量，并生成按优先级排序的优化建议。"
 argument-hint: "[system-name or 'full']"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash
 ---
-When this skill is invoked:
+当调用此技能时：
 
-1. **Determine scope** from the argument:
-   - If a system name: focus profiling on that specific system
-   - If `full`: run a comprehensive profile across all systems
+1. **从参数中确定范围**：
+   - 如果是系统名称：集中分析该特定系统
+   - 如果是 `full`：在所有系统上运行全面的分析
 
-2. **Read performance budgets** — Check for existing performance targets in design docs or CLAUDE.md:
-   - Target FPS (e.g., 60fps = 16.67ms frame budget)
-   - Memory budget (total and per-system)
-   - Load time targets
-   - Draw call budgets
-   - Network bandwidth limits (if multiplayer)
+2. **读取性能预算** — 检查设计文档或 CLAUDE.md 中现有的性能目标：
+   - 目标帧率 (FPS)（例如，60fps = 16.67ms 帧预算）
+   - 内存预算（总计和每个系统）
+   - 加载时间目标
+   - Draw call 预算
+   - 网络带宽限制（如果是多人游戏）
 
-3. **Analyze the codebase** for common performance issues:
+3. **分析代码库**以查找常见的性能问题：
 
-   **CPU Profiling Targets**:
-   - `_process()` / `Update()` / `Tick()` functions — list all and estimate cost
-   - Nested loops over large collections
-   - String operations in hot paths
-   - Allocation patterns in per-frame code
-   - Unoptimized search/sort over game entities
-   - Expensive physics queries (raycasts, overlaps) every frame
+   **CPU 分析目标**：
+   - `_process()` / `Update()` / `Tick()` 函数 — 列出所有函数并估算开销
+   - 对大型集合的嵌套循环
+   - 热路径中的字符串操作
+   - 每帧代码中的分配模式
+   - 对游戏实体未优化的搜索/排序
+   - 每帧昂贵的物理查询（射线检测、重叠检测）
 
-   **Memory Profiling Targets**:
-   - Large data structures and their growth patterns
-   - Texture/asset memory footprint estimates
-   - Object pool vs instantiate/destroy patterns
-   - Leaked references (objects that should be freed but aren't)
-   - Cache sizes and eviction policies
+   **内存分析目标**：
+   - 大型数据结构及其增长模式
+   - 纹理/资产内存占用估算
+   - 对象池 vs 实例化/销毁模式
+   - 泄漏的引用（应该被释放但没有被释放的对象）
+   - 缓存大小和驱逐策略
 
-   **Rendering Targets** (if applicable):
-   - Draw call estimates
-   - Overdraw from overlapping transparent objects
-   - Shader complexity
-   - Unoptimized particle systems
-   - Missing LODs or occlusion culling
+   **渲染目标**（如果适用）：
+   - Draw call 估算
+   - 重叠透明对象造成的过度绘制 (Overdraw)
+   - 着色器复杂度
+   - 未优化的粒子系统
+   - 缺少 LOD 或遮挡剔除 (occlusion culling)
 
-   **I/O Targets**:
-   - Save/load performance
-   - Asset loading patterns (sync vs async)
-   - Network message frequency and size
+   **I/O 目标**：
+   - 保存/加载性能
+   - 资产加载模式（同步 vs 异步）
+   - 网络消息频率和大小
 
-4. **Generate the profiling report**:
+4. **生成分析报告**：
 
    ```markdown
-   ## Performance Profile: [System or Full]
-   Generated: [Date]
+   ## 性能分析: [系统名称或全面分析(Full)]
+   生成日期: [日期]
 
-   ### Performance Budgets
-   | Metric | Budget | Estimated Current | Status |
+   ### 性能预算
+   | 指标 | 预算 | 估算当前值 | 状态 |
    |--------|--------|-------------------|--------|
-   | Frame time | [16.67ms] | [estimate] | [OK/WARNING/OVER] |
-   | Memory | [target] | [estimate] | [OK/WARNING/OVER] |
-   | Load time | [target] | [estimate] | [OK/WARNING/OVER] |
-   | Draw calls | [target] | [estimate] | [OK/WARNING/OVER] |
+   | 帧时间 | [16.67ms] | [估算值] | [正常(OK)/警告(WARNING)/超标(OVER)] |
+   | 内存 | [目标值] | [估算值] | [正常(OK)/警告(WARNING)/超标(OVER)] |
+   | 加载时间 | [目标值] | [估算值] | [正常(OK)/警告(WARNING)/超标(OVER)] |
+   | Draw calls | [目标值] | [估算值] | [正常(OK)/警告(WARNING)/超标(OVER)] |
 
-   ### Hotspots Identified
-   | # | Location | Issue | Estimated Impact | Fix Effort |
+   ### 识别出的热点
+   | # | 位置 | 问题 | 估算影响 | 修复工作量 |
    |---|----------|-------|------------------|------------|
-   | 1 | [file:line] | [description] | [High/Med/Low] | [S/M/L] |
-   | 2 | [file:line] | [description] | [High/Med/Low] | [S/M/L] |
+   | 1 | [文件:行号] | [描述] | [高/中/低] | [小/中/大] |
+   | 2 | [文件:行号] | [描述] | [高/中/低] | [小/中/大] |
 
-   ### Optimization Recommendations (Priority Order)
-   1. **[Title]** — [Description of the optimization]
-      - Location: [file:line]
-      - Expected gain: [estimate]
-      - Risk: [Low/Med/High]
-      - Approach: [How to implement]
+   ### 优化建议 (按优先级排序)
+   1. **[标题]** — [优化描述]
+      - 位置: [文件:行号]
+      - 预期收益: [估算值]
+      - 风险: [低/中/高]
+      - 方法: [如何实现]
 
-   ### Quick Wins (< 1 hour each)
-   - [Simple optimization 1]
-   - [Simple optimization 2]
+   ### 快速修复 (每个 < 1 小时)
+   - [简单的优化 1]
+   - [简单的优化 2]
 
-   ### Requires Investigation
-   - [Area that needs actual runtime profiling to determine impact]
+   ### 需要调查
+   - [需要实际运行时分析来确定影响的区域]
    ```
 
-5. **Output the report** with a summary: top 3 hotspots, estimated headroom vs budget, and recommended next action.
+5. **输出报告**并附带摘要：前 3 个热点、与预算相比的估算余量，以及建议的下一步行动。
 
-### Rules
-- Never optimize without measuring first — gut feelings about performance are unreliable
-- Recommendations must include estimated impact — "make it faster" is not actionable
-- Profile on target hardware, not just development machines
-- Distinguish between CPU-bound, GPU-bound, and I/O-bound bottlenecks
-- Consider worst-case scenarios (maximum entities, lowest spec hardware, worst network conditions)
-- Static analysis (this skill) identifies candidates; runtime profiling confirms
+### 规则
+- 永远不要在没有事先测量的情况下进行优化 —— 对性能的直觉是不可靠的
+- 建议必须包含估算影响 —— “让它变快”是不可操作的
+- 在目标硬件上进行分析，而不仅仅是在开发机器上
+- 区分受限于 CPU、受限于 GPU 和受限于 I/O 的瓶颈
+- 考虑最坏的情况（最大实体数、最低规格硬件、最差网络条件）
+- 静态分析（此技能）识别候选项；运行时分析进行确认

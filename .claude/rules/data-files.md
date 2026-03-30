@@ -3,20 +3,20 @@ paths:
   - "assets/data/**"
 ---
 
-# Data File Rules
+# 数据文件规则
 
-- All JSON files must be valid JSON — broken JSON blocks the entire build pipeline
-- File naming: lowercase with underscores only, following `[system]_[name].json` pattern
-- Every data file must have a documented schema (either JSON Schema or documented in the corresponding design doc)
-- Numeric values must include comments or companion docs explaining what the numbers mean
-- Use consistent key naming: camelCase for keys within JSON files
-- No orphaned data entries — every entry must be referenced by code or another data file
-- Version data files when making breaking schema changes
-- Include sensible defaults for all optional fields
+- 所有 JSON 文件必须是有效的 JSON —— 损坏的 JSON 会阻塞整个构建管线
+- 文件命名：仅使用小写字母和下划线，遵循 `[系统]_[名称].json` 模式
+- 每个数据文件都必须有记录的 schema（JSON Schema 或记录在相应的设计文档中）
+- 数值必须包含注释或配套文档来解释这些数字的含义
+- 使用一致的键命名：JSON 文件内的键使用 camelCase（小驼峰命名法）
+- 不允许存在孤立的数据条目 —— 每个条目都必须被代码或另一个数据文件引用
+- 进行破坏性的 schema 更改时，需对数据文件进行版本控制
+- 为所有可选字段包含合理的默认值
 
-## Examples
+## 示例
 
-**Correct** naming and structure (`combat_enemies.json`):
+**正确** 的命名和结构 (`combat_enemies.json`):
 
 ```json
 {
@@ -35,7 +35,7 @@ paths:
 }
 ```
 
-**Incorrect** (`EnemyData.json`):
+**错误** (`EnemyData.json`):
 
 ```json
 {
@@ -43,4 +43,4 @@ paths:
 }
 ```
 
-Violations: uppercase filename, uppercase key, no `[system]_[name]` pattern, missing required fields.
+违规项：大写文件名、大写键名、没有遵循 `[系统]_[名称]` 模式、缺少必填字段。

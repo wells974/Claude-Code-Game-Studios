@@ -1,25 +1,24 @@
-# Coding Standards
+# 编码标准
 
-- All game code must include doc comments on public APIs
-- Every system must have a corresponding architecture decision record in `docs/architecture/`
-- Gameplay values must be data-driven (external config), never hardcoded
-- All public methods must be unit-testable (dependency injection over singletons)
-- Commits must reference the relevant design document or task ID
-- **Verification-driven development**: Write tests first when adding gameplay systems.
-  For UI changes, verify with screenshots. Compare expected output to actual output
-  before marking work complete. Every implementation should have a way to prove it works.
+- 所有游戏代码必须在公共 API 上包含文档注释
+- 每个系统必须在 `docs/architecture/` 中有相应的架构决策记录 (ADR)
+- 玩法数值必须是数据驱动的（外部配置），绝不能硬编码
+- 所有公共方法必须是可单元测试的（优先使用依赖注入而不是单例）
+- 提交 (Commits) 必须引用相关的设计文档或任务 ID
+- **验证驱动开发 (Verification-driven development)**：在添加玩法系统时，先编写测试。
+  对于 UI 更改，使用屏幕截图进行验证。在将工作标记为完成之前，将预期输出与实际输出进行比较。每一个实现都应该有一种方法来证明它能正常工作。
 
-# Design Document Standards
+# 设计文档标准
 
-- All design docs use Markdown
-- Each mechanic has a dedicated document in `design/gdd/`
-- Documents must include these 8 required sections:
-  1. **Overview** -- one-paragraph summary
-  2. **Player Fantasy** -- intended feeling and experience
-  3. **Detailed Rules** -- unambiguous mechanics
-  4. **Formulas** -- all math defined with variables
-  5. **Edge Cases** -- unusual situations handled
-  6. **Dependencies** -- other systems listed
-  7. **Tuning Knobs** -- configurable values identified
-  8. **Acceptance Criteria** -- testable success conditions
-- Balance values must link to their source formula or rationale
+- 所有设计文档都使用 Markdown 格式
+- 每个机制在 `design/gdd/` 中都有一个专用的文档
+- 文档必须包含以下 8 个必需的部分：
+  1. **概述 (Overview)** -- 一段话的摘要
+  2. **玩家幻想 (Player Fantasy)** -- 预期的感觉和体验
+  3. **详细规则 (Detailed Rules)** -- 明确无歧义的机制
+  4. **公式 (Formulas)** -- 所有数学计算都使用变量定义
+  5. **边缘情况 (Edge Cases)** -- 处理不寻常的情况
+  6. **依赖关系 (Dependencies)** -- 列出依赖的其他系统
+  7. **调整旋钮 (Tuning Knobs)** -- 确定可配置的数值
+  8. **验收标准 (Acceptance Criteria)** -- 可测试的成功条件
+- 平衡数值必须链接到它们的源公式或基本原理

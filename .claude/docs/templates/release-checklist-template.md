@@ -1,125 +1,125 @@
-# Release Checklist: [Version] -- [Platform]
+# 发布检查表: [版本] -- [平台]
 
-**Release Date**: [Target Date]
-**Release Manager**: [Name]
-**Status**: [ ] GO / [ ] NO-GO
-
----
-
-## Build Verification
-
-- [ ] Clean build succeeds on all target platforms
-- [ ] No compiler warnings (zero-warning policy)
-- [ ] Build version number set correctly: `[version]`
-- [ ] Build is reproducible from tagged commit: `[commit hash]`
-- [ ] Build size within budget: [actual] / [budget]
-- [ ] All assets included and loading correctly
-- [ ] No debug/development features enabled in release build
+**发布日期 (Release Date)**: [目标日期]
+**发布经理 (Release Manager)**: [姓名]
+**状态 (Status)**: [ ] 推进 (GO) / [ ] 暂缓 (NO-GO)
 
 ---
 
-## Quality Gates
+## 构建验证 (Build Verification)
 
-### Critical Bugs
-- [ ] Zero S1 (Critical) bugs open
-- [ ] Zero S2 (Major) bugs -- or documented exceptions below:
+- [ ] 在所有目标平台上干净地构建成功
+- [ ] 没有编译器警告（零警告政策）
+- [ ] 构建版本号设置正确: `[版本号]`
+- [ ] 构建可以从打标签的提交中复现: `[commit hash]`
+- [ ] 构建大小在预算内: [实际大小] / [预算大小]
+- [ ] 包含所有资产并正确加载
+- [ ] 在发布构建中没有启用调试/开发功能
 
-| Bug ID | Description | Exception Rationale | Approved By |
+---
+
+## 质量关卡 (Quality Gates)
+
+### 严重错误 (Critical Bugs)
+- [ ] 零个未解决的 S1 (致命) 错误
+- [ ] 零个 S2 (严重) 错误 -- 或在下方记录例外情况：
+
+| 错误 ID | 描述 | 例外理由 | 批准人 |
 | ---- | ---- | ---- | ---- |
 | | | | |
 
-### Test Coverage
-- [ ] All critical path features tested and signed off
-- [ ] Full regression suite passed: [pass rate]%
-- [ ] Soak test passed (4+ hours continuous play)
-- [ ] Edge case testing complete
+### 测试覆盖率 (Test Coverage)
+- [ ] 测试并签字确认所有关键路径功能
+- [ ] 通过完整的回归测试套件: [通过率]%
+- [ ] 浸入式测试 (Soak test) 通过（连续游玩 4 小时以上）
+- [ ] 边缘情况测试完成
 
-### Performance
-- [ ] Target FPS met on minimum spec: [actual] / [target] FPS
-- [ ] Memory usage within budget: [actual] / [budget] MB
-- [ ] Load times within budget: [actual] / [target] seconds
-- [ ] No memory leaks over extended play (soak test)
-- [ ] No frame drops below [threshold] in normal gameplay
-
----
-
-## Content Complete
-
-- [ ] All placeholder assets replaced with final versions
-- [ ] All player-facing text proofread
-- [ ] All text localization-ready (no hardcoded strings)
-- [ ] Localization complete for: [list locales]
-- [ ] Audio mix finalized and approved
-- [ ] Credits complete and accurate
-- [ ] Legal notices and third-party attributions complete
+### 性能 (Performance)
+- [ ] 在最低规格上达到目标帧率: [实际] / [目标] FPS
+- [ ] 内存使用在预算内: [实际] / [预算] MB
+- [ ] 加载时间在预算内: [实际] / [目标] 秒
+- [ ] 在长时间游玩中没有内存泄漏（浸入式测试）
+- [ ] 正常游戏过程中没有掉帧低于 [阈值] 的情况
 
 ---
 
-## Platform: PC
+## 内容完成 (Content Complete)
 
-- [ ] Minimum and recommended specs documented
-- [ ] Keyboard+mouse controls fully functional
-- [ ] Controller support tested (Xbox, PlayStation, generic)
-- [ ] Resolution scaling tested: 1080p, 1440p, 4K, ultrawide
-- [ ] Windowed, borderless, fullscreen modes working
-- [ ] Graphics settings save and load correctly
-- [ ] Store SDK integrated and tested: [Steam/Epic/GOG]
-- [ ] Achievements functional
-- [ ] Cloud saves functional
-
-## Platform: Console (if applicable)
-
-- [ ] TRC/TCR/Lotcheck requirements met
-- [ ] Platform controller prompts correct
-- [ ] Suspend/resume works
-- [ ] User switching handled
-- [ ] Network loss handled gracefully
-- [ ] Storage full scenario handled
-- [ ] Parental controls respected
-- [ ] Certification submission prepared
+- [ ] 所有占位符资产替换为最终版本
+- [ ] 所有面向玩家的文本已校对
+- [ ] 所有文本已为本地化做好准备（没有硬编码字符串）
+- [ ] 以下语言的本地化已完成: [列出语言区域]
+- [ ] 音频混音已最终确定并获批
+- [ ] 致谢名单 (Credits) 完整且准确
+- [ ] 法律声明和第三方归属声明完整
 
 ---
 
-## Store and Distribution
+## 平台: PC
 
-- [ ] Store page metadata complete and proofread
-- [ ] Screenshots current and meet platform requirements
-- [ ] Trailer current
-- [ ] Key art and capsule images final
-- [ ] Age ratings obtained: [ ] ESRB [ ] PEGI [ ] Other
-- [ ] Legal: EULA, Privacy Policy, Terms of Service
-- [ ] Pricing configured for all regions
+- [ ] 记录了最低和推荐规格
+- [ ] 键盘+鼠标控制完全起作用
+- [ ] 控制器支持经过测试（Xbox, PlayStation, 通用）
+- [ ] 分辨率缩放经过测试: 1080p, 1440p, 4K, 带鱼屏 (ultrawide)
+- [ ] 窗口化、无边框、全屏模式正常工作
+- [ ] 图形设置正确保存和加载
+- [ ] 商店 SDK 集成并经过测试: [Steam/Epic/GOG]
+- [ ] 成就功能正常
+- [ ] 云存档功能正常
+
+## 平台: 主机 (Console) (如果适用)
+
+- [ ] 满足 TRC/TCR/Lotcheck 要求
+- [ ] 平台控制器提示正确
+- [ ] 挂起/恢复 (Suspend/resume) 正常工作
+- [ ] 处理了用户切换
+- [ ] 优雅地处理网络断开
+- [ ] 处理了存储空间满的情况
+- [ ] 尊重家长控制 (Parental controls)
+- [ ] 已准备好认证提交
 
 ---
 
-## Launch Readiness
+## 商店和分发 (Store and Distribution)
 
-- [ ] Analytics/telemetry verified and receiving data
-- [ ] Crash reporting configured: [service name]
-- [ ] Day-one patch prepared (if needed)
-- [ ] On-call team schedule set for first 72 hours
-- [ ] Community announcements drafted
-- [ ] Press/influencer keys prepared
-- [ ] Support team briefed on known issues
-- [ ] Rollback plan documented and tested
+- [ ] 商店页面元数据完整并已校对
+- [ ] 截图是最新的并符合平台要求
+- [ ] 预告片是最新的
+- [ ] 主视觉图 (Key art) 和胶囊图像是最终版本
+- [ ] 获得年龄评级: [ ] ESRB [ ] PEGI [ ] 其他
+- [ ] 法律文件: 最终用户许可协议 (EULA), 隐私政策, 服务条款 (ToS)
+- [ ] 所有区域的定价已配置
 
 ---
 
-## Sign-offs
+## 发布准备 (Launch Readiness)
 
-| Role | Name | Status | Date |
+- [ ] 分析/遥测配置已验证并正在接收数据
+- [ ] 崩溃报告已配置: [服务名称]
+- [ ] 首日补丁已准备就绪 (如果需要)
+- [ ] 前 72 小时的待命团队排班已设定
+- [ ] 社区公告已起草
+- [ ] 媒体/KOL (influencer) 评测 key 已准备就绪
+- [ ] 支持团队已了解已知问题
+- [ ] 回滚计划已记录并经过测试
+
+---
+
+## 签字确认 (Sign-offs)
+
+| 角色 | 姓名 | 状态 | 日期 |
 | ---- | ---- | ---- | ---- |
-| QA Lead | | [ ] Approved | |
-| Technical Director | | [ ] Approved | |
-| Producer | | [ ] Approved | |
-| Creative Director | | [ ] Approved | |
+| QA 主管 (QA Lead) | | [ ] 已批准 | |
+| 技术总监 (Technical Director) | | [ ] 已批准 | |
+| 制作人 (Producer) | | [ ] 已批准 | |
+| 创意总监 (Creative Director) | | [ ] 已批准 | |
 
 ---
 
-## Final Decision
+## 最终决定 (Final Decision)
 
-**GO / NO-GO**: ____________
+**推进 (GO) / 暂缓 (NO-GO)**: ____________
 
-**Rationale**: [Summary of readiness. If NO-GO, list specific blocking items and estimated time to resolve.]
+**理由**: [准备情况的摘要。如果是暂缓 (NO-GO)，列出具体的阻碍项目和预计解决时间。]
 
-**Notes**: [Any additional context, known risks accepted, or conditions on the release.]
+**备注**: [任何额外的背景信息、接受的已知风险或发布的条件。]

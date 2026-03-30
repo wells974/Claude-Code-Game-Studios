@@ -1,111 +1,104 @@
-# Level: [Level Name]
+# 关卡设计文档: [关卡名称]
 
-## Quick Reference
+*创建日期: [日期]*
+*状态: [草稿 (Draft) / 封区 (Blockout) / 美术阶段 (Art Pass) / 最终 (Final)]*
+*所有者: level-designer (关卡设计师)*
 
-- **Area/Region**: [Where in the game world]
-- **Type**: [Combat / Exploration / Puzzle / Hub / Boss / Mixed]
-- **Estimated Play Time**: [X-Y minutes]
-- **Difficulty**: [1-10 relative scale]
-- **Prerequisite**: [What the player must have done to reach this level]
-- **Status**: [Concept | Layout | Graybox | Art Pass | Polish | Final]
+---
 
-## Narrative Context
+## 概述 (Overview)
 
-- **Story Moment**: [Where in the narrative arc does this level occur]
-- **Narrative Purpose**: [What story beat this level delivers]
-- **Emotional Target**: [What the player should feel during this level]
-- **Lore Discoveries**: [What world-building the player can find here]
+| 方面 | 细节 |
+| ---- | ---- |
+| **位置 (Location)** | [游戏世界中的位置] |
+| **生物群系/主题 (Biome/Theme)** | [视觉/环境主题] |
+| **预计游玩时间 (Est. Playtime)** | [X 分钟] |
+| **关卡顺序 (Level Order)** | [第 X 章，第 Y 关] |
+| **主要目标 (Primary Objective)** | [玩家必须做什么才能完成关卡] |
 
-## Layout
+## 叙事目的 (Narrative Purpose)
 
-### Overview Map
+[这一关如何推进故事发展？玩家应该学到什么关于世界或角色的新东西？]
+
+- **开场状态**: [玩家刚进入关卡时的状态]
+- **结束状态**: [关卡结束时发生了什么改变]
+- **关键剧情点**: [在关卡中发生的具体叙事节拍]
+
+## 机制焦点 (Mechanical Focus)
+
+[此关卡引入或主要测试的机制是什么？]
+
+- **引入 (Introduces)**: [首次在这里出现的机制]
+- **发展 (Develops)**: [以前见过，但现在结合使用的机制]
+- **测试 (Tests)**: [玩家在这里必须掌握的机制]
+
+---
+
+## 流程和节奏 (Flow and Pacing)
+
+[按时间顺序描述玩家的旅程。使用强度图表 (Intensity Graph) 的概念。]
+
+### 节拍表 (Beat Sheet)
+
+| # | 区域/房间 | 强度 (1-10) | 描述 | 目的 |
+|---|-------------|------------------|-------------|---------|
+| 1 | [入口] | 2 | [安静的到达，建立基调] | 引导 (Onboarding) |
+| 2 | [房间 A] | 5 | [首次战斗/谜题遭遇] | 测试新机制 |
+| 3 | [走廊] | 3 | [低强度的穿越，收集品] | 休息 (Breather) |
+| 4 | [主要房间] | 8 | [重大冲突或复杂谜题] | 高潮 (Climax) |
+| 5 | [出口] | 1 | [奖励，叙事总结] | 冷却 (Wind down) |
+
+---
+
+## 遭遇战设计 (Encounter Design)
+
+[详细说明关卡中的主要战斗遭遇战或谜题。]
+
+### 遭遇战 A: [名称]
+- **位置**: [发生在哪里]
+- **敌人/元素**: [列表和数量]
+- **环境优势**: [掩体、危险物、高地]
+- **预期策略**: [玩家可能如何解决这个问题]
+
+### 遭遇战 B: [名称]
+[与上述结构相同]
+
+---
+
+## 关键资产需求 (Key Asset Requirements)
+
+### 独特环境资产 (Unique Environment Assets)
+- [地标 (Hero prop) / 关键地标]
+- [特定的障碍物或门]
+
+### 敌人/NPC (Enemies/NPCs)
+- [必须存在的特定变体]
+
+### 音频 (Audio)
+- [音乐线索触发器]
+- [特定的环境声景]
+
+---
+
+## 奖励和秘密 (Rewards and Secrets)
+
+- **关键路径奖励**: [完成关卡必须获得的物品]
+- **可选收集品**: [隐藏的物品和位置线索]
+- **秘密区域**: [如何找到它们以及包含什么]
+
+---
+
+## 参考地图/布局 (Reference Map/Layout)
+
+[在此处包含草图的 ASCII 表示或指向图像的链接。]
 
 ```
-[ASCII diagram of the level layout. Use these symbols:]
-[S] = Start point
-[E] = Exit/end point
-[C] = Combat encounter
-[P] = Puzzle
-[R] = Reward/loot
-[!] = Story beat
-[?] = Secret/optional
-[>] = One-way passage
-[=] = Two-way passage
-[@] = NPC
-[B] = Boss encounter
+[ASCII 布局草图]
 ```
 
-### Critical Path
+## 验收标准 (Acceptance Criteria)
 
-[The mandatory route through the level, step by step.]
-
-1. Player enters at [S]
-2. [Description of what happens along the path]
-3. Player exits at [E]
-
-### Optional Paths
-
-| Path | Access Requirement | Reward | Discovery Hint |
-|------|-------------------|--------|---------------|
-
-### Points of Interest
-
-| Location | Type | Description | Purpose |
-|----------|------|-------------|---------|
-
-## Encounters
-
-### Combat Encounters
-
-| ID | Position | Enemy Composition | Difficulty | Arena Notes |
-|----|----------|------------------|-----------|-------------|
-| E-01 | [Map ref] | [2x Grunt, 1x Ranged] | 3/10 | Open area, cover on flanks |
-| E-02 | [Map ref] | [1x Elite, 3x Grunt] | 5/10 | Narrow corridor, no retreat |
-
-### Non-Combat Encounters
-
-| ID | Position | Type | Description | Solution Hint |
-|----|----------|------|-------------|---------------|
-
-## Pacing Chart
-
-```
-Intensity
-10 |                              *
- 8 |                         *   * *
- 6 |            *  *        * * *   *
- 4 |     *  *  * ** *   *  *
- 2 | * ** ** *        * * *          *
- 0 |S-----------------------------------------E
-     [Start]    [Mid]              [Climax] [Exit]
-```
-
-[Describe the intended rhythm: where are the peaks, valleys, rest points?]
-
-## Audio Direction
-
-| Zone/Moment | Music Track | Ambience | Key SFX |
-|-------------|------------|----------|---------|
-| [Entry] | [Track] | [Ambient sounds] | [Door opening] |
-| [Combat] | [Combat music] | [Muted ambience] | [Combat SFX] |
-| [Post-combat] | [Calm transition] | [Return to ambience] | |
-
-## Visual Direction
-
-- **Lighting**: [Key, fill, ambient description]
-- **Color Palette**: [Dominant colors and why]
-- **Mood Board References**: [Description of visual references]
-- **Landmarks**: [Visible navigation aids and their locations]
-- **Sight Lines**: [What the player should see from key positions]
-
-## Collectibles and Secrets
-
-| Item | Location | Visibility | Hint | Required For |
-|------|----------|-----------|------|-------------|
-
-## Technical Notes
-
-- **Estimated Object Count**: [N]
-- **Streaming Zones**: [Where to break the level for streaming]
-- **Performance Concerns**: [Any known heavy areas]
-- **Required Systems**: [What game systems are active in this level]
+- [ ] 关键路径可以从头到尾游玩，没有阻碍
+- [ ] 性能保持在 [X] FPS 预算内
+- [ ] 玩家测试人员在没有提示的情况下不会在 [谜题/区域] 卡住超过 [X] 分钟
+- [ ] [其他特定于此关卡的标准]

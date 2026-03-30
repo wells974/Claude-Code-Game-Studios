@@ -1,338 +1,80 @@
-# Unreal Engine 5.7 — Navigation Module Reference
+# 虚幻引擎 5.7 - 导航与 AI (Navigation & AI)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 navigation improvements
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统
 
-## Overview
+1. **导航网格体 (NavMesh)**
+   - **NavMesh Bounds Volume (导航网格体边界体积):** 定义生成导航网格体的区域。
+   - **动态导航网格体 (Dynamic NavMesh):** 在运行时更新（例如，用于移动平台或程序化关卡）。
 
-UE 5.7 navigation systems:
-- **Nav Mesh**: Automatic pathfinding mesh for AI
-- **AI Controller**: Controls AI movement and behavior
-- **Behavior Trees**: AI decision-making (covered in AI module)
+2. **行为树 (Behavior Trees) & 黑板 (Blackboards)**
+   - **行为树:** 用于决策的层次化状态机。
+   - **黑板:** 存储行为树使用的数据（键/值对，例如“TargetActor”, “IsInvestigating”）。
 
----
+3. **环境查询系统 (Environment Query System - EQS)**
+   - 用于向环境提出问题（例如，“给我一个靠近玩家但在掩体后面的位置”）。
 
-## Nav Mesh Setup
+4. **AI 感知 (AI Perception)**
+   - 视觉(Sight)、听觉(Hearing)、伤害(Damage)感知，取代了旧的 PawnSensing 组件。
 
-### Add Nav Mesh Bounds Volume
+## 现代工作流 (5.7)
 
-1. Place Actors > Volumes > Nav Mesh Bounds Volume
-2. Scale to cover walkable areas
-3. Press `P` to toggle Nav Mesh visualization (green overlay)
+### 1. 世界分区与导航 (World Partition & Navigation)
+- 在大型开放世界中，导航数据作为 World Partition 的一部分被**流式传输**。
+- 不要在巨大的世界上构建一个单一的静态导航网格体。使用数据区块 (Data Chunks)。
 
-### Nav Mesh Settings
+### 2. 质量规避 (Mass Avoidance / Detour)
+- 使用 `CrowdManager` 处理密集的 AI 代理，以防止它们相互卡住。
 
-```cpp
-// Project Settings > Engine > Navigation System
-// - Generate Navigation Only Around Navigation Invokers: Performance optimization
-// - Auto Update Enabled: Rebuild NavMesh when geometry changes
-```
+### 3. StateTree (状态树 - UE5 新功能)
+- StateTree 是比行为树更新、更通用的状态机系统。
+- 虽然行为树仍然完全受支持且更常用于 AI，但 StateTree 在复杂的状态管理和动画逻辑中越来越受欢迎。
+- *提示：除非项目特别要求使用 StateTree，否则默认使用行为树进行 AI 开发，因为它的教程生态系统更成熟。*
 
----
-
-## AI Controller & Movement
-
-### Create AI Controller
+## C++ 示例：AI 感知设置
 
 ```cpp
-UCLASS()
-class AEnemyAIController : public AAIController {
-    GENERATED_BODY()
+// AMyAIController.cpp
+#include "Perception/AIPerceptionComponent.h"
+#include "Perception/AISenseConfig_Sight.h"
 
-public:
-    void BeginPlay() override {
-        Super::BeginPlay();
+AMyAIController::AMyAIController()
+{
+    // 创建感知组件
+    PerceptionComponent = CreateDefaultSubobject<UAIPerceptionComponent>(TEXT("PerceptionComponent"));
 
-        // Move to location
-        FVector TargetLocation = FVector(1000, 0, 0);
-        MoveToLocation(TargetLocation);
-    }
-};
-```
+    // 配置视觉
+    SightConfig = CreateDefaultSubobject<UAISenseConfig_Sight>(TEXT("Sight Config"));
+    SightConfig->SightRadius = 2000.f;
+    SightConfig->LoseSightRadius = 2500.f;
+    SightConfig->PeripheralVisionAngleDegrees = 90.f;
+    SightConfig->DetectionByAffiliation.bDetectEnemies = true;
+    SightConfig->DetectionByAffiliation.bDetectNeutrals = true;
+    SightConfig->DetectionByAffiliation.bDetectFriendlies = true;
 
-### Assign AI Controller to Pawn
+    PerceptionComponent->ConfigureSense(*SightConfig);
+    PerceptionComponent->SetDominantSense(SightConfig->GetSenseImplementation());
 
-```cpp
-UCLASS()
-class AEnemyCharacter : public ACharacter {
-    GENERATED_BODY()
-
-public:
-    AEnemyCharacter() {
-        // ✅ Assign AI Controller class
-        AIControllerClass = AEnemyAIController::StaticClass();
-        AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
-    }
-};
-```
-
----
-
-## Basic AI Movement
-
-### Move to Location
-
-```cpp
-AAIController* AIController = Cast<AAIController>(GetController());
-if (AIController) {
-    FVector TargetLocation = FVector(1000, 0, 0);
-    EPathFollowingRequestResult::Type Result = AIController->MoveToLocation(TargetLocation);
-
-    if (Result == EPathFollowingRequestResult::RequestSuccessful) {
-        UE_LOG(LogTemp, Warning, TEXT("Moving to location"));
-    }
+    // 绑定更新事件
+    PerceptionComponent->OnTargetPerceptionUpdated.AddDynamic(this, &AMyAIController::OnTargetDetected);
 }
-```
 
-### Move to Actor
-
-```cpp
-AActor* Target = /* Get target actor */;
-AIController->MoveToActor(Target, 100.0f); // Stop 100 units away
-```
-
-### Stop Movement
-
-```cpp
-AIController->StopMovement();
-```
-
----
-
-## Path Following Events
-
-### On Move Completed
-
-```cpp
-UCLASS()
-class AEnemyAIController : public AAIController {
-    GENERATED_BODY()
-
-public:
-    void BeginPlay() override {
-        Super::BeginPlay();
-
-        // Bind to move completed event
-        ReceiveMoveCompleted.AddDynamic(this, &AEnemyAIController::OnMoveCompleted);
-    }
-
-    UFUNCTION()
-    void OnMoveCompleted(FAIRequestID RequestID, EPathFollowingResult::Type Result) {
-        if (Result == EPathFollowingResult::Success) {
-            UE_LOG(LogTemp, Warning, TEXT("Reached destination"));
-        } else {
-            UE_LOG(LogTemp, Warning, TEXT("Failed to reach destination"));
-        }
-    }
-};
-```
-
----
-
-## Pathfinding Queries
-
-### Find Path to Location
-
-```cpp
-#include "NavigationSystem.h"
-#include "NavigationPath.h"
-
-UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
-if (NavSys) {
-    FVector Start = GetActorLocation();
-    FVector End = TargetLocation;
-
-    FPathFindingQuery Query;
-    Query.StartLocation = Start;
-    Query.EndLocation = End;
-    Query.NavData = NavSys->GetDefaultNavDataInstance();
-
-    FPathFindingResult Result = NavSys->FindPathSync(Query);
-
-    if (Result.IsSuccessful()) {
-        UNavigationPath* NavPath = Result.Path.Get();
-        // Use path points: NavPath->GetPathPoints()
-    }
-}
-```
-
-### Check if Location is Reachable
-
-```cpp
-UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
-FNavLocation OutLocation;
-bool bReachable = NavSys->ProjectPointToNavigation(TargetLocation, OutLocation);
-
-if (bReachable) {
-    UE_LOG(LogTemp, Warning, TEXT("Location is reachable"));
-}
-```
-
----
-
-## Nav Mesh Modifiers
-
-### Nav Modifier Volume (Block/Allow Areas)
-
-1. Place Actors > Volumes > Nav Modifier Volume
-2. Configure Area Class (e.g., NavArea_Null to block, NavArea_LowHeight for crouching)
-
----
-
-## Custom Nav Areas
-
-### Create Custom Nav Area
-
-```cpp
-UCLASS()
-class UNavArea_Jump : public UNavArea {
-    GENERATED_BODY()
-
-public:
-    UNavArea_Jump() {
-        DefaultCost = 10.0f; // Higher cost = AI avoids unless necessary
-        FixedAreaEnteringCost = 100.0f; // One-time cost to enter
-    }
-};
-```
-
-### Use Custom Nav Area
-
-```cpp
-// Assign to Nav Modifier Volume or geometry
-```
-
----
-
-## Nav Mesh Generation
-
-### Rebuild Nav Mesh at Runtime
-
-```cpp
-UNavigationSystemV1* NavSys = UNavigationSystemV1::GetCurrent(GetWorld());
-NavSys->Build(); // Rebuild entire NavMesh
-```
-
-### Dynamic Nav Mesh (Moving Obstacles)
-
-```cpp
-// Enable: Project Settings > Navigation System > Runtime Generation = Dynamic
-
-// Mark actor as dynamic obstacle:
-UStaticMeshComponent* Mesh = /* Get mesh */;
-Mesh->SetCanEverAffectNavigation(true);
-Mesh->bDynamicObstacle = true;
-```
-
----
-
-## Nav Links (Off-Mesh Connections)
-
-### Nav Link Proxy (Jump, Teleport)
-
-1. Place Actors > Navigation > Nav Link Proxy
-2. Set up start and end points
-3. Configure:
-   - **Direction**: One-way or bidirectional
-   - **Smart Link**: Animate character during traversal
-
----
-
-## Crowd Management
-
-### Detour Crowd (Avoid Overlapping)
-
-```cpp
-// Enable: Character Movement Component > Avoidance Enabled = true
-
-// Configure avoidance group and flags
-UCharacterMovementComponent* MoveComp = GetCharacterMovement();
-MoveComp->SetAvoidanceGroup(1);
-MoveComp->SetGroupsToAvoid(1);
-MoveComp->SetAvoidanceEnabled(true);
-```
-
----
-
-## Performance Tips
-
-### Nav Mesh Optimization
-
-```cpp
-// Reduce tile size for large worlds:
-// Project Settings > Navigation System > Cell Size = 19 (default)
-
-// Use Navigation Invokers for dynamic generation:
-// Only generate NavMesh around players/important actors
-```
-
----
-
-## Debugging
-
-### Visualize Nav Mesh
-
-```cpp
-// Console commands:
-// show navigation - Toggle NavMesh visualization
-// p - Toggle NavMesh (editor viewport)
-
-// Draw debug path:
-if (NavPath) {
-    for (int i = 0; i < NavPath->GetPathPoints().Num() - 1; i++) {
-        DrawDebugLine(GetWorld(), NavPath->GetPathPoints()[i], NavPath->GetPathPoints()[i + 1], FColor::Green, false, 5.0f, 0, 5.0f);
-    }
-}
-```
-
----
-
-## Common Patterns
-
-### Patrol Between Waypoints
-
-```cpp
-UPROPERTY(EditAnywhere, Category = "AI")
-TArray<AActor*> PatrolPoints;
-
-int32 CurrentPatrolIndex = 0;
-
-void OnMoveCompleted(FAIRequestID RequestID, EPathFollowingResult::Type Result) {
-    if (Result == EPathFollowingResult::Success) {
-        // Move to next waypoint
-        CurrentPatrolIndex = (CurrentPatrolIndex + 1) % PatrolPoints.Num();
-        MoveToActor(PatrolPoints[CurrentPatrolIndex]);
-    }
-}
-```
-
-### Chase Player
-
-```cpp
-void Tick(float DeltaTime) {
-    Super::Tick(DeltaTime);
-
-    AAIController* AIController = Cast<AAIController>(GetController());
-    APawn* PlayerPawn = GetWorld()->GetFirstPlayerController()->GetPawn();
-
-    if (AIController && PlayerPawn) {
-        float Distance = FVector::Dist(GetActorLocation(), PlayerPawn->GetActorLocation());
-
-        if (Distance < 1000.0f) {
-            // Chase player
-            AIController->MoveToActor(PlayerPawn, 100.0f);
-        } else {
-            // Stop chasing
-            AIController->StopMovement();
+void AMyAIController::OnTargetDetected(AActor* Actor, FAIStimulus const Stimulus)
+{
+    if (Stimulus.WasSuccessfullySensed())
+    {
+        // 发现目标！更新黑板。
+        if (UBlackboardComponent* BB = GetBlackboardComponent())
+        {
+            BB->SetValueAsObject("TargetActor", Actor);
         }
     }
 }
 ```
 
----
+## 最佳实践
 
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/navigation-system-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/ai-in-unreal-engine/
+- **黑板键(Blackboard Keys):** 始终在 C++ 中将黑板键名称缓存为 `const FName`，避免在更新值时使用硬编码的字符串。
+- **EQS 性能:** 将 EQS 查询设置为在多个帧上运行（时间切片），以避免由于复杂的空间计算导致帧率下降。
+- **避免使用 Tick:** AI 逻辑应该由事件（感知、计时器）或行为树服务(Services)驱动，而不是通过每帧的 `Tick()`。

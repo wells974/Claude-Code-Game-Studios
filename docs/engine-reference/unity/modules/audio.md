@@ -1,90 +1,90 @@
-# Unity 6.3 — Audio Module Reference
+# Unity 6.3 — 音频模块参考
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** Unity 6 audio mixer improvements
-
----
-
-## Overview
-
-Unity 6.3 audio systems:
-- **AudioSource**: Play sounds on GameObjects
-- **Audio Mixer**: Mix, effect processing, dynamic mixing
-- **Spatial Audio**: 3D positioned sound
+**最后验证日期:** 2026-02-13
+**知识差距:** Unity 6 音频混音器的改进
 
 ---
 
-## Basic Audio Playback
+## 概述
 
-### AudioSource Component
+Unity 6.3 音频系统：
+- **AudioSource (音频源)**: 在 GameObject 上播放声音
+- **Audio Mixer (音频混音器)**: 混音，效果处理，动态混音
+- **Spatial Audio (空间音频)**: 3D 定位声音
+
+---
+
+## 基本音频播放
+
+### AudioSource 组件
 
 ```csharp
 AudioSource audioSource = GetComponent<AudioSource>();
 
-// ✅ Play
+// ✅ 播放
 audioSource.Play();
 
-// ✅ Play with delay
-audioSource.PlayDelayed(0.5f); // 0.5 seconds
+// ✅ 延迟播放
+audioSource.PlayDelayed(0.5f); // 0.5 秒
 
-// ✅ Play one-shot (doesn't interrupt current sound)
+// ✅ 播放一次 (不会中断当前声音)
 audioSource.PlayOneShot(clip);
 
-// ✅ Stop
+// ✅ 停止
 audioSource.Stop();
 
-// ✅ Pause/Resume
+// ✅ 暂停/恢复
 audioSource.Pause();
 audioSource.UnPause();
 ```
 
-### Play Sound at Position (Static Method)
+### 在特定位置播放声音 (静态方法)
 
 ```csharp
-// ✅ Quick 3D sound playback (auto-destroys when done)
+// ✅ 快速的 3D 声音播放 (播放完毕后自动销毁)
 AudioSource.PlayClipAtPoint(clip, transform.position);
 
-// ✅ With volume
+// ✅ 带有音量控制
 AudioSource.PlayClipAtPoint(clip, transform.position, 0.7f);
 ```
 
 ---
 
-## 3D Spatial Audio
+## 3D 空间音频
 
-### AudioSource 3D Settings
+### AudioSource 3D 设置
 
 ```csharp
 AudioSource source = GetComponent<AudioSource>();
 
-// Spatial Blend: 0 = 2D, 1 = 3D
-source.spatialBlend = 1.0f; // Fully 3D
+// 空间混合 (Spatial Blend): 0 = 2D, 1 = 3D
+source.spatialBlend = 1.0f; // 完全 3D
 
-// Doppler effect (pitch shift based on velocity)
+// 多普勒效应 (Doppler effect - 基于速度的音高变化)
 source.dopplerLevel = 1.0f;
 
-// Distance attenuation
-source.minDistance = 1f;   // Full volume within this distance
-source.maxDistance = 50f;  // Inaudible beyond this distance
-source.rolloffMode = AudioRolloffMode.Logarithmic; // Natural falloff
+// 距离衰减 (Distance attenuation)
+source.minDistance = 1f;   // 在此距离内全音量
+source.maxDistance = 50f;  // 超出此距离听不见
+source.rolloffMode = AudioRolloffMode.Logarithmic; // 自然衰减
 ```
 
-### Volume Rolloff Curves
-- **Logarithmic**: Natural, realistic (RECOMMENDED)
-- **Linear**: Steady decrease
-- **Custom**: Define your own curve
+### 音量衰减曲线 (Rolloff Curves)
+- **Logarithmic (对数)**: 自然，真实（推荐）
+- **Linear (线性)**: 匀速减弱
+- **Custom (自定义)**: 定义你自己的曲线
 
 ---
 
-## Audio Mixer (Advanced Mixing)
+## Audio Mixer (高级混音)
 
-### Setup Audio Mixer
+### 设置音频混音器
 
 1. `Assets > Create > Audio Mixer`
-2. Open mixer: `Window > Audio > Audio Mixer`
-3. Create groups: Master > SFX, Music, Dialogue
+2. 打开混音器: `Window > Audio > Audio Mixer`
+3. 创建组 (Groups): Master (主音量) > SFX (音效), Music (音乐), Dialogue (对话)
 
-### Assign AudioSource to Mixer Group
+### 将 AudioSource 分配给混音器组
 
 ```csharp
 using UnityEngine.Audio;
@@ -93,93 +93,93 @@ public AudioMixerGroup sfxGroup;
 
 void Start() {
     AudioSource source = GetComponent<AudioSource>();
-    source.outputAudioMixerGroup = sfxGroup; // Route to SFX group
+    source.outputAudioMixerGroup = sfxGroup; // 路由到 SFX 组
 }
 ```
 
-### Control Mixer from Code
+### 通过代码控制混音器
 
 ```csharp
 using UnityEngine.Audio;
 
 public AudioMixer audioMixer;
 
-// ✅ Set volume (exposed parameter)
-audioMixer.SetFloat("MusicVolume", -10f); // dB (-80 to 0)
+// ✅ 设置音量 (暴露的参数)
+audioMixer.SetFloat("MusicVolume", -10f); // dB 分贝 (-80 到 0)
 
-// ✅ Get volume
+// ✅ 获取音量
 audioMixer.GetFloat("MusicVolume", out float volume);
 
-// Convert linear (0-1) to dB
+// 将线性值 (0-1) 转换为 dB (分贝)
 float volumeDB = Mathf.Log10(volumeLinear) * 20f;
 audioMixer.SetFloat("MusicVolume", volumeDB);
 ```
 
-### Expose Mixer Parameters
-In Audio Mixer window:
-1. Right-click parameter (e.g., Volume)
-2. "Expose 'Volume' to script"
-3. Rename in "Exposed Parameters" tab (e.g., "MusicVolume")
+### 暴露混音器参数
+在 Audio Mixer 窗口中：
+1. 右键点击参数（例如，Volume / 音量）
+2. 选择 "Expose 'Volume' to script" (将 'Volume' 暴露给脚本)
+3. 在 "Exposed Parameters" (暴露的参数) 选项卡中重命名（例如，命名为 "MusicVolume"）
 
 ---
 
-## Audio Effects
+## 音频效果 (Audio Effects)
 
-### Add Effects to Mixer Groups
+### 向混音器组添加效果
 
-In Audio Mixer:
-- Click group (e.g., SFX)
-- Click "Add Effect"
-- Choose: Reverb, Echo, Low Pass, High Pass, Distortion, etc.
+在 Audio Mixer 中：
+- 点击组（例如，SFX）
+- 点击 "Add Effect" (添加效果)
+- 选择: Reverb (混响), Echo (回声), Low Pass (低通), High Pass (高通), Distortion (失真) 等。
 
-### Duck Music During Dialogue (Sidechain)
+### 对话期间降低音乐音量 (侧链闪避 / Sidechain Ducking)
 
 ```csharp
-// Setup in Audio Mixer:
-// 1. Create "Duck Volume" snapshot
-// 2. Lower music volume in that snapshot
-// 3. Transition to snapshot when dialogue plays
+// 在 Audio Mixer 中设置:
+// 1. 创建 "Duck Volume" (闪避音量) 快照 (snapshot)
+// 2. 在该快照中降低音乐音量
+// 3. 当播放对话时过渡到该快照
 
 public AudioMixerSnapshot normalSnapshot;
 public AudioMixerSnapshot duckedSnapshot;
 
 public void PlayDialogue(AudioClip clip) {
-    duckedSnapshot.TransitionTo(0.5f); // 0.5s transition
+    duckedSnapshot.TransitionTo(0.5f); // 0.5秒过渡时间
     audioSource.PlayOneShot(clip);
     Invoke(nameof(RestoreMusic), clip.length);
 }
 
 void RestoreMusic() {
-    normalSnapshot.TransitionTo(1.0f); // 1s transition back
+    normalSnapshot.TransitionTo(1.0f); // 1秒过渡恢复
 }
 ```
 
 ---
 
-## Audio Performance
+## 音频性能 (Audio Performance)
 
-### Optimize Audio Loading
+### 优化音频加载
 
 ```csharp
-// Audio Import Settings (Inspector):
-// - Load Type:
-//   - Decompress On Load: Small clips (SFX), loads fully into memory
-//   - Compressed In Memory: Medium clips, decompressed at runtime (RECOMMENDED)
-//   - Streaming: Large clips (music), streamed from disk
-
-// Compression Format:
-// - PCM: Uncompressed, highest quality, largest size
-// - ADPCM: 3.5x compression, good for SFX (RECOMMENDED for SFX)
-// - Vorbis/MP3: High compression, good for music (RECOMMENDED for music)
+// 音频导入设置 (Inspector 检查器):
+// - Load Type (加载类型):
+//   - Decompress On Load (加载时解压): 适用于短剪辑 (SFX)，完全加载到内存
+//   - Compressed In Memory (在内存中压缩): 适用于中等剪辑，在运行时解压（推荐）
+//   - Streaming (流式传输): 适用于长剪辑 (音乐)，从磁盘流式传输
+//
+// - Compression Format (压缩格式):
+//   - PCM: 未压缩，最高质量，最大尺寸
+//   - ADPCM: 3.5倍压缩，非常适合 SFX (推荐用于 SFX)
+//   - Vorbis/MP3: 高压缩，非常适合音乐 (推荐用于音乐)
 ```
 
-### Preload Audio
+### 预加载音频 (Preload Audio)
 
 ```csharp
-// Preload audio clip before playing (avoid stutter)
+// 播放前预加载音频剪辑（避免卡顿）
 audioSource.clip.LoadAudioData();
 
-// Check if loaded
+// 检查是否已加载
 if (audioSource.clip.loadState == AudioDataLoadState.Loaded) {
     audioSource.Play();
 }
@@ -187,9 +187,9 @@ if (audioSource.clip.loadState == AudioDataLoadState.Loaded) {
 
 ---
 
-## Music Systems
+## 音乐系统 (Music Systems)
 
-### Crossfade Between Tracks
+### 曲目之间的交叉淡入淡出 (Crossfade)
 
 ```csharp
 public IEnumerator CrossfadeMusic(AudioSource from, AudioSource to, float duration) {
@@ -210,29 +210,29 @@ public IEnumerator CrossfadeMusic(AudioSource from, AudioSource to, float durati
 }
 ```
 
-### Seamless Music Looping
+### 无缝音乐循环
 
 ```csharp
-// Audio Import Settings:
-// - Check "Loop" for seamless music loops
+// 音频导入设置:
+// - 勾选 "Loop" 以实现无缝音乐循环
 audioSource.loop = true;
 ```
 
 ---
 
-## Common Patterns
+## 常见模式
 
-### Random Pitch Variation (Avoid Repetition)
+### 随机音高变化 (避免重复感)
 
 ```csharp
 void PlaySoundWithVariation(AudioClip clip) {
     AudioSource source = GetComponent<AudioSource>();
-    source.pitch = Random.Range(0.9f, 1.1f); // ±10% pitch variation
+    source.pitch = Random.Range(0.9f, 1.1f); // ±10% 音高变化
     source.PlayOneShot(clip);
 }
 ```
 
-### Footstep Sounds (Random from Array)
+### 脚步声 (从数组中随机选择)
 
 ```csharp
 public AudioClip[] footstepClips;
@@ -243,42 +243,42 @@ void PlayFootstep() {
 }
 ```
 
-### Check if Sound is Playing
+### 检查声音是否正在播放
 
 ```csharp
 if (audioSource.isPlaying) {
-    // Sound is currently playing
+    // 声音当前正在播放
 }
 ```
 
 ---
 
-## Audio Listener
+## 音频监听器 (Audio Listener)
 
-### Single Listener Rule
-- Only ONE `AudioListener` should be active at a time
-- Usually attached to Main Camera
+### 单一监听器规则
+- 一次只能有一个 `AudioListener` 处于激活状态
+- 通常附加在主摄像机 (Main Camera) 上
 
 ```csharp
-// Disable extra listeners
+// 禁用多余的监听器
 AudioListener listener = GetComponent<AudioListener>();
 listener.enabled = false;
 ```
 
 ---
 
-## Debugging
+## 调试
 
-### Audio Window
+### Audio 窗口
 - `Window > Audio > Audio Mixer`
-- Visualize levels, test snapshots
+- 可视化电平，测试快照
 
-### Audio Settings
+### 音频设置
 - `Edit > Project Settings > Audio`
-- Global volume, DSP buffer size, speaker mode
+- 全局音量，DSP 缓冲区大小，扬声器模式
 
 ---
 
-## Sources
+## 来源
 - https://docs.unity3d.com/6000.0/Documentation/Manual/Audio.html
 - https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html

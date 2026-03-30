@@ -1,304 +1,302 @@
-# [Prototype Name] — Concept Document
+# [原型名称] — 概念文档 (Concept Document)
 
 ---
-**Status**: Reverse-Documented from Prototype
-**Prototype Path**: `prototypes/[name]/`
-**Date**: [YYYY-MM-DD]
-**Creator**: [User name]
-**Outcome**: [Success | Partial Success | Failed | Needs More Testing]
+**状态**: 从原型逆向文档化 (Reverse-Documented from Prototype)
+**原型路径**: `prototypes/[name]/`
+**日期**: [YYYY-MM-DD]
+**创建者**: [用户名称]
+**结果**: [成功 (Success) | 部分成功 (Partial Success) | 失败 (Failed) | 需要更多测试 (Needs More Testing)]
 ---
 
-> **⚠️ Reverse-Documentation Notice**
+> **⚠️ 逆向文档化声明 (Reverse-Documentation Notice)**
 >
-> This concept document was created **after** the prototype was built. It captures
-> the core mechanic, learnings, and design insights discovered through prototyping.
-> This is a formalization of experimental work, not a pre-planned design.
+> 此概念文档是在原型构建**之后**创建的。它捕获了通过原型制作发现的核心机制、经验教训和设计见解。这是对实验性工作的正式化记录，而不是预先计划的设计。
 
 ---
 
-## 1. Prototype Overview
+## 1. 原型概述 (Prototype Overview)
 
-**Original Hypothesis**:
-[What question or idea was this prototype testing?]
+**最初假设 (Original Hypothesis)**:
+[这个原型是在测试什么问题或想法？]
 
-**Approach**:
-[How was the prototype built? Quick and dirty? Focused on one mechanic?]
+**方法 (Approach)**:
+[原型是如何构建的？快速而粗糙？专注于一个机制？]
 
-**Duration**:
-- Time spent: [X hours/days]
-- Complexity: [Throwaway | Could be production-ready | Needs full rewrite]
+**持续时间 (Duration)**:
+- 投入时间: [X 小时/天]
+- 复杂性: [丢弃式 (Throwaway) | 具有生产潜力 (Could be production-ready) | 需要完全重写 (Needs full rewrite)]
 
-**Outcome** (clarified):
-- ✅ **Validated**: [What worked and should move forward]
-- ⚠️ **Needs Work**: [What showed promise but needs refinement]
-- ❌ **Invalidated**: [What didn't work and should be abandoned]
+**结果** (已澄清):
+- ✅ **已验证 (Validated)**: [什么起作用了并应继续推进]
+- ⚠️ **需要改进 (Needs Work)**: [什么显示出潜力但需要完善]
+- ❌ **被否定 (Invalidated)**: [什么不起作用并应被放弃]
 
 ---
 
-## 2. Core Mechanic
+## 2. 核心机制 (Core Mechanic)
 
-**What the Prototype Does**:
-[Describe the mechanic or system that was prototyped]
+**原型做了什么 (What the Prototype Does)**:
+[描述原型制作的机制或系统]
 
-**How It Feels** (user feedback):
-- [Feeling 1 — e.g., "Satisfying", "Clunky", "Too complex"]
-- [Feeling 2 — e.g., "Intuitive", "Confusing", "Needs tutorial"]
-- [Feeling 3 — e.g., "Fun", "Boring", "Has potential"]
+**感觉如何 (How It Feels)** (用户反馈):
+- [感觉 1 — 例如，"令人满意 (Satisfying)", "笨重 (Clunky)", "太复杂 (Too complex)"]
+- [感觉 2 — 例如，"直观 (Intuitive)", "令人困惑 (Confusing)", "需要教程 (Needs tutorial)"]
+- [感觉 3 — 例如，"好玩 (Fun)", "无聊 (Boring)", "有潜力 (Has potential)"]
 
-**Player Fantasy**:
-[What fantasy or experience does this mechanic create?]
+**玩家幻想 (Player Fantasy)**:
+[这个机制创造了什么样的幻想或体验？]
 
-**Core Loop** (if applicable):
+**核心循环 (Core Loop)** (如果适用):
 ```
-[Action 1] → [Result 1] → [Action 2] → [Result 2] → [Repeat or Conclude]
+[动作 1] → [结果 1] → [动作 2] → [结果 2] → [重复 或 结束]
 ```
 
-**Emergent Behaviors** (unintended but interesting):
-- [Behavior 1]: [What players did that wasn't planned]
-- [Behavior 2]: [Unexpected strategy or interaction]
+**涌现行为 (Emergent Behaviors)** (意料之外但有趣的):
+- [行为 1]: [玩家做了什么计划外的事情]
+- [行为 2]: [意想不到的策略或交互]
 
 ---
 
-## 3. What Worked
+## 3. 成功之处 (What Worked)
 
-### Mechanic Successes
+### 机制上的成功 (Mechanic Successes)
 
-✅ **[Success 1]**: [What worked well]
-- **Why**: [What made this successful]
-- **Keep for Production**: [Should this be preserved?]
+✅ **[成功点 1]**: [什么运作良好]
+- **原因**: [是什么让它成功]
+- **保留到生产阶段**: [应该保留这个吗？]
 
-✅ **[Success 2]**: [What worked well]
-- **Why**: [What made this successful]
-- **Keep for Production**: [Should this be preserved?]
+✅ **[成功点 2]**: [什么运作良好]
+- **原因**: [是什么让它成功]
+- **保留到生产阶段**: [应该保留这个吗？]
 
-### Technical Successes
+### 技术上的成功 (Technical Successes)
 
-✅ **[Technical win 1]**: [What technical approach worked]
-- **Lesson**: [What we learned]
-- **Reusable**: [Can this code/approach be used in production?]
+✅ **[技术上的胜利 1]**: [什么技术方法奏效了]
+- **经验教训**: [我们学到了什么]
+- **可重用性**: [这个代码/方法可以用于生产吗？]
 
-✅ **[Technical win 2]**: [What worked]
-- **Lesson**: [What we learned]
-
----
-
-## 4. What Didn't Work
-
-### Mechanic Failures
-
-❌ **[Failure 1]**: [What didn't work]
-- **Why**: [Root cause]
-- **Could It Be Fixed**: [Is it salvageable or fundamentally flawed?]
-
-❌ **[Failure 2]**: [What didn't work]
-- **Why**: [Root cause]
-- **Could It Be Fixed**: [Yes/No + how]
-
-### Technical Failures
-
-❌ **[Technical issue 1]**: [What caused problems]
-- **Lesson**: [What to avoid in production]
-
-❌ **[Technical issue 2]**: [What caused problems]
-- **Lesson**: [What to avoid]
+✅ **[技术上的胜利 2]**: [什么奏效了]
+- **经验教训**: [我们学到了什么]
 
 ---
 
-## 5. What Needs Refinement
+## 4. 失败之处 (What Didn't Work)
 
-⚠️ **[Element 1]**: [What showed promise but needs work]
-- **Issue**: [What's wrong with it currently]
-- **Path Forward**: [How to improve it]
-- **Effort**: [Small | Medium | Large refactor]
+### 机制上的失败 (Mechanic Failures)
 
-⚠️ **[Element 2]**: [What needs refinement]
-- **Issue**: [Current problem]
-- **Path Forward**: [Improvement approach]
-- **Effort**: [Estimate]
+❌ **[失败点 1]**: [什么没有起作用]
+- **原因**: [根本原因]
+- **可以修复吗**: [是可以挽救的，还是根本上有缺陷？]
 
----
+❌ **[失败点 2]**: [什么没有起作用]
+- **原因**: [根本原因]
+- **可以修复吗**: [是/否 + 如何修复]
 
-## 6. Key Learnings
+### 技术上的失败 (Technical Failures)
 
-### Design Insights
+❌ **[技术问题 1]**: [什么导致了问题]
+- **经验教训**: [在生产中要避免什么]
 
-💡 **[Insight 1]**: [What we learned about game design]
-- **Implication**: [How this affects future work]
-
-💡 **[Insight 2]**: [Design learning]
-- **Implication**: [Impact on GDD or other systems]
-
-### Technical Insights
-
-💡 **[Insight 3]**: [Technical learning]
-- **Implication**: [Architecture or implementation guidance]
-
-💡 **[Insight 4]**: [Technical learning]
-- **Implication**: [Future technical decisions]
-
-### Player Psychology Insights
-
-💡 **[Insight 5]**: [What we learned about player behavior]
-- **Implication**: [How this affects design philosophy]
+❌ **[技术问题 2]**: [什么导致了问题]
+- **经验教训**: [要避免什么]
 
 ---
 
-## 7. Production Readiness Assessment
+## 5. 需要改进的地方 (What Needs Refinement)
 
-**Should This Become a Full Feature?**: [Yes | No | Needs More Testing | Pivot to Different Approach]
+⚠️ **[元素 1]**: [什么显示出潜力但需要改进]
+- **问题**: [它目前有什么毛病]
+- **前进方向**: [如何改进它]
+- **工作量**: [小 (Small) | 中 (Medium) | 大型重构 (Large refactor)]
 
-**If Yes — Production Requirements**:
-- [ ] [Requirement 1 — e.g., "Rewrite for performance"]
-- [ ] [Requirement 2 — e.g., "Add proper UI"]
-- [ ] [Requirement 3 — e.g., "Design 10 more variations"]
-- [ ] [Requirement 4 — e.g., "Integrate with progression system"]
-
-**Estimated Production Effort**: [Small | Medium | Large]
-- Prototype reusability: [X%] of code can be kept
-- From-scratch effort: [X hours/days to production-ready]
-
-**If No — Why Not?**:
-- [Reason 1 — e.g., "Fun but doesn't fit game pillars"]
-- [Reason 2 — e.g., "Too complex for target audience"]
-- [Reason 3 — e.g., "Technically infeasible at scale"]
-
-**If Pivot — Suggested Direction**:
-- [Alternative approach 1]
-- [Alternative approach 2]
+⚠️ **[元素 2]**: [什么需要改进]
+- **问题**: [当前的问题]
+- **前进方向**: [改进方法]
+- **工作量**: [预估]
 
 ---
 
-## 8. Design Pillars Alignment
+## 6. 关键经验教训 (Key Learnings)
 
-**How This Relates to Game Pillars** (if game pillars are defined):
+### 设计见解 (Design Insights)
 
-| Pillar | Alignment | Notes |
+💡 **[见解 1]**: [我们学到了哪些关于游戏设计的知识]
+- **影响**: [这如何影响未来的工作]
+
+💡 **[见解 2]**: [设计经验]
+- **影响**: [对 GDD 或其他系统的影响]
+
+### 技术见解 (Technical Insights)
+
+💡 **[见解 3]**: [技术经验]
+- **影响**: [架构或实现指导]
+
+💡 **[见解 4]**: [技术经验]
+- **影响**: [未来的技术决策]
+
+### 玩家心理学见解 (Player Psychology Insights)
+
+💡 **[见解 5]**: [我们学到了哪些关于玩家行为的知识]
+- **影响**: [这如何影响设计哲学]
+
+---
+
+## 7. 生产就绪评估 (Production Readiness Assessment)
+
+**这应该成为一个完整的功能吗？**: [是 (Yes) | 否 (No) | 需要更多测试 (Needs More Testing) | 转向不同方法 (Pivot to Different Approach)]
+
+**如果是 (If Yes) — 生产要求**:
+- [ ] [要求 1 — 例如，"为了性能重写"]
+- [ ] [要求 2 — 例如，"添加适当的 UI"]
+- [ ] [要求 3 — 例如，"设计 10 个更多的变体"]
+- [ ] [要求 4 — 例如，"与进度系统集成"]
+
+**预估生产工作量**: [小 (Small) | 中 (Medium) | 大 (Large)]
+- 原型可重用性: [X%] 的代码可以保留
+- 从头开始的工作量: [达到生产就绪需要 X 小时/天]
+
+**如果否 (If No) — 为什么不？**:
+- [原因 1 — 例如，"好玩但不符合游戏支柱"]
+- [原因 2 — 例如，"对于目标受众来说太复杂"]
+- [原因 3 — 例如，"在规模化时技术上不可行"]
+
+**如果转向 (If Pivot) — 建议方向**:
+- [替代方法 1]
+- [替代方法 2]
+
+---
+
+## 8. 与设计支柱的对齐 (Design Pillars Alignment)
+
+**这与游戏支柱的关系** (如果已定义游戏支柱):
+
+| 支柱 | 对齐度 | 备注 |
 |--------|-----------|-------|
-| [Pillar 1] | ✅ Strong / ⚠️ Weak / ❌ Conflicts | [Explanation] |
-| [Pillar 2] | ✅ Strong / ⚠️ Weak / ❌ Conflicts | [Explanation] |
-| [Pillar 3] | ✅ Strong / ⚠️ Weak / ❌ Conflicts | [Explanation] |
+| [支柱 1] | ✅ 强 / ⚠️ 弱 / ❌ 冲突 | [解释] |
+| [支柱 2] | ✅ 强 / ⚠️ 弱 / ❌ 冲突 | [解释] |
+| [支柱 3] | ✅ 强 / ⚠️ 弱 / ❌ 冲突 | [解释] |
 
-**Overall Pillar Fit**: [Does this belong in the game?]
-
----
-
-## 9. Next Steps
-
-### Immediate (If Moving Forward)
-1. **[Task 1]**: [e.g., "Create full design doc for this system"]
-2. **[Task 2]**: [e.g., "Write ADR for technical approach"]
-3. **[Task 3]**: [e.g., "Add to backlog for Sprint X"]
-
-### Before Production (If Needs More Work)
-1. **[Task 1]**: [e.g., "Build second prototype testing X variation"]
-2. **[Task 2]**: [e.g., "Playtest with 5+ people"]
-3. **[Task 3]**: [e.g., "Investigate technical feasibility of Y"]
-
-### If Abandoning
-1. **[Task 1]**: [e.g., "Archive prototype with this document"]
-2. **[Task 2]**: [e.g., "Extract reusable code/learnings"]
-3. **[Task 3]**: [e.g., "Update game pillars if this changed thinking"]
+**整体支柱契合度**: [这属于这个游戏吗？]
 
 ---
 
-## 10. Technical Notes
+## 9. 下一步 (Next Steps)
 
-**Prototype Implementation**:
-- Language/Engine: [What was used]
-- Architecture: [How it was structured]
-- Shortcuts taken: [What was hacky or throwaway]
+### 立即执行 (如果继续推进)
+1. **[任务 1]**: [例如，"为此系统创建完整的设计文档"]
+2. **[任务 2]**: [例如，"为技术方案编写 ADR"]
+3. **[任务 3]**: [例如，"添加到冲刺 X 的待办事项中"]
 
-**Reusable Code** (if any):
-- `[file/path 1]`: [What it does, reusability]
-- `[file/path 2]`: [What it does, reusability]
+### 生产之前 (如果需要更多工作)
+1. **[任务 1]**: [例如，"构建测试 X 变体的第二个原型"]
+2. **[任务 2]**: [例如，"与 5 个以上的人进行游戏测试"]
+3. **[任务 3]**: [例如，"调查 Y 的技术可行性"]
 
-**Technical Debt** (if moving to production):
-- [Debt 1]: [What needs rewriting]
-- [Debt 2]: [What needs proper implementation]
-
----
-
-## 11. Playtest Feedback
-
-*(If prototype was playtested)*
-
-**Testers**: [N people, [internal/external]]
-
-**Positive Feedback**:
-- "[Quote 1]" — [Tester name/role]
-- "[Quote 2]" — [Tester name/role]
-
-**Negative Feedback**:
-- "[Quote 1]" — [Tester name/role]
-- "[Quote 2]" — [Tester name/role]
-
-**Suggestions**:
-- "[Suggestion 1]" — [Tester name]
-- "[Suggestion 2]" — [Tester name]
-
-**Themes**:
-- [Theme 1]: [What multiple testers agreed on]
-- [Theme 2]: [Common feedback]
+### 如果放弃
+1. **[任务 1]**: [例如，"将原型与本文档一起归档"]
+2. **[任务 2]**: [例如，"提取可重用的代码/经验"]
+3. **[任务 3]**: [例如，"如果这改变了想法，更新游戏支柱"]
 
 ---
 
-## 12. Related Work
+## 10. 技术说明 (Technical Notes)
 
-**Inspired By** (games/mechanics this was influenced by):
-- [Game 1]: [What mechanic or feeling]
-- [Game 2]: [What was borrowed or adapted]
+**原型实现**:
+- 语言/引擎: [使用了什么]
+- 架构: [它的结构是怎样的]
+- 采取的捷径: [什么是粗制滥造或丢弃式的]
 
-**Differs From** (how this is unique or different):
-- [Difference 1]
-- [Difference 2]
+**可重用代码** (如果有):
+- `[文件/路径 1]`: [它的作用，可重用性]
+- `[文件/路径 2]`: [它的作用，可重用性]
 
-**Integrates With** (existing game systems):
-- [System 1]: [How they would connect]
-- [System 2]: [How they would connect]
-
----
-
-## 13. Open Questions
-
-**Design Questions**:
-1. **[Question 1]**: [What's still undecided about the design?]
-2. **[Question 2]**: [What needs playtesting or iteration?]
-
-**Technical Questions**:
-3. **[Question 3]**: [What technical unknowns remain?]
-4. **[Question 4]**: [What needs feasibility testing?]
+**技术债务** (如果进入生产阶段):
+- [债务 1]: [什么需要重写]
+- [债务 2]: [什么需要正确实现]
 
 ---
 
-## 14. Appendix: Prototype Assets
+## 11. 游戏测试反馈 (Playtest Feedback)
 
-**Code**:
-- Location: `prototypes/[name]/src/`
-- Status: [Archival | Partial reuse | Full reuse]
+*(如果原型经过了游戏测试)*
 
-**Art/Audio** (if any):
-- Location: `prototypes/[name]/assets/`
-- Status: [Placeholder | Production-ready | Needs replacement]
+**测试员**: [N 人，[内部/外部]]
 
-**Documentation**:
-- README: [Exists | Missing]
-- Build instructions: [Exists | Missing]
+**积极反馈**:
+- "[引述 1]" — [测试员姓名/角色]
+- "[引述 2]" — [测试员姓名/角色]
+
+**消极反馈**:
+- "[引述 1]" — [测试员姓名/角色]
+- "[引述 2]" — [测试员姓名/角色]
+
+**建议**:
+- "[建议 1]" — [测试员姓名]
+- "[建议 2]" — [测试员姓名]
+
+**共同主题**:
+- [主题 1]: [多个测试员达成共识的内容]
+- [主题 2]: [常见的反馈]
 
 ---
 
-## Version History
+## 12. 相关工作 (Related Work)
 
-| Date | Author | Changes |
+**灵感来源 (Inspired By)** (受其影响的游戏/机制):
+- [游戏 1]: [什么机制或感觉]
+- [游戏 2]: [借用或改编了什么]
+
+**不同之处 (Differs From)** (这有什么独特或不同之处):
+- [区别 1]
+- [区别 2]
+
+**集成 (Integrates With)** (与现有游戏系统的联系):
+- [系统 1]: [它们将如何连接]
+- [系统 2]: [它们将如何连接]
+
+---
+
+## 13. 未决问题 (Open Questions)
+
+**设计问题**:
+1. **[问题 1]**: [设计的哪些方面仍未决定？]
+2. **[问题 2]**: [什么需要游戏测试或迭代？]
+
+**技术问题**:
+3. **[问题 3]**: [还有哪些技术未知数？]
+4. **[问题 4]**: [什么需要进行可行性测试？]
+
+---
+
+## 14. 附录：原型资产 (Appendix: Prototype Assets)
+
+**代码**:
+- 位置: `prototypes/[name]/src/`
+- 状态: [归档 (Archival) | 部分重用 (Partial reuse) | 完全重用 (Full reuse)]
+
+**美术/音频** (如果有):
+- 位置: `prototypes/[name]/assets/`
+- 状态: [占位符 (Placeholder) | 生产就绪 (Production-ready) | 需要替换 (Needs replacement)]
+
+**文档**:
+- README: [存在 | 缺失]
+- 构建说明: [存在 | 缺失]
+
+---
+
+## 版本历史 (Version History)
+
+| 日期 | 作者 | 变更 |
 |------|--------|---------|
-| [Date] | Claude (reverse-doc) | Initial concept doc from prototype analysis |
-| [Date] | [User] | Clarified outcomes, added playtest feedback |
+| [日期] | Claude (reverse-doc) | 从原型分析中得出的初始概念文档 |
+| [日期] | [用户] | 澄清了结果，添加了游戏测试反馈 |
 
 ---
 
-**Final Recommendation**: [GO | NO-GO | PIVOT]
+**最终建议**: [推进 (GO) | 暂缓 (NO-GO) | 转向 (PIVOT)]
 
-**Rationale**: [1-2 sentence summary of why]
+**理由**: [用 1-2 句话总结为什么]
 
 ---
 
-*This concept document was generated by `/reverse-document concept prototypes/[name]`*
+*此概念文档是由 `/reverse-document concept prototypes/[name]` 生成的*

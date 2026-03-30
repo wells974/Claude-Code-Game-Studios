@@ -1,386 +1,108 @@
-# Unreal Engine 5.7 — Gameplay Ability System (GAS)
+# 游戏能力系统 (Gameplay Ability System - GAS)
 
-**Last verified:** 2026-02-13
-**Status:** Production-Ready
-**Plugin:** `GameplayAbilities` (built-in, enable in Plugins)
+**最后验证日期:** 2026-02-13
 
----
+## 概述
+GAS 是虚幻引擎内置的一个高度可扩展的框架，用于构建属性、能力和交互系统。它被广泛应用于具有复杂角色状态的 RPG、MOBA 和动作游戏中。
 
-## Overview
+**关键优势:**
+- 原生支持多人游戏（自动处理预测、复制和回滚）。
+- 高度模块化（能力是独立于角色的单独类）。
+- 数据驱动（很容易在不改变代码的情况下平衡属性）。
 
-**Gameplay Ability System (GAS)** is a modular framework for building abilities, attributes,
-effects, and gameplay mechanics. It's the standard for RPGs, MOBAs, shooters with abilities,
-and any game with complex ability systems.
+## 核心组件
 
-**Use GAS for:**
-- Character abilities (spells, skills, attacks)
-- Attributes (health, mana, stamina, stats)
-- Buffs/debuffs (temporary effects)
-- Cooldowns and costs
-- Damage calculation
-- Multiplayer-ready ability replication
+### 1. `UAbilitySystemComponent` (ASC)
+- 桥梁。所有需要使用能力或拥有属性的 Actor 都必须拥有此组件。
 
----
+### 2. `UGameplayAbility` (能力)
+- 定义了一个特定的动作（例如，“火球术”，“冲刺”，“治疗”）。
+- 处理冷却时间、资源消耗（法力值/体力值）和逻辑。
+- 可以在 C++ 或蓝图中编写。
 
-## Core Concepts
+### 3. `UAttributeSet` (属性集)
+- 保存数值数据（例如，Health/生命值，MaxHealth/最大生命值，Mana/法力值，Damage/伤害值）。
+- 处理属性更改前后的逻辑（例如，将生命值限制在 0 和最大生命值之间）。
 
-### 1. **Ability System Component** (ASC)
-- The main component that owns abilities, attributes, and effects
-- Added to Characters or PlayerStates
+### 4. `UGameplayEffect` (游戏效果 - GE)
+- 改变属性的数据驱动资源。
+- **Instant (瞬时):** 立即改变属性（例如，受到 10 点伤害）。
+- **Duration (持续):** 改变属性一段时间（例如，速度提升 5 秒）。
+- **Infinite (无限):** 永久应用直到被移除（例如，装备带有护甲加成的物品）。
 
-### 2. **Gameplay Abilities**
-- Individual skills/actions (fireball, heal, dash, etc.)
-- Activated, committed (cost/cooldown), and can be cancelled
+### 5. `FGameplayTag` (游戏标签)
+- 层次化的名称（例如，`Status.Stunned`，`Event.Movement.Jump`）。
+- GAS 大量使用标签。如果玩家拥有 `Status.Stunned` 标签，他们可能无法激活带有 `Block.Status.Stunned` 标签的能力。
 
-### 3. **Attributes & Attribute Sets**
-- Stats that can be modified (Health, Mana, Stamina, Strength, etc.)
-- Stored in Attribute Sets
+## C++ 设置示例
 
-### 4. **Gameplay Effects**
-- Modify attributes (damage, healing, buffs, debuffs)
-- Can be instant, duration-based, or infinite
-
-### 5. **Gameplay Tags**
-- Hierarchical tags for ability logic (e.g., `Ability.Attack.Melee`, `Status.Stunned`)
-
----
-
-## Setup
-
-### 1. Enable Plugin
-
-`Edit > Plugins > Gameplay Abilities > Enabled > Restart`
-
-### 2. Add Ability System Component
-
+### 1. 将其添加到你的 Character (角色) 类
 ```cpp
-#include "AbilitySystemComponent.h"
-#include "AttributeSet.h"
+// MyCharacter.h
+#include "AbilitySystemInterface.h"
 
 UCLASS()
-class AMyCharacter : public ACharacter {
+class AMyCharacter : public ACharacter, public IAbilitySystemInterface
+{
     GENERATED_BODY()
 
 public:
-    AMyCharacter() {
-        // Create ASC
-        AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystem"));
-        AbilitySystemComponent->SetIsReplicated(true);
-        AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Mixed);
+    AMyCharacter();
 
-        // Create Attribute Set
-        AttributeSet = CreateDefaultSubobject<UMyAttributeSet>(TEXT("AttributeSet"));
-    }
+    // 必须实现此接口
+    virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
 protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Abilities")
-    TObjectPtr<UAbilitySystemComponent> AbilitySystemComponent;
+    class UAbilitySystemComponent* AbilitySystemComponent;
 
     UPROPERTY()
-    TObjectPtr<const UAttributeSet> AttributeSet;
+    class UMyAttributeSet* AttributeSet;
 };
 ```
 
-### 3. Initialize ASC (Important for Multiplayer)
-
+### 2. 定义属性集 (Attribute Set)
 ```cpp
-void AMyCharacter::PossessedBy(AController* NewController) {
-    Super::PossessedBy(NewController);
-
-    // Server: Initialize ASC
-    if (AbilitySystemComponent) {
-        AbilitySystemComponent->InitAbilityActorInfo(this, this);
-        GiveDefaultAbilities();
-    }
-}
-
-void AMyCharacter::OnRep_PlayerState() {
-    Super::OnRep_PlayerState();
-
-    // Client: Initialize ASC
-    if (AbilitySystemComponent) {
-        AbilitySystemComponent->InitAbilityActorInfo(this, this);
-    }
-}
-```
-
----
-
-## Attributes & Attribute Sets
-
-### Create Attribute Set
-
-```cpp
+// MyAttributeSet.h
 #include "AttributeSet.h"
 #include "AbilitySystemComponent.h"
 
+// 辅助宏，用于生成 Getter 和 Setter
+#define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
+    GAMEPLAYATTRIBUTE_PROPERTY_GETTER(ClassName, PropertyName) \
+    GAMEPLAYATTRIBUTE_VALUE_GETTER(PropertyName) \
+    GAMEPLAYATTRIBUTE_VALUE_SETTER(PropertyName) \
+    GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
+
 UCLASS()
-class UMyAttributeSet : public UAttributeSet {
+class UMyAttributeSet : public UAttributeSet
+{
     GENERATED_BODY()
 
 public:
-    UMyAttributeSet();
-
-    // Health
-    UPROPERTY(BlueprintReadOnly, Category = "Attributes", ReplicatedUsing = OnRep_Health)
+    UPROPERTY(BlueprintReadOnly, Category = "Attributes")
     FGameplayAttributeData Health;
     ATTRIBUTE_ACCESSORS(UMyAttributeSet, Health)
 
-    UPROPERTY(BlueprintReadOnly, Category = "Attributes", ReplicatedUsing = OnRep_MaxHealth)
-    FGameplayAttributeData MaxHealth;
-    ATTRIBUTE_ACCESSORS(UMyAttributeSet, MaxHealth)
-
-    // Mana
-    UPROPERTY(BlueprintReadOnly, Category = "Attributes", ReplicatedUsing = OnRep_Mana)
-    FGameplayAttributeData Mana;
-    ATTRIBUTE_ACCESSORS(UMyAttributeSet, Mana)
-
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
-
-protected:
-    UFUNCTION()
-    virtual void OnRep_Health(const FGameplayAttributeData& OldHealth);
-
-    UFUNCTION()
-    virtual void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth);
-
-    UFUNCTION()
-    virtual void OnRep_Mana(const FGameplayAttributeData& OldMana);
+    // 在属性改变前被调用 (适合用于限制范围，如 clamp)
+    virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
 };
 ```
 
-### Implement Attribute Set
-
+### 3. 授予能力 (Granting an Ability)
 ```cpp
-#include "Net/UnrealNetwork.h"
-
-UMyAttributeSet::UMyAttributeSet() {
-    // Default values
-    Health = 100.0f;
-    MaxHealth = 100.0f;
-    Mana = 50.0f;
-}
-
-void UMyAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
-    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-
-    DOREPLIFETIME_CONDITION_NOTIFY(UMyAttributeSet, Health, COND_None, REPNOTIFY_Always);
-    DOREPLIFETIME_CONDITION_NOTIFY(UMyAttributeSet, MaxHealth, COND_None, REPNOTIFY_Always);
-    DOREPLIFETIME_CONDITION_NOTIFY(UMyAttributeSet, Mana, COND_None, REPNOTIFY_Always);
-}
-
-void UMyAttributeSet::OnRep_Health(const FGameplayAttributeData& OldHealth) {
-    GAMEPLAYATTRIBUTE_REPNOTIFY(UMyAttributeSet, Health, OldHealth);
-}
-
-// Implement other OnRep functions similarly...
-```
-
----
-
-## Gameplay Abilities
-
-### Create Gameplay Ability
-
-```cpp
-#include "Abilities/GameplayAbility.h"
-
-UCLASS()
-class UGA_Fireball : public UGameplayAbility {
-    GENERATED_BODY()
-
-public:
-    UGA_Fireball() {
-        // Ability config
-        InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
-        NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerInitiated;
-
-        // Tags
-        AbilityTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Attack.Fireball")));
-    }
-
-    virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo,
-        const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override {
-
-        if (!CommitAbility(Handle, ActorInfo, ActivationInfo)) {
-            // Failed to commit (not enough mana, on cooldown, etc.)
-            EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
-            return;
-        }
-
-        // Spawn fireball projectile
-        SpawnFireball();
-
-        // End ability
-        EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
-    }
-
-    void SpawnFireball() {
-        // Spawn fireball logic
-    }
-};
-```
-
-### Grant Abilities to Character
-
-```cpp
-void AMyCharacter::GiveDefaultAbilities() {
-    if (!HasAuthority() || !AbilitySystemComponent) return;
-
-    // Grant abilities
-    AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(UGA_Fireball::StaticClass(), 1, INDEX_NONE, this));
-    AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(UGA_Heal::StaticClass(), 1, INDEX_NONE, this));
-}
-```
-
-### Activate Ability
-
-```cpp
-// Activate by class
-AbilitySystemComponent->TryActivateAbilityByClass(UGA_Fireball::StaticClass());
-
-// Activate by tag
-FGameplayTagContainer TagContainer;
-TagContainer.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Attack.Fireball")));
-AbilitySystemComponent->TryActivateAbilitiesByTag(TagContainer);
-```
-
----
-
-## Gameplay Effects
-
-### Create Gameplay Effect (Damage)
-
-```cpp
-// Create Blueprint: Content Browser > Gameplay > Gameplay Effect
-
-// OR in C++:
-UCLASS()
-class UGE_Damage : public UGameplayEffect {
-    GENERATED_BODY()
-
-public:
-    UGE_Damage() {
-        // Instant damage
-        DurationPolicy = EGameplayEffectDurationType::Instant;
-
-        // Modifier: Reduce Health
-        FGameplayModifierInfo ModifierInfo;
-        ModifierInfo.Attribute = UMyAttributeSet::GetHealthAttribute();
-        ModifierInfo.ModifierOp = EGameplayModOp::Additive;
-        ModifierInfo.ModifierMagnitude = FScalableFloat(-25.0f); // -25 health
-
-        Modifiers.Add(ModifierInfo);
-    }
-};
-```
-
-### Apply Gameplay Effect
-
-```cpp
-// Apply damage to target
-if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target)) {
-    FGameplayEffectContextHandle EffectContext = AbilitySystemComponent->MakeEffectContext();
-    EffectContext.AddSourceObject(this);
-
-    FGameplayEffectSpecHandle SpecHandle = AbilitySystemComponent->MakeOutgoingSpec(
-        UGE_Damage::StaticClass(), 1, EffectContext);
-
-    if (SpecHandle.IsValid()) {
-        AbilitySystemComponent->ApplyGameplayEffectSpecToTarget(*SpecHandle.Data.Get(), TargetASC);
+// MyCharacter.cpp (通常在服务器上完成)
+void AMyCharacter::GrantAbility(TSubclassOf<UGameplayAbility> AbilityClass)
+{
+    if (HasAuthority() && AbilitySystemComponent)
+    {
+        AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(AbilityClass, 1, INDEX_NONE, this));
     }
 }
 ```
 
----
+## 现代工作流 (UE 5.7)
 
-## Gameplay Tags
-
-### Define Tags
-
-`Project Settings > Project > Gameplay Tags > Gameplay Tag List`
-
-Example hierarchy:
-```
-Ability
-  ├─ Ability.Attack
-  │   ├─ Ability.Attack.Melee
-  │   └─ Ability.Attack.Ranged
-  ├─ Ability.Defend
-  └─ Ability.Utility
-
-Status
-  ├─ Status.Stunned
-  ├─ Status.Invulnerable
-  └─ Status.Silenced
-```
-
-### Use Tags in Abilities
-
-```cpp
-UCLASS()
-class UGA_MeleeAttack : public UGameplayAbility {
-    GENERATED_BODY()
-
-public:
-    UGA_MeleeAttack() {
-        // This ability has these tags
-        AbilityTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Attack.Melee")));
-
-        // Block these tags while active
-        BlockAbilitiesWithTag.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Attack")));
-
-        // Cancel these abilities when activated
-        CancelAbilitiesWithTag.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Defend")));
-
-        // Can't activate if target has these tags
-        ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Status.Stunned")));
-    }
-};
-```
-
----
-
-## Cooldowns & Costs
-
-### Add Cooldown
-
-```cpp
-// In Ability Blueprint or C++:
-// Create Gameplay Effect with Duration = Cooldown time
-// Assign to Ability > Cooldown Gameplay Effect Class
-```
-
-### Add Cost (Mana)
-
-```cpp
-// Create Gameplay Effect that reduces Mana
-// Assign to Ability > Cost Gameplay Effect Class
-```
-
----
-
-## Common Patterns
-
-### Get Current Attribute Value
-
-```cpp
-float CurrentHealth = AbilitySystemComponent->GetNumericAttribute(UMyAttributeSet::GetHealthAttribute());
-```
-
-### Listen for Attribute Changes
-
-```cpp
-AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(UMyAttributeSet::GetHealthAttribute())
-    .AddUObject(this, &AMyCharacter::OnHealthChanged);
-
-void AMyCharacter::OnHealthChanged(const FOnAttributeChangeData& Data) {
-    UE_LOG(LogTemp, Warning, TEXT("Health: %f"), Data.NewValue);
-}
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/gameplay-ability-system-for-unreal-engine/
-- https://github.com/tranek/GASDocumentation (community guide)
+- **避免在 C++ 中硬编码标签:** 始终在编辑器（项目设置）中定义 Gameplay Tags，并在 C++ 中通过 `FGameplayTag::RequestGameplayTag(FName("Your.Tag.Name"))` 或暴露的 UPROPERTY 来请求它们。
+- **使用 Gameplay Effect Execution Calculations (执行计算):** 对于超越简单加法/乘法的复杂伤害公式（例如，考虑护甲类型、暴击），创建自定义的 `UGameplayEffectExecutionCalculation` 类。
+- **蓝图中的能力:** 通常最好在 C++ 中编写你的核心 `UGameplayAbility` 类，然后在蓝图中扩展它们以进行视觉特效(VFX)、音频和动画通知(Anim Notify)的时间调整。

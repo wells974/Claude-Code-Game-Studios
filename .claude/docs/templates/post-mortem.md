@@ -1,69 +1,86 @@
-# Post-Mortem: [Milestone/Project Name]
+# 事后分析: [项目/里程碑/冲刺 名称]
 
-## Document Status
-- **Date**: [Date]
-- **Facilitator**: producer
-- **Participants**: [List of agents/people involved]
-- **Period Covered**: [Start date] to [End date]
+*日期: [YYYY-MM-DD]*
+*主持人: [姓名/角色]*
+*参与者: [列出参与回顾的团队成员/智能体]*
 
-## Summary
-[2-3 sentence summary of what this milestone/project accomplished]
+---
 
-## Goals vs Results
+## 1. 概述 (Overview)
 
-| Goal | Target | Result | Status |
-| ---- | ------ | ------ | ------ |
-| [Goal 1] | [Metric] | [Actual] | [Met / Partially / Missed] |
+**目标 (What were we trying to achieve?)**
+[简要重述最初的目标和成功标准。]
 
-## Timeline
+**结果 (What was the actual outcome?)**
+[我们是否实现了目标？按时完成了？预算内？达到了质量标准？]
 
-| Date | Event | Impact |
-| ---- | ----- | ------ |
-| [Date] | [What happened] | [How it affected the project] |
+**关键指标 (Key Metrics)**
+- 计划任务 vs 完成任务: [X / Y]
+- 发现的 Bug vs 修复的 Bug: [X / Y]
+- 预估工作量 vs 实际工作量: [X 天 / Y 天]
+- [其他相关指标]
 
-## What Went Well
+---
 
-### [Category 1: e.g., Technical Execution]
-**What**: [Description]
-**Why it worked**: [Root cause of success]
-**How to repeat**: [What to keep doing]
+## 2. 成功之处 (What Went Well)
 
-### [Category 2: e.g., Team Coordination]
-**What**: [Description]
-**Why it worked**: [Root cause]
-**How to repeat**: [Action]
+[记录成功、成就以及产生良好结果的有效流程。这些是我们想要在未来保留或重复的事情。]
 
-## What Went Poorly
+1. **[成功项 1]**: [描述及其成功的原因]
+2. **[成功项 2]**: [描述]
+3. **[成功项 3]**: [描述]
 
-### [Category 1: e.g., Scope Management]
-**What**: [Description]
-**Root cause**: [Why this happened]
-**Impact**: [Time/quality/morale cost]
-**Prevention**: [How to avoid next time]
+---
 
-### [Category 2]
-[Same structure]
+## 3. 失败之处 (What Didn't Go Well)
 
-## Key Metrics
+[记录挑战、瓶颈、失败和效率低下的地方。在这里要诚实和客观 — 关注系统和流程，而不是指责个人。]
 
-| Metric | Target | Actual | Notes |
-| ------ | ------ | ------ | ----- |
-| Tasks completed | [N] | [N] | |
-| Bugs found | — | [N] | |
-| Bugs fixed | — | [N] | |
-| Estimation accuracy | 100% | [N%] | |
-| Scope changes | 0 | [N] | |
+1. **[挑战 1]**: [描述及其发生的原因]
+2. **[挑战 2]**: [描述]
+3. **[挑战 3]**: [描述]
 
-## Lessons Learned
+---
 
-1. **[Lesson]**: [Explanation and how it changes future work]
-2. **[Lesson]**: [Explanation]
+## 4. 根本原因分析 (Root Cause Analysis - "5 Whys")
 
-## Action Items
+[针对第 3 节中最大的 1-2 个挑战进行深入分析。]
 
-| # | Action | Owner | Deadline | Status |
-| - | ------ | ----- | -------- | ------ |
-| 1 | [Action] | [Who] | [When] | [Open/Done] |
+**问题**: [陈述问题，例如，“UI 系统花费了预估时间的两倍。”]
+1. *为什么？* [因为有很多返工。]
+2. *为什么？* [因为设计规范在实现过程中发生了改变。]
+3. *为什么？* [因为我们在没有完全理清边缘情况的情况下就开始了编码。]
+4. *为什么？* [因为我们急于赶上早期的截止日期。]
+5. *为什么？* [因为初始的范围预估没有考虑到 UI 的复杂性。]
 
-## Acknowledgments
-[Call out exceptional contributions]
+**结论**: [由于前期设计不完整和范围预估不准确导致了返工。]
+
+---
+
+## 5. 经验教训 (Lessons Learned)
+
+[总结从上述成功和失败中提取的关键见解。]
+
+- **[见解 1]**: [例如，"在编写代码之前，我们需要所有系统的线框图。"]
+- **[见解 2]**: [例如，"每周的同步会议有效减少了阻塞时间。"]
+- **[见解 3]**: [例如，"我们需要在预估中增加 20% 的缓冲时间来处理未知因素。"]
+
+---
+
+## 6. 行动项 (Action Items)
+
+[基于经验教训的具体的、可分配的任务。这是事后分析中最重要的部分。]
+
+| 行动项 | 负责人 | 目标日期 | 状态 |
+|-------------|-------|-------------|--------|
+| [例如，"为 UI 任务创建强制性的线框图检查表"] | [姓名] | [日期] | [待处理/进行中/已完成] |
+| [例如，"重构预估流程以包含缓冲时间"] | [姓名] | [日期] | [待处理] |
+| [具体行动] | [姓名] | [日期] | [待处理] |
+
+---
+
+## 7. 致谢与认可 (Shout-outs and Recognition)
+
+[可选：表彰那些超越自我或做出重大贡献的团队成员。]
+- **[姓名]**: [贡献]
+- **[姓名]**: [贡献]

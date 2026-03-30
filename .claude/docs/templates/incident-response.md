@@ -1,135 +1,92 @@
-# Incident Response: [Incident Title]
+# 事故响应剧本: [事故名称或类别]
 
-**Severity**: [S1-Critical / S2-Major / S3-Moderate / S4-Minor]
-**Status**: [Active / Mitigated / Resolved / Post-Mortem Complete]
-**Detected**: [Date Time UTC]
-**Resolved**: [Date Time UTC or ONGOING]
-**Duration**: [Total time from detection to resolution]
-**Incident Commander**: [Name/Role]
+*创建日期: [日期]*
+*最后审查: [日期]*
+*所有者: live-ops-designer / devops-engineer*
 
 ---
 
-## Impact Summary
+## 严重程度分类 (Severity Classification)
 
-[2-3 sentences describing what players experienced. Write from the player
-perspective, not the technical perspective.]
-
-- **Players affected**: [estimated count or percentage]
-- **Platforms affected**: [PC / Console / Mobile / All]
-- **Regions affected**: [All / specific regions]
-- **Revenue impact**: [estimated if applicable]
-
----
-
-## Timeline
-
-| Time (UTC) | Event | Action Taken |
-| ---- | ---- | ---- |
-| [HH:MM] | Incident detected via [monitoring/player report/etc.] | Incident commander assigned |
-| [HH:MM] | Root cause identified | [Brief description of cause] |
-| [HH:MM] | Mitigation deployed | [What was done] |
-| [HH:MM] | Service restored / Fix confirmed | Monitoring for recurrence |
-| [HH:MM] | All-clear declared | Post-mortem scheduled |
+| 级别 | 描述 | 响应时间要求 | 升级路径 |
+| ---- | ----------- | ------------- | --------------- |
+| **S1 (致命)** | 游戏离线，广泛的数据丢失，严重的经济漏洞。 | 立即 (24/7) | `technical-director`, `producer`, `community-manager` |
+| **S2 (严重)** | 核心功能损坏（例如，匹配失败），但游戏仍在线。 | < 2 小时 | `lead-programmer`, `producer` |
+| **S3 (中等)** | 非核心功能损坏，局部问题。存在变通方法。 | 下一个工作日 | `qa-lead`, 功能负责人 |
+| **S4 (轻微)** | 外观问题，小错误。不影响核心循环。 | 下一个冲刺 | `qa-lead` |
 
 ---
 
-## Root Cause
+## 初始响应清单 (Initial Response Checklist)
 
-### What Happened
-[Technical description of the root cause. Be specific about the chain of events
-that led to the incident.]
+1. **评估 (Triage)**
+   - [ ] 确认事故 (遥测/警报/玩家报告)
+   - [ ] 确定严重程度 (S1-S4)
+   - [ ] 分配事故指挥官 (Incident Commander) (如果 S1/S2)
 
-### Why It Happened
-[Systemic cause — why did existing processes, tests, or safeguards fail to
-prevent this? This is more important than the technical cause.]
+2. **控制 (Containment)**
+   - [ ] 是否需要维护模式？(阻止新登录)
+   - [ ] 是否需要禁用特定功能/物品？(终止开关/Kill switch)
+   - [ ] 玩家数据是否有进一步损坏的风险？
 
-### Contributing Factors
-- [Factor 1 — e.g., "Insufficient load testing for the new matchmaking system"]
-- [Factor 2 — e.g., "Monitoring alert threshold was set too high"]
-- [Factor 3]
-
----
-
-## Mitigation and Resolution
-
-### Immediate Actions (during incident)
-1. [Action taken to stop the bleeding]
-2. [Action taken to restore service]
-3. [Action taken to verify resolution]
-
-### Follow-Up Actions (after resolution)
-1. [Permanent fix if immediate action was a workaround]
-2. [Additional testing or monitoring added]
-3. [Process changes to prevent recurrence]
+3. **沟通 (Communication)**
+   - [ ] S1/S2: 通知内部利益相关者
+   - [ ] S1/S2: 在状态页面/Discord/Twitter 上发布面向玩家的确认信息
 
 ---
 
-## Player Communication
+## 具体剧本 (Specific Playbooks)
 
-### Initial Acknowledgment
-*Sent: [Time] via [channel]*
-> [Exact text of the first public message acknowledging the issue]
+### 剧本 A: 服务器中断 / 登录失败
+**症状**: 玩家无法连接，并发并发用户数 (CCU) 下降，API 错误增加。
+**行动**:
+1. 检查云提供商状态 (AWS/GCP/Azure)。
+2. 检查数据库连接池指标。
+3. 验证身份验证服务状态。
+4. 如果是负载峰值，启动紧急扩容。
+5. 如果是死锁/挂起，循环重启受影响的服务节点。
 
-### Status Updates
-*Sent: [Time] via [channel]*
-> [Text of each subsequent update]
+### 剧本 B: 经济漏洞 / 复制漏洞
+**症状**: 突然涌现大量优质货币，玩家大量获取顶级战利品。
+**行动**:
+1. **立即执行**: 激活漏洞来源的终止开关 (例如，禁用特定的商店购买、掉落表或交易功能)。
+2. 如果无法进行终止开关控制，将游戏置于维护模式。
+3. 识别利用该漏洞的账户。
+4. 根据情况准备回滚计划或账户封禁/回溯脚本。
 
-### Resolution Notice
-*Sent: [Time] via [channel]*
-> [Text announcing the fix and any compensation]
-
-### Compensation (if applicable)
-- **What**: [description of compensation — e.g., "500 premium currency + 24-hour XP boost"]
-- **Who**: [all players / affected players only / players who logged in during incident]
-- **When**: [delivery date and method]
-- **Rationale**: [why this compensation is appropriate for the impact]
-
----
-
-## Prevention
-
-### What We Are Changing
-
-| Action Item | Owner | Deadline | Status |
-| ---- | ---- | ---- | ---- |
-| [Specific preventive measure] | [Role] | [Date] | [TODO/Done] |
-| [Add monitoring for X] | [Role] | [Date] | [TODO/Done] |
-| [Add test coverage for Y] | [Role] | [Date] | [TODO/Done] |
-| [Update runbook for Z] | [Role] | [Date] | [TODO/Done] |
-
-### Process Improvements
-- [Process change to prevent similar incidents]
-- [Monitoring/alerting improvement]
-- [Testing improvement]
+### 剧本 C: 存档数据损坏
+**症状**: 玩家报告进度丢失、库存清空、回档。
+**行动**:
+1. **立即执行**: 暂停进一步的数据库写入，以防损坏扩散。
+2. 识别损坏的范围 (是全部玩家还是特定的分片/群组？)。
+3. 找到最近的健康数据库快照。
+4. 沟通：准备好关于回档的数据丢失补偿方案。
 
 ---
 
-## Lessons Learned
+## 恢复与解决 (Recovery and Resolution)
 
-### What Went Well
-- [Positive aspect of incident response — e.g., "Detection was fast due to
-  monitoring alerts"]
-- [Positive aspect]
+1. **部署修复 (Deploy Fix)**
+   - [ ] 测试修复方案在类生产环境中的表现
+   - [ ] 准备回滚计划 (如果修复失败)
+   - [ ] 部署热修复 (运行 `/hotfix`)
 
-### What Went Poorly
-- [Problem with response — e.g., "Took 20 minutes to identify the correct
-  on-call person"]
-- [Problem]
+2. **验证 (Verify)**
+   - [ ] 监控遥测指标是否恢复正常
+   - [ ] 内部 QA 验证问题已解决
+   - [ ] 监控玩家报告
 
-### Where We Got Lucky
-- [Factor that reduced impact by chance rather than design — these are hidden
-  risks to address]
-
----
-
-## Sign-Offs
-
-- [ ] Technical Director — Root cause accurate, prevention plan sufficient
-- [ ] QA Lead — Test coverage gaps addressed
-- [ ] Producer — Timeline and communication reviewed
-- [ ] Community Manager — Player communication reviewed
+3. **结束沟通 (Close Communication)**
+   - [ ] 更新状态页面
+   - [ ] 发布补丁说明和/或解释
+   - [ ] 发放任何必要的玩家补偿 (游戏内货币、延长活动时间)
 
 ---
 
-*This document is filed in `production/hotfixes/` and linked from the
-release notes for the fix version.*
+## 事后分析要求 (Post-Mortem Requirements)
+
+对于所有 S1 和 S2 事故，必须在解决后 48 小时内完成事后分析 (`post-mortem.md`)，其中包括：
+- 详细的时间线
+- 根本原因分析 (5个为什么 / 5 Whys)
+- 预防该事故再次发生的操作项
+- 减少未来发现时间的行动项

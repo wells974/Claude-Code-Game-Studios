@@ -3,38 +3,37 @@ paths:
   - "prototypes/**"
 ---
 
-# Prototype Code Standards (Relaxed)
+# 原型代码标准（放宽限制）
 
-Prototypes are throwaway code for validating ideas. Standards are intentionally
-relaxed to maximize iteration speed. The goal is learning, not production quality.
+原型是用于验证想法的一次性代码。标准被有意放宽，以最大化迭代速度。目标是学习，而不是达到生产质量。
 
-## What's Allowed in Prototypes
-- Hardcoded values (no need for data-driven config)
-- Minimal or no doc comments
-- Simple architecture (no dependency injection required)
-- Singletons and global state
-- Copy-pasted code (no need for abstraction)
-- Debug output left in place
-- Placeholder art and audio
-- Quick-and-dirty solutions
+## 原型中允许的做法
+- 硬编码数值（不需要数据驱动的配置）
+- 极少或没有文档注释
+- 简单的架构（不需要依赖注入）
+- 单例和全局状态
+- 复制粘贴的代码（不需要抽象）
+- 保留调试输出
+- 占位符美术和音频
+- 快速而粗糙的解决方案
 
-## What's Still Required
-- Each prototype lives in its own subdirectory: `prototypes/[name]/`
-- Every prototype MUST have a `README.md` with:
-  - What hypothesis is being tested
-  - How to run the prototype
-  - Current status (in-progress / concluded)
-  - Findings (updated when prototype concludes)
-- No production code may reference or import from `prototypes/`
-- Prototypes must not modify files outside `prototypes/`
-- Prototypes must not be deployed or shipped
+## 仍然需要的做法
+- 每个原型都有自己的子目录：`prototypes/[名称]/`
+- 每个原型**必须**有一个包含以下内容的 `README.md`：
+  - 正在测试什么假设
+  - 如何运行该原型
+  - 当前状态（进行中 / 已得出结论）
+  - 发现（原型得出结论时更新）
+- 任何生产代码都不得引用或导入 `prototypes/` 目录的内容
+- 原型不得修改 `prototypes/` 目录以外的文件
+- 原型不得被部署或发布
 
-## When a Prototype Succeeds
-If a prototype validates a concept and the feature moves to production:
-1. The prototype code is NOT migrated directly — it is rewritten to production standards
-2. The prototype `README.md` findings inform the production design document
-3. The prototype directory is preserved for reference but never extended
+## 当原型成功时
+如果一个原型验证了某个概念并且该功能进入了生产阶段：
+1. 原型代码**不会**直接迁移 —— 而是按照生产标准重写
+2. 原型的 `README.md` 发现为生产设计文档提供参考
+3. 保留原型目录以供参考，但绝不再进行扩展
 
-## Cleanup
-Concluded prototypes should be archived or deleted after findings are captured.
-Never let prototype code grow into production code through incremental "cleanup."
+## 清理
+在记录了发现之后，已得出结论的原型应该被归档或删除。
+永远不要让原型代码通过渐进式的“清理”成长为生产代码。

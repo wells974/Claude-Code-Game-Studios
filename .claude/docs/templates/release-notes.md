@@ -1,103 +1,97 @@
-# Release Notes: [Game Title] v[Version]
+# 发布说明 (Release Notes): [游戏标题] v[版本]
 
-*Released: [Date]*
-
----
-
-## Headline
-
-> [One compelling sentence summarizing the most exciting part of this release.
-> This is what appears in store update notifications and social media.]
+*发布日期: [日期]*
 
 ---
 
-## What's New
+## 核心亮点 (Headline)
 
-### [Major Feature 1 Name]
-[2-4 sentences describing the feature. Focus on what players can DO, not
-how it works internally. Include a screenshot or GIF reference if applicable.]
-
-### [Major Feature 2 Name]
-[Description]
+> [用一句引人入胜的话总结此版本中最令人兴奋的部分。
+> 这将出现在商店更新通知和社交媒体上。]
 
 ---
 
-## Gameplay Changes
+## 新内容 (What's New)
 
-### Balance Adjustments
+### [主要功能 1 名称]
+[用 2-4 句话描述该功能。关注玩家能**做**什么，而不是内部运作方式。如果适用，包含截图或 GIF 参考。]
 
-| Target | Change | Before | After | Context |
+### [主要功能 2 名称]
+[描述]
+
+---
+
+## 玩法改动 (Gameplay Changes)
+
+### 平衡性调整 (Balance Adjustments)
+
+| 目标 | 改动 | 之前 | 之后 | 背景原因 |
 | ---- | ---- | ---- | ---- | ---- |
-| [Weapon/Ability/Item] | [What changed] | [Old value] | [New value] | [Why — 1 sentence] |
+| [武器/能力/物品] | [改了什么] | [旧值] | [新值] | [为什么 — 1 句话] |
 | | | | | |
 
-### Mechanic Changes
-- **[Change Name]**: [What changed and how it affects gameplay. Be specific
-  about what players will experience differently.]
+### 机制改动 (Mechanic Changes)
+- **[改动名称]**: [改了什么以及它如何影响玩法。具体说明玩家会体验到什么不同。]
 
 ---
 
-## Quality of Life
+## 生活质量提升 (Quality of Life)
 
-- [Improvement 1 — describe the player benefit, not the technical change]
-- [Improvement 2]
-- [Improvement 3]
-
----
-
-## Bug Fixes
-
-### Critical Fixes
-- Fixed [describe what players experienced, e.g., "a crash when loading
-  saved games from version 1.0"]
-
-### Gameplay Fixes
-- Fixed [describe the incorrect behavior and the correct behavior now]
-
-### UI Fixes
-- Fixed [description]
-
-### Audio Fixes
-- Fixed [description]
-
-### Platform-Specific Fixes
-- **[Platform]**: Fixed [description]
+- [改进项 1 — 描述给玩家带来的好处，而不是技术变更]
+- [改进项 2]
+- [改进项 3]
 
 ---
 
-## Performance Improvements
+## 错误修复 (Bug Fixes)
 
-- [Improvement players will notice, e.g., "Reduced load times by approximately
-  30% on all platforms"]
-- [Improvement]
+### 严重修复 (Critical Fixes)
+- 修复了 [描述玩家体验到的问题，例如，"从版本 1.0 加载存档时会崩溃"]
 
----
+### 玩法修复 (Gameplay Fixes)
+- 修复了 [描述错误的行为以及现在的正确行为]
 
-## Known Issues
+### UI 修复 (UI Fixes)
+- 修复了 [描述]
 
-We are aware of the following issues and are working on fixes for a future update:
+### 音频修复 (Audio Fixes)
+- 修复了 [描述]
 
-- **[Issue]**: [Brief description and workaround if available]
-- **[Issue]**: [Description]
-
----
-
-## Coming Next
-
-[Optional — tease upcoming content to build anticipation. Keep it vague enough
-to not create binding commitments.]
-
-> [1-2 sentences about what the team is working on next]
+### 特定平台修复 (Platform-Specific Fixes)
+- **[平台]**: 修复了 [描述]
 
 ---
 
-## Thank You
+## 性能优化 (Performance Improvements)
 
-[Brief message thanking the community. Reference specific community feedback
-that influenced changes in this release if applicable.]
+- [玩家会注意到的优化，例如，"在所有平台上将加载时间减少了大约 30%"]
+- [优化项]
 
 ---
 
-*For the full changelog with technical details, see the [developer changelog](link).*
-*Report bugs: [link to bug report channel/form]*
-*Join the community: [link to Discord/forum]*
+## 已知问题 (Known Issues)
+
+我们已知晓以下问题，并正在努力在未来的更新中进行修复：
+
+- **[问题]**: [简要描述以及可用的变通方法]
+- **[问题]**: [描述]
+
+---
+
+## 接下来是什么 (Coming Next)
+
+[可选 — 透露即将推出的内容以建立期待。保持足够模糊，以免做出具有约束力的承诺。]
+
+> [用 1-2 句话描述团队接下来要开发的内容]
+
+---
+
+## 感谢 (Thank You)
+
+[简短的感谢社区的信息。如果适用，提及影响此版本变更的具体社区反馈。]
+
+---
+
+*如需包含技术细节的完整更新日志，请参阅[开发者更新日志](链接)。*
+*报告 Bug: [指向 Bug 报告频道/表单的链接]*
+*加入社区: [指向 Discord/论坛的链接]*

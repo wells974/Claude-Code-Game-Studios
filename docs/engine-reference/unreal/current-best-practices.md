@@ -1,136 +1,136 @@
-# Unreal Engine 5.7 — Current Best Practices
+# 虚幻引擎 5.7 — 当前最佳实践
 
-**Last verified:** 2026-02-13
+**最后验证日期:** 2026-02-13
 
-Modern UE5 patterns that may not be in the LLM's training data.
-These are production-ready recommendations as of UE 5.7.
-
----
-
-## Project Setup
-
-### Use UE 5.7 for New Projects
-- Latest features: Megalights, production-ready Substrate and PCG
-- Better performance and stability
-
-### Choose the Right Rendering Features
-- **Lumen**: Real-time global illumination (RECOMMENDED for most projects)
-- **Nanite**: Virtualized geometry for high-poly meshes (RECOMMENDED for detailed environments)
-- **Megalights**: Millions of dynamic lights (RECOMMENDED for complex lighting)
-- **Substrate**: Modular material system (RECOMMENDED for new projects)
+LLM 的训练数据中可能不存在的现代 UE5 模式。
+这些是截至 UE 5.7 可用于生产环境的建议。
 
 ---
 
-## C++ Coding
+## 项目设置 (Project Setup)
 
-### Use Modern C++ Features (C++20 in UE5.7)
+### 对于新项目使用 UE 5.7
+- 最新功能: Megalights, 生产就绪的 Substrate 和 PCG
+- 更好的性能和稳定性
+
+### 选择正确的渲染功能
+- **Lumen**: 实时全局光照 (推荐用于大多数项目)
+- **Nanite**: 用于高多边形网格的虚拟化几何体 (推荐用于细节丰富的环境)
+- **Megalights**: 数百万个动态光源 (推荐用于复杂光照)
+- **Substrate**: 模块化材质系统 (推荐用于新项目)
+
+---
+
+## C++ 编码 (C++ Coding)
+
+### 使用现代 C++ 功能 (UE5.7 中的 C++20)
 
 ```cpp
-// ✅ Use TObjectPtr<T> (UE5 type-safe pointers)
+// ✅ 使用 TObjectPtr<T> (UE5 类型安全指针)
 UPROPERTY()
 TObjectPtr<UStaticMeshComponent> MeshComp;
 
-// ✅ Structured bindings
+// ✅ 结构化绑定 (Structured bindings)
 if (auto [bSuccess, Value] = TryGetValue(); bSuccess) {
-    // Use Value
+    // 使用 Value
 }
 
-// ✅ Concepts and constraints (C++20)
+// ✅ 概念和约束 (Concepts and constraints, C++20)
 template<typename T>
 concept Damageable = requires(T t, float damage) {
     { t.TakeDamage(damage) } -> std::same_as<void>;
 };
 ```
 
-### Use UPROPERTY() for Garbage Collection
+### 使用 UPROPERTY() 进行垃圾回收
 
 ```cpp
-// ✅ UPROPERTY ensures GC doesn't delete this
+// ✅ UPROPERTY 确保垃圾回收器(GC)不会删除它
 UPROPERTY()
 TObjectPtr<AActor> MyActor;
 
-// ❌ Raw pointers can become dangling
-AActor* MyActor; // Dangerous! May be garbage collected
+// ❌ 原始指针可能会变成悬空指针(dangling pointer)
+AActor* MyActor; // 危险！可能会被垃圾回收
 ```
 
-### Use UFUNCTION() for Blueprint Exposure
+### 使用 UFUNCTION() 暴露给蓝图
 
 ```cpp
-// ✅ Callable from Blueprint
+// ✅ 可在蓝图中调用
 UFUNCTION(BlueprintCallable, Category="Combat")
 void TakeDamage(float Damage);
 
-// ✅ Implementable in Blueprint
+// ✅ 可在蓝图中实现 (作为事件)
 UFUNCTION(BlueprintImplementableEvent, Category="Combat")
 void OnDeath();
 ```
 
 ---
 
-## Blueprint Best Practices
+## 蓝图最佳实践 (Blueprint Best Practices)
 
-### Use Blueprint vs C++
+### C++ vs 蓝图 的使用场景
 
-- **C++**: Core gameplay systems, performance-critical code, low-level engine interaction
-- **Blueprint**: Rapid prototyping, content creation, data-driven logic, designer workflows
+- **C++**: 核心游戏系统，对性能要求高的代码，底层引擎交互
+- **蓝图**: 快速原型开发，内容创建，数据驱动的逻辑，设计师工作流
 
-### Blueprint Performance Tips
+### 蓝图性能提示
 
 ```cpp
-// ✅ Use Event Tick sparingly (expensive)
-// Prefer timers or events
+// ✅ 谨慎使用 Event Tick (事件 Tick，开销大)
+// 优先使用计时器(timers)或事件(events)
 
-// ✅ Use Blueprint Nativization (Blueprints → C++)
+// ✅ 使用蓝图原生化 (Blueprint Nativization) (蓝图 → C++)
 // Project Settings > Packaging > Blueprint Nativization
 
-// ✅ Cache frequently accessed components
-// Don't call GetComponent every tick
+// ✅ 缓存频繁访问的组件
+// 不要每帧都调用 GetComponent
 ```
 
 ---
 
-## Rendering (UE 5.7)
+## 渲染 (Rendering, UE 5.7)
 
-### Use Lumen for Global Illumination
+### 使用 Lumen 进行全局光照
 
 ```cpp
-// Enable: Project Settings > Engine > Rendering > Dynamic Global Illumination Method = Lumen
-// Real-time GI, no lightmap baking needed (RECOMMENDED)
+// 启用: Project Settings > Engine > Rendering > Dynamic Global Illumination Method = Lumen
+// 实时 GI，无需烘焙光照贴图 (推荐)
 ```
 
-### Use Nanite for High-Poly Meshes
+### 使用 Nanite 处理高多边形网格
 
 ```cpp
-// Enable on Static Mesh: Details > Nanite Settings > Enable Nanite Support
-// Automatically LODs millions of triangles (RECOMMENDED for detailed meshes)
+// 在静态网格体上启用: Details > Nanite Settings > Enable Nanite Support
+// 自动为数百万个三角形生成 LOD (推荐用于高细节网格)
 ```
 
-### Use Megalights for Complex Lighting (UE 5.5+)
+### 使用 Megalights 处理复杂光照 (UE 5.5+)
 
 ```cpp
-// Enable: Project Settings > Engine > Rendering > Megalights = Enabled
-// Supports millions of dynamic lights with minimal cost
+// 启用: Project Settings > Engine > Rendering > Megalights = Enabled
+// 以极小的开销支持数百万个动态光源
 ```
 
-### Use Substrate Materials (Production-Ready in 5.7)
+### 使用 Substrate 材质 (5.7 中已生产就绪)
 
 ```cpp
-// Enable: Project Settings > Engine > Substrate > Enable Substrate
-// Modular, physically accurate materials (RECOMMENDED for new projects)
+// 启用: Project Settings > Engine > Substrate > Enable Substrate
+// 模块化、物理精确的材质 (推荐用于新项目)
 ```
 
 ---
 
-## Enhanced Input System
+## 增强输入系统 (Enhanced Input System)
 
-### Setup Enhanced Input
+### 设置 Enhanced Input
 
 ```cpp
-// 1. Create Input Action (IA_Jump)
-// 2. Create Input Mapping Context (IMC_Default)
-// 3. Add mapping: IA_Jump → Space Bar
+// 1. 创建 Input Action (输入操作, 例如 IA_Jump)
+// 2. 创建 Input Mapping Context (输入映射上下文, 例如 IMC_Default)
+// 3. 添加映射: IA_Jump → Space Bar (空格键)
 
-// C++ Setup:
+// C++ 设置:
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 
@@ -160,55 +160,55 @@ void AMyCharacter::Move(const FInputActionValue& Value) {
 
 ---
 
-## Gameplay Ability System (GAS)
+## 游戏能力系统 (Gameplay Ability System - GAS)
 
-### Use GAS for Complex Gameplay
+### 使用 GAS 处理复杂玩法
 
 ```cpp
-// ✅ Use GAS for: Abilities, buffs, damage calculation, cooldowns
-// Modular, scalable, multiplayer-ready
+// ✅ 将 GAS 用于: 能力(Abilities)、增益(buffs)、伤害计算、冷却时间
+// 模块化、可扩展、支持多人游戏
 
-// Install: Enable "Gameplay Abilities" plugin
+// 安装: 启用 "Gameplay Abilities" 插件
 
-// Example Ability:
+// 能力示例:
 UCLASS()
 class UGA_Fireball : public UGameplayAbility {
     GENERATED_BODY()
 
 public:
     virtual void ActivateAbility(...) override {
-        // Ability logic
+        // 能力逻辑
         SpawnFireball();
-        CommitAbility(); // Commit cost/cooldown
+        CommitAbility(); // 提交消耗/冷却时间
     }
 };
 ```
 
 ---
 
-## World Partition (Large Worlds)
+## 世界分区 (World Partition, 用于大世界)
 
-### Use World Partition for Open Worlds
+### 对开放世界使用 World Partition
 
 ```cpp
-// Enable: World Settings > Enable World Partition
-// Automatically streams world cells based on player location
+// 启用: World Settings > Enable World Partition
+// 根据玩家位置自动流式加载世界单元格 (cells)
 
-// Data Layers: Organize content (e.g., "Gameplay", "Audio", "Lighting")
-// Runtime Data Layers: Load/unload at runtime
+// 数据层 (Data Layers): 组织内容 (例如, "玩法", "音频", "光照")
+// 运行时数据层: 在运行时加载/卸载
 ```
 
 ---
 
-## Niagara (VFX)
+## Niagara (VFX / 视觉特效)
 
-### Use Niagara (Not Cascade)
+### 使用 Niagara (而不是 Cascade)
 
 ```cpp
-// Create: Content Browser > Right Click > FX > Niagara System
-// GPU-accelerated, node-based particle system (RECOMMENDED)
+// 创建: Content Browser > Right Click > FX > Niagara System
+// GPU 加速的、基于节点的粒子系统 (推荐)
 
-// Spawn particles:
+// 生成粒子:
 UNiagaraComponent* NiagaraComp = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
     GetWorld(),
     ExplosionSystem,
@@ -218,15 +218,15 @@ UNiagaraComponent* NiagaraComp = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
 
 ---
 
-## MetaSounds (Audio)
+## MetaSounds (音频)
 
-### Use MetaSounds for Procedural Audio
+### 使用 MetaSounds 进行程序化音频
 
 ```cpp
-// Create: Content Browser > Right Click > Sounds > MetaSound Source
-// Node-based audio, replaces Sound Cue for complex logic (RECOMMENDED)
+// 创建: Content Browser > Right Click > Sounds > MetaSound Source
+// 基于节点的音频，取代了用于复杂逻辑的 Sound Cue (推荐)
 
-// Play MetaSound:
+// 播放 MetaSound:
 UAudioComponent* AudioComp = UGameplayStatics::SpawnSound2D(
     GetWorld(),
     MetaSoundSource
@@ -235,21 +235,21 @@ UAudioComponent* AudioComp = UGameplayStatics::SpawnSound2D(
 
 ---
 
-## Replication (Multiplayer)
+## 复制 (Replication, 多人游戏)
 
-### Server-Authoritative Pattern
+### 服务器权威模式 (Server-Authoritative Pattern)
 
 ```cpp
-// ✅ Client sends input, server validates and replicates
+// ✅ 客户端发送输入，服务器验证并复制(replicate)
 UFUNCTION(Server, Reliable)
 void Server_Move(FVector Direction);
 
 void AMyCharacter::Server_Move_Implementation(FVector Direction) {
-    // Server validates and applies movement
+    // 服务器验证并应用移动
     AddMovementInput(Direction);
 }
 
-// ✅ Replicate important state
+// ✅ 复制重要状态
 UPROPERTY(Replicated)
 int32 Health;
 
@@ -261,12 +261,12 @@ void AMyCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 
 ---
 
-## Performance Optimization
+## 性能优化 (Performance Optimization)
 
-### Use Object Pooling
+### 使用对象池 (Object Pooling)
 
 ```cpp
-// ✅ Reuse objects instead of Spawn/Destroy
+// ✅ 重用对象而不是使用 生成(Spawn)/销毁(Destroy)
 TArray<AActor*> ProjectilePool;
 
 AActor* GetPooledProjectile() {
@@ -276,16 +276,16 @@ AActor* GetPooledProjectile() {
             return Proj;
         }
     }
-    // Pool exhausted, spawn new
+    // 池已耗尽，生成新的
     return SpawnNewProjectile();
 }
 ```
 
-### Use Instanced Static Meshes
+### 使用实例化静态网格体 (Instanced Static Meshes)
 
 ```cpp
-// ✅ Hierarchical Instanced Static Mesh Component (HISM)
-// Render thousands of identical meshes in one draw call
+// ✅ 层次化实例化静态网格体组件 (HISM)
+// 在一个绘制调用 (draw call) 中渲染数千个相同的网格体
 UHierarchicalInstancedStaticMeshComponent* HISM = CreateDefaultSubobject<UHierarchicalInstancedStaticMeshComponent>(TEXT("Trees"));
 for (int i = 0; i < 1000; i++) {
     HISM->AddInstance(FTransform(RandomLocation));
@@ -294,24 +294,24 @@ for (int i = 0; i < 1000; i++) {
 
 ---
 
-## Debugging
+## 调试 (Debugging)
 
-### Use Logging
+### 使用日志 (Logging)
 
 ```cpp
-// ✅ Structured logging
+// ✅ 结构化日志
 UE_LOG(LogTemp, Warning, TEXT("Player health: %d"), Health);
 
-// Custom log category
+// 自定义日志类别
 DECLARE_LOG_CATEGORY_EXTERN(LogMyGame, Log, All);
 DEFINE_LOG_CATEGORY(LogMyGame);
 UE_LOG(LogMyGame, Error, TEXT("Critical error!"));
 ```
 
-### Use Visual Logger
+### 使用可视化日志 (Visual Logger)
 
 ```cpp
-// ✅ Visual debugging
+// ✅ 可视化调试
 #include "VisualLogger/VisualLogger.h"
 
 UE_VLOG_SEGMENT(this, LogTemp, Log, StartPos, EndPos, FColor::Red, TEXT("Raycast"));
@@ -320,21 +320,21 @@ UE_VLOG_LOCATION(this, LogTemp, Log, TargetLocation, 50.f, FColor::Green, TEXT("
 
 ---
 
-## Summary: UE 5.7 Recommended Stack
+## 总结: UE 5.7 推荐技术栈
 
-| Feature | Use This (2026) | Notes |
+| 功能 | 请使用 (2026) | 备注 |
 |---------|------------------|-------|
-| **Lighting** | Lumen + Megalights | Real-time GI, millions of lights |
-| **Geometry** | Nanite | High-poly meshes, automatic LOD |
-| **Materials** | Substrate | Modular, physically accurate |
-| **Input** | Enhanced Input | Rebindable, modular |
-| **VFX** | Niagara | GPU-accelerated |
-| **Audio** | MetaSounds | Procedural audio |
-| **World Streaming** | World Partition | Large open worlds |
-| **Gameplay** | Gameplay Ability System | Complex abilities, buffs |
+| **光照** | Lumen + Megalights | 实时 GI, 数百万光源 |
+| **几何体** | Nanite | 高多边形网格, 自动 LOD |
+| **材质** | Substrate | 模块化, 物理精确 |
+| **输入** | Enhanced Input | 可重新绑定, 模块化 |
+| **视觉特效** | Niagara | GPU 加速 |
+| **音频** | MetaSounds | 程序化音频 |
+| **世界流式传输**| World Partition | 大型开放世界 |
+| **玩法** | Gameplay Ability System | 复杂的能力, 增益 |
 
 ---
 
-**Sources:**
+**参考来源:**
 - https://docs.unrealengine.com/5.7/en-US/
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes

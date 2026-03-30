@@ -1,297 +1,74 @@
-# Unreal Engine 5.7 — Rendering Module Reference
+# 虚幻引擎 5.7 - 渲染与视觉 (Rendering & Visuals)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 has Megalights, production-ready Substrate, and Lumen improvements
+**最后验证日期:** 2026-02-13
 
----
+## UE5 核心渲染支柱
 
-## Overview
+在 5.7 中，虚幻引擎默认采用全动态、延迟渲染管线。**不再需要烘焙光照。**
 
-UE 5.7 rendering stack:
-- **Lumen**: Real-time global illumination (default)
-- **Nanite**: Virtualized geometry for millions of triangles
-- **Megalights**: Support for millions of dynamic lights (NEW in 5.5+)
-- **Substrate**: Production-ready modular material system (NEW in 5.7)
+### 1. Lumen (动态全局光照与反射)
+- 实时计算光线反弹和反射。
+- **最佳实践:** 
+  - 墙壁要有厚度（单面墙会导致光线泄漏）。
+  - 对内部发光的物体使用自发光材质(Emissive materials)，但如果是作为主要光源，仍然要放置实际的点光源/聚光灯（因为自发光在 Lumen 中的噪点较多）。
+  - 在 `PostProcessVolume` 中调整 Lumen 质量设置。
 
----
+### 2. Nanite (虚拟化几何体)
+- 在没有传统 LOD (细节级别) 的情况下渲染具有数百万个多边形的网格体。
+- **支持的内容:** 静态网格体、样条网格体、实例化网格体、刚性网格体动画。
+- **UE 5.5+ 中新增支持的内容:** 骨骼网格体 (Skeletal Meshes) 现在可以启用 Nanite！
+- **最佳实践:** 
+  - 导入源高多边形网格体 (ZBrush, 摄影测量数据)，并直接启用 Nanite。
+  - 不要为启用了 Nanite 的网格体烘焙法线贴图（直接使用实际几何体）。
 
-## Lumen (Global Illumination)
+### 3. Megalights (巨型光照 - UE 5.5+)
+- 允许在场景中放置**数以万计**的投射阴影的动态光源，而性能几乎没有下降。
+- 它对光源使用类似 Nanite 的虚拟化系统。
+- **启用方法:** `Project Settings > Engine > Rendering > Megalights = Enabled`
+- **对工作流的影响:** 关卡设计师不再需要担心每个区域受到太多动态光源重叠的限制。
 
-### Enable Lumen
+### 4. Substrate (基础材质 - UE 5.7 中生产就绪)
+- 取代了默认的 UE4 材质系统（基础颜色/粗糙度/金属度节点）。
+- 允许将不同的表面“薄片(slabs)”（例如，金属上的清漆，织物上的污垢）进行物理上精确的混合。
+- **启用方法:** `Project Settings > Engine > Substrate > Enable Substrate`
+- *注意: 如果禁用了 Substrate，传统的材质系统仍然完全受支持。*
 
-```cpp
-// Project Settings > Engine > Rendering > Dynamic Global Illumination Method = Lumen
-// Real-time GI, no lightmap baking needed
-```
+## 后期处理 (Post Processing)
 
-### Lumen Quality Settings
+使用 `PostProcessVolume` (设置为 "Infinite Extent / 无限范围" 以实现全局效果) 来控制：
+- **曝光 (Exposure):** 默认情况下，UE5 具有模拟人眼的自动曝光 (Auto Exposure / Eye Adaptation)。为了更容易地调整光照，你可以通过将 Min EV100 和 Max EV100 设置为相同的值来锁定曝光。
+- **颜色分级 (Color Grading):** 调整对比度、饱和度、色调。
+- **景深 (Depth of Field):** 控制模糊。
 
-```ini
-; DefaultEngine.ini
-[/Script/Engine.RendererSettings]
-r.Lumen.DiffuseColorBoost=1.0
-r.Lumen.ScreenProbeGather.RadianceCache.NumFramesToKeepCached=2
-```
+## 粒子系统：Niagara
 
-### Lumen in C++
-
-```cpp
-// Check if Lumen is enabled
-bool bIsLumenEnabled = IConsoleManager::Get().FindConsoleVariable(TEXT("r.DynamicGlobalIlluminationMethod"))->GetInt() == 1;
-```
-
----
-
-## Nanite (Virtualized Geometry)
-
-### Enable Nanite on Static Mesh
-
-1. Static Mesh Editor
-2. Details > Nanite Settings > Enable Nanite Support
-3. Save mesh (auto-builds Nanite data)
-
-### Nanite in C++
+Cascade 已被弃用。只使用 **Niagara**。
 
 ```cpp
-// Spawn Nanite mesh
-UStaticMeshComponent* MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
-MeshComp->SetStaticMesh(NaniteMesh); // Automatically uses Nanite if enabled
-```
+// 在 C++ 中生成 Niagara 粒子
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraComponent.h"
 
-### Nanite Limitations
-- No vertex animation (skeletal meshes)
-- No world position offset (WPO) in materials
-- Best for static, high-poly geometry
-
----
-
-## Megalights (UE 5.5+)
-
-### Enable Megalights
-
-```cpp
-// Project Settings > Engine > Rendering > Megalights = Enabled
-// Supports millions of dynamic lights with minimal performance cost
-```
-
-### Megalights Usage
-
-```cpp
-// Add point lights as usual
-UPointLightComponent* Light = CreateDefaultSubobject<UPointLightComponent>(TEXT("Light"));
-Light->SetIntensity(5000.0f);
-Light->SetAttenuationRadius(500.0f);
-
-// Megalights automatically handles thousands/millions of these
-```
-
----
-
-## Substrate Materials (Production-Ready in 5.7)
-
-### Enable Substrate
-
-```cpp
-// Project Settings > Engine > Substrate > Enable Substrate
-// Restart editor
-```
-
-### Substrate Material Nodes
-- **Substrate Slab**: Physical material layer (diffuse, specular, etc.)
-- **Substrate Blend**: Blend multiple layers
-- **Substrate Thin Film**: Iridescence, soap bubbles
-- **Substrate Hair**: Hair-specific shading
-
-### Example Substrate Material Graph
-
-```
-Substrate Slab (Diffuse)
-  └─ Base Color: Texture Sample
-  └─ Roughness: Constant (0.5)
-  └─ Metallic: Constant (0.0)
-  └─ Connect to Material Output
-```
-
----
-
-## Materials (C++ API)
-
-### Dynamic Material Instances
-
-```cpp
-// Create dynamic material instance
-UMaterialInstanceDynamic* DynMat = UMaterialInstanceDynamic::Create(BaseMaterial, this);
-
-// Set parameters
-DynMat->SetVectorParameterValue(TEXT("BaseColor"), FLinearColor::Red);
-DynMat->SetScalarParameterValue(TEXT("Metallic"), 0.8f);
-DynMat->SetTextureParameterValue(TEXT("DiffuseTexture"), MyTexture);
-
-// Apply to mesh
-MeshComp->SetMaterial(0, DynMat);
-```
-
----
-
-## Post-Processing
-
-### Post-Process Volume
-
-```cpp
-// Add to level
-APostProcessVolume* PPV = GetWorld()->SpawnActor<APostProcessVolume>();
-PPV->bUnbound = true; // Affect entire world
-
-// Configure settings
-PPV->Settings.bOverride_MotionBlurAmount = true;
-PPV->Settings.MotionBlurAmount = 0.5f;
-
-PPV->Settings.bOverride_BloomIntensity = true;
-PPV->Settings.BloomIntensity = 1.0f;
-```
-
-### Post-Process in C++
-
-```cpp
-// Access camera post-process settings
-APlayerController* PC = GetWorld()->GetFirstPlayerController();
-if (APlayerCameraManager* CamManager = PC->PlayerCameraManager) {
-    CamManager->PostProcessBlendWeight = 1.0f;
-    CamManager->PostProcessSettings.BloomIntensity = 2.0f;
-}
-```
-
----
-
-## Lighting
-
-### Directional Light (Sun)
-
-```cpp
-ADirectionalLight* Sun = GetWorld()->SpawnActor<ADirectionalLight>();
-Sun->SetActorRotation(FRotator(-45.f, 0.f, 0.f));
-Sun->GetLightComponent()->SetIntensity(10.0f);
-Sun->GetLightComponent()->bCastShadows = true;
-```
-
-### Point Light
-
-```cpp
-APointLight* Light = GetWorld()->SpawnActor<APointLight>();
-Light->SetActorLocation(FVector(0, 0, 200));
-Light->GetPointLightComponent()->SetIntensity(5000.0f);
-Light->GetPointLightComponent()->SetAttenuationRadius(1000.0f);
-Light->GetPointLightComponent()->SetLightColor(FLinearColor::Red);
-```
-
-### Spot Light
-
-```cpp
-ASpotLight* Spotlight = GetWorld()->SpawnActor<ASpotLight>();
-Spotlight->GetSpotLightComponent()->SetInnerConeAngle(20.0f);
-Spotlight->GetSpotLightComponent()->SetOuterConeAngle(40.0f);
-```
-
----
-
-## Render Targets (Render to Texture)
-
-### Create Render Target
-
-```cpp
-// Create render target asset (2D texture)
-UTextureRenderTarget2D* RenderTarget = NewObject<UTextureRenderTarget2D>();
-RenderTarget->InitAutoFormat(512, 512); // 512x512 resolution
-RenderTarget->UpdateResourceImmediate();
-
-// Render scene to texture
-UKismetRenderingLibrary::DrawMaterialToRenderTarget(
-    GetWorld(),
-    RenderTarget,
-    MaterialToDraw
+UNiagaraComponent* FXComp = UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+    GetWorld(), 
+    MyNiagaraSystem, 
+    GetActorLocation(), 
+    GetActorRotation()
 );
-```
 
----
-
-## Custom Render Passes (Advanced)
-
-### Render Dependency Graph (RDG)
-
-```cpp
-// UE5 uses Render Dependency Graph for custom rendering
-// Example: Custom post-process pass
-
-#include "RenderGraphBuilder.h"
-
-void RenderCustomPass(FRDGBuilder& GraphBuilder, const FViewInfo& View) {
-    FRDGTextureRef SceneColor = /* Get scene color texture */;
-
-    // Define pass parameters
-    struct FPassParameters {
-        FRDGTextureRef InputTexture;
-    };
-
-    FPassParameters* PassParams = GraphBuilder.AllocParameters<FPassParameters>();
-    PassParams->InputTexture = SceneColor;
-
-    // Add render pass
-    GraphBuilder.AddPass(
-        RDG_EVENT_NAME("CustomPass"),
-        PassParams,
-        ERDGPassFlags::Raster,
-        [](FRHICommandList& RHICmdList, const FPassParameters* Params) {
-            // Render commands
-        }
-    );
+if (FXComp)
+{
+    // 将参数传递给 Niagara (例如，改变颜色或大小)
+    FXComp->SetVariableFloat(FName("SpawnRate"), 500.f);
 }
 ```
 
----
+## 性能优化提示 (5.7)
 
-## Performance
-
-### Render Stats
-
-```cpp
-// Console commands for profiling:
-// stat fps - Show FPS
-// stat unit - Show frame time breakdown
-// stat gpu - Show GPU timings
-// profilegpu - Detailed GPU profile
-```
-
-### Scalability Settings
-
-```cpp
-// Get current scalability settings
-UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings();
-int32 ViewDistanceQuality = Settings->GetViewDistanceQuality(); // 0-4
-
-// Set scalability
-Settings->SetViewDistanceQuality(3); // High
-Settings->SetShadowQuality(2); // Medium
-Settings->ApplySettings(false);
-```
-
----
-
-## Debugging
-
-### Visualize Render Features
-
-```
-Console commands:
-- r.Lumen.Visualize 1 - Show Lumen debug
-- r.Nanite.Visualize 1 - Show Nanite triangles
-- viewmode wireframe - Wireframe mode
-- viewmode unlit - Disable lighting
-- show collision - Show collision meshes
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/lumen-global-illumination-and-reflections-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/nanite-virtualized-geometry-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/substrate-materials-in-unreal-engine/
+- 尽量避免使用半透明 (Translucency)（这是延迟渲染管线中开销最大的部分）。
+- 使用**渲染资源查看器 (Render Resource Viewer)** 检查纹理内存(VRAM)使用情况。
+- **控制台变量:** 
+  - `stat fps` (帧率)
+  - `stat unit` (查找瓶颈: Game/游戏逻辑, Draw/绘制调用, GPU/图形处理)
+  - `stat gpu` (详细的 GPU 耗时分解)
+  - `r.ScreenPercentage` (在不改变 UI 分辨率的情况下降低内部渲染分辨率)

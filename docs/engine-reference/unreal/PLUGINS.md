@@ -1,210 +1,121 @@
-# Unreal Engine 5.7 — Optional Plugins & Systems
+# 虚幻引擎 5.7 插件 - 推荐及说明
 
-**Last verified:** 2026-02-13
+**最后验证日期:** 2026-02-13
 
-This document indexes **optional plugins and systems** available in Unreal Engine 5.7.
-These are NOT part of the core engine but are commonly used for specific game types.
-
----
-
-## How to Use This Guide
-
-**✅ Detailed Documentation Available** - See `plugins/` directory for comprehensive guides
-**🟡 Brief Overview Only** - Links to official docs, use WebSearch for details
-**⚠️ Experimental** - May have breaking changes in future versions
-**📦 Plugin Required** - Must be enabled in `Edit > Plugins`
+本文档列出了在 UE 5.7 中用于不同系统和功能的推荐插件。
+大多数这些插件在引擎中都是内置的，但需要启用。
 
 ---
 
-## Production-Ready Systems (Detailed Docs Available)
+## 核心游戏玩法 (Core Gameplay)
 
-### ✅ Gameplay Ability System (GAS)
-- **Purpose:** Modular ability system (abilities, attributes, effects, cooldowns, costs)
-- **When to use:** RPGs, MOBAs, shooters with abilities, any ability-based gameplay
-- **Knowledge Gap:** GAS stable since UE4, UE5 improvements post-cutoff
-- **Status:** Production-Ready
-- **Plugin:** `GameplayAbilities` (built-in, enable in Plugins)
-- **Detailed Docs:** [plugins/gameplay-ability-system.md](plugins/gameplay-ability-system.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/gameplay-ability-system-for-unreal-engine/
+### 游戏能力系统 (Gameplay Ability System - GAS)
+- **状态:** 内置，生产就绪
+- **用途:** 复杂的战斗系统、能力、增益/减益(buffs/debuffs)、属性。高度可扩展且支持多人游戏。
+- **启用方法:** `Plugins > Gameplay Abilities`
 
----
-
-### ✅ CommonUI
-- **Purpose:** Cross-platform UI framework (automatic gamepad/mouse/touch input routing)
-- **When to use:** Multi-platform games (console + PC), input-agnostic UI
-- **Knowledge Gap:** Production-ready in UE5+, major improvements post-cutoff
-- **Status:** Production-Ready
-- **Plugin:** `CommonUI` (built-in, enable in Plugins)
-- **Detailed Docs:** [plugins/common-ui.md](plugins/common-ui.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
+### 增强输入 (Enhanced Input)
+- **状态:** 内置，默认启用 (自 5.1 起)
+- **用途:** 所有项目的标准输入系统。支持上下文、修饰符(modifiers)和触发器(triggers)。
+- **启用方法:** 默认启用。
 
 ---
 
-### ✅ Gameplay Camera System
-- **Purpose:** Modular camera management (camera modes, blending, context-aware cameras)
-- **When to use:** Games needing dynamic camera behavior (3rd person, aiming, vehicles)
-- **Knowledge Gap:** NEW in UE 5.5, completely post-cutoff
-- **Status:** ⚠️ Experimental (UE 5.5-5.7)
-- **Plugin:** `GameplayCameras` (built-in, enable in Plugins)
-- **Detailed Docs:** [plugins/gameplay-camera-system.md](plugins/gameplay-camera-system.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/gameplay-cameras-in-unreal-engine/
+## 用户界面 (UI)
+
+### Common UI
+- **状态:** 内置，生产就绪
+- **用途:** 跨平台 UI 开发。处理输入路由、手柄导航和 UI 堆栈管理。
+- **启用方法:** `Plugins > Common UI`
 
 ---
 
-### ✅ PCG (Procedural Content Generation)
-- **Purpose:** Node-based procedural world generation (foliage, props, terrain details)
-- **When to use:** Open worlds, procedural levels, large-scale environment population
-- **Knowledge Gap:** Experimental in UE 5.0-5.6, production-ready in 5.7
-- **Status:** Production-Ready (as of UE 5.7)
-- **Plugin:** `PCG` (built-in, enable in Plugins)
-- **Detailed Docs:** [plugins/pcg.md](plugins/pcg.md)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/procedural-content-generation-in-unreal-engine/
+## 动画 (Animation)
+
+### 运动变形系统 (Motion Warping)
+- **状态:** 内置
+- **用途:** 动态调整动画以适应环境（例如，金库跳跃，与不同高度的墙对齐）。
+- **启用方法:** `Plugins > Motion Warping`
+
+### Control Rig
+- **状态:** 内置，默认启用
+- **用途:** 引擎内程序化动画和绑定系统。
 
 ---
 
-## Other Production-Ready Plugins (Brief Overview)
+## 摄像机 (Camera)
 
-### 🟡 Mass Entity
-- **Purpose:** High-performance ECS for large-scale AI/crowds (10,000+ entities)
-- **When to use:** RTS, city simulators, massive crowds, large-scale AI
-- **Status:** Production-Ready (UE 5.1+)
-- **Plugin:** `MassEntity`, `MassGameplay`, `MassCrowd`
-- **Official:** https://docs.unrealengine.com/5.7/en-US/mass-entity-in-unreal-engine/
+### 玩法摄像机系统 (Gameplay Camera System)
+- **状态:** 内置，生产就绪 (自 5.5 起引入)
+- **用途:** 新的基于节点的系统，用于创建复杂的行为摄像机（取代了传统的 Camera Manager/摄像机管理器）。
+- **启用方法:** `Plugins > Gameplay Camera`
 
 ---
 
-### 🟡 Niagara Fluids
-- **Purpose:** GPU fluid simulation (smoke, fire, liquids)
-- **When to use:** Realistic fire/smoke effects, water simulation
-- **Status:** Experimental → Production-Ready (UE 5.4+)
-- **Plugin:** `NiagaraFluids` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/niagara-fluids-in-unreal-engine/
+## 开放世界与程序化生成 (Open World & Procedural)
+
+### 程序化内容生成框架 (Procedural Content Generation Framework - PCG)
+- **状态:** 内置，在 5.7 中生产就绪
+- **用途:** 基于节点的环境和关卡填充。取代了许多传统的植被(foliage)工具。
+- **启用方法:** `Plugins > Procedural Content Generation Framework`
+
+### 水系统 (Water System)
+- **状态:** 内置 (实验性/Beta)
+- **用途:** 具有浮力和波浪交互的海洋、河流和湖泊。
+- **启用方法:** `Plugins > Water`
 
 ---
 
-### 🟡 Water Plugin
-- **Purpose:** Ocean, river, lake rendering with buoyancy
-- **When to use:** Games with water bodies, boats, swimming
-- **Status:** Production-Ready (UE 5.0+)
-- **Plugin:** `Water` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/water-system-in-unreal-engine/
+## 渲染与视觉特效 (Rendering & VFX)
+
+### Substrate 材质 (Substrate Materials)
+- **状态:** 内置，在 5.7 中生产就绪
+- **用途:** 模块化材质系统。
+- **启用方法:** `Project Settings > Engine > Substrate > Enable Substrate` (需要重启引擎，会重新编译着色器)
+
+### Niagara
+- **状态:** 内置，默认启用
+- **用途:** 所有视觉特效的标准系统（取代了 Cascade）。
 
 ---
 
-### 🟡 Landmass Plugin
-- **Purpose:** Terrain sculpting and landscape editing
-- **When to use:** Large-scale terrain modification, procedural landscapes
-- **Status:** Production-Ready
-- **Plugin:** `Landmass` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/landmass-plugin-in-unreal-engine/
+## 音频 (Audio)
+
+### MetaSounds
+- **状态:** 内置，默认启用
+- **用途:** 所有项目的标准程序化音频系统。
 
 ---
 
-### 🟡 Chaos Destruction
-- **Purpose:** Real-time fracture and destruction
-- **When to use:** Destructible environments (walls, buildings, objects)
-- **Status:** Production-Ready (UE 5.0+)
-- **Plugin:** `ChaosDestruction` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/destruction-in-unreal-engine/
+## 开发者工具 (Developer Tools)
+
+### 建模工具编辑器模式 (Modeling Tools Editor Mode)
+- **状态:** 内置
+- **用途:** 直接在虚幻引擎中创建和编辑网格体。
+- **启用方法:** `Plugins > Modeling Tools Editor Mode`
+
+### 虚幻引擎的 Python 编辑器脚本插件 (Python Editor Script Plugin)
+- **状态:** 内置
+- **用途:** 自动化编辑器任务、流水线集成。
+- **启用方法:** `Plugins > Python Editor Script Plugin`
 
 ---
 
-### 🟡 Chaos Vehicle
-- **Purpose:** Advanced vehicle physics (wheeled vehicles, suspension)
-- **When to use:** Racing games, vehicle-heavy gameplay
-- **Status:** Production-Ready (replaces PhysX Vehicles)
-- **Plugin:** `ChaosVehicles` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/chaos-vehicles-overview-in-unreal-engine/
+## 外部/第三方 (Third-Party) (可选，但常用)
+
+### RiderLink (适用于 JetBrains Rider)
+- **用途:** 如果使用 Rider 作为 C++ IDE，这提供了更好的集成（实时代码分析，引擎内控制台）。
+
+### 虚幻引擎的 GitHub Copilot (或类似工具)
+- **用途:** 在 IDE 中的 AI 辅助功能。
 
 ---
 
-### 🟡 Geometry Scripting
-- **Purpose:** Runtime procedural mesh generation and editing
-- **When to use:** Dynamic mesh creation, procedural modeling
-- **Status:** Production-Ready (UE 5.1+)
-- **Plugin:** `GeometryScripting` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/geometry-scripting-in-unreal-engine/
+## 总结
 
----
+对于现代的 UE 5.7 项目，强烈建议尽早启用并学习以下插件，因为它们代表了引擎的未来方向：
 
-### 🟡 Motion Design Tools
-- **Purpose:** Motion graphics, procedural animation, keyframe animation
-- **When to use:** UI animations, procedural motion, keyframed sequences
-- **Status:** Experimental → Production-Ready (UE 5.4+)
-- **Plugin:** `MotionDesign` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/motion-design-mode-in-unreal-engine/
-
----
-
-## Experimental Plugins (Use with Caution)
-
-### ⚠️ AI Assistant (UE 5.7+)
-- **Purpose:** In-editor AI guidance and help
-- **Status:** Experimental
-- **Plugin:** Enable in UE 5.7 settings
-- **Official:** Announced in UE 5.7 release
-
----
-
-### ⚠️ OpenXR (VR/AR)
-- **Purpose:** Cross-platform VR/AR support
-- **When to use:** VR/AR games
-- **Status:** Production-Ready for VR, Experimental for AR
-- **Plugin:** `OpenXR` (built-in)
-- **Official:** https://docs.unrealengine.com/5.7/en-US/openxr-in-unreal-engine/
-
----
-
-### ⚠️ Online Subsystem (EOS, Steam, etc.)
-- **Purpose:** Platform-agnostic online services (matchmaking, friends, achievements)
-- **When to use:** Multiplayer games with online features
-- **Status:** Production-Ready
-- **Plugin:** `OnlineSubsystem`, `OnlineSubsystemEOS`, `OnlineSubsystemSteam`
-- **Official:** https://docs.unrealengine.com/5.7/en-US/online-subsystem-in-unreal-engine/
-
----
-
-## Deprecated Plugins (Avoid for New Projects)
-
-### ❌ PhysX Vehicles
-- **Deprecated:** Use Chaos Vehicles instead
-- **Status:** Legacy, not recommended
-
----
-
-### ❌ Old Replication Graph
-- **Deprecated:** Replaced by Iris (UE 5.1+)
-- **Status:** Use Iris for modern networking
-
----
-
-## On-Demand WebSearch Strategy
-
-For plugins NOT listed above, use the following approach when users ask:
-
-1. **WebSearch** for latest documentation: `"Unreal Engine 5.7 [plugin name]"`
-2. Verify if plugin is:
-   - Post-cutoff (beyond May 2025 training data)
-   - Experimental vs Production-Ready
-   - Still supported in UE 5.7
-3. Optionally cache findings in `plugins/[plugin-name].md` for future reference
-
----
-
-## Quick Decision Guide
-
-**I need abilities/skills/buffs** → **Gameplay Ability System (GAS)**
-**I need cross-platform UI (console + PC)** → **CommonUI**
-**I need dynamic cameras** → **Gameplay Camera System**
-**I need procedural worlds** → **PCG**
-**I need large crowds (1000s of AI)** → **Mass Entity**
-**I need destructible environments** → **Chaos Destruction**
-**I need vehicles** → **Chaos Vehicles**
-**I need water/oceans** → **Water Plugin**
-**I need VR/AR** → **OpenXR**
-
----
-
-**Last Updated:** 2026-02-13
-**Engine Version:** Unreal Engine 5.7
-**LLM Knowledge Cutoff:** May 2025
+1. **Gameplay Ability System (GAS)** (用于复杂的角色/战斗)
+2. **Common UI** (用于菜单和跨平台支持)
+3. **Gameplay Camera System** (用于动态摄像机)
+4. **PCG Framework** (用于世界构建)

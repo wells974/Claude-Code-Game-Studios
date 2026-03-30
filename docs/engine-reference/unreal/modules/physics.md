@@ -1,283 +1,92 @@
-# Unreal Engine 5.7 — Physics Module Reference
+# 虚幻引擎 5.7 - 物理与碰撞 (Physics & Collision)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 Chaos Physics improvements
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统：Chaos 物理 (Chaos Physics)
 
-## Overview
+在 UE5 中，**Chaos** 已经完全取代了 PhysX，成为默认且唯一的物理引擎。
 
-UE 5 uses **Chaos Physics** (replaced PhysX in UE 4):
-- Better performance
-- Destruction support
-- Vehicle physics improvements
+### 关键组件
+1. **碰撞组件 (Collision Components):** `USphereComponent`, `UBoxComponent`, `UCapsuleComponent`
+2. **物理材质 (Physical Materials):** 定义摩擦力(friction)、恢复系数(restitution/bounciness)和密度(density)。
+3. **碰撞通道 (Collision Channels):** 对象类型（例如，WorldStatic, Pawn）和追踪通道（例如，Visibility, Camera）。
+4. **碰撞响应 (Collision Responses):** 忽略(Ignore), 重叠(Overlap), 阻挡(Block)。
 
----
-
-## Rigid Body Physics
-
-### Enable Physics on Static Mesh
+## C++ 中的碰撞响应 (Collision Responses)
 
 ```cpp
-UStaticMeshComponent* MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
-MeshComp->SetSimulatePhysics(true);
-MeshComp->SetEnableGravity(true);
-MeshComp->SetMassOverrideInKg(NAME_None, 50.0f); // 50 kg
+// 1. 创建组件
+CollisionComp = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComp"));
+CollisionComp->InitSphereRadius(5.0f);
+
+// 2. 设置碰撞配置文件或特定响应
+CollisionComp->SetCollisionProfileName(TEXT("Projectile"));
+// 或者手动设置：
+CollisionComp->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+CollisionComp->SetCollisionObjectType(ECC_WorldDynamic);
+CollisionComp->SetCollisionResponseToAllChannels(ECR_Ignore);
+CollisionComp->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+
+// 3. 绑定委托 (Delegates)
+CollisionComp->OnComponentBeginOverlap.AddDynamic(this, &AMyProjectile::OnOverlapBegin);
+CollisionComp->OnComponentHit.AddDynamic(this, &AMyProjectile::OnHit);
 ```
 
-### Apply Forces
+## 射线投射 / 追踪 (Raycasting / Tracing)
 
-```cpp
-// Apply impulse (instant velocity change)
-MeshComp->AddImpulse(FVector(0, 0, 1000), NAME_None, true);
-
-// Apply force (continuous)
-MeshComp->AddForce(FVector(0, 0, 500));
-
-// Apply torque (rotation)
-MeshComp->AddTorqueInRadians(FVector(0, 0, 100));
-```
-
----
-
-## Collision
-
-### Collision Channels
-
-```cpp
-// Project Settings > Engine > Collision
-// Define custom collision channels and responses
-
-// Set collision in C++
-MeshComp->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-MeshComp->SetCollisionObjectType(ECollisionChannel::ECC_Pawn);
-MeshComp->SetCollisionResponseToAllChannels(ECR_Block);
-MeshComp->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
-```
-
-### Collision Events
-
-```cpp
-// Enable collision events
-MeshComp->SetNotifyRigidBodyCollision(true);
-
-// Bind to OnComponentHit
-MeshComp->OnComponentHit.AddDynamic(this, &AMyActor::OnHit);
-
-UFUNCTION()
-void AMyActor::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
-    UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit) {
-    UE_LOG(LogTemp, Warning, TEXT("Hit %s"), *OtherActor->GetName());
-}
-```
-
-### Overlap Events
-
-```cpp
-// Enable overlap events
-MeshComp->SetGenerateOverlapEvents(true);
-
-// Bind to OnComponentBeginOverlap
-MeshComp->OnComponentBeginOverlap.AddDynamic(this, &AMyActor::OnOverlapBegin);
-
-UFUNCTION()
-void AMyActor::OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
-    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) {
-    UE_LOG(LogTemp, Warning, TEXT("Overlapped %s"), *OtherActor->GetName());
-}
-```
-
----
-
-## Raycasting (Line Traces)
-
-### Single Line Trace
-
+### 1. 线追踪 (Line Trace)
 ```cpp
 FHitResult HitResult;
 FVector Start = GetActorLocation();
-FVector End = Start + GetActorForwardVector() * 1000.0f;
+FVector End = Start + (GetActorForwardVector() * 1000.f);
 
 FCollisionQueryParams QueryParams;
-QueryParams.AddIgnoredActor(this);
+QueryParams.AddIgnoredActor(this); // 忽略自身
+QueryParams.bTraceComplex = true;  // 追踪复杂的碰撞（针对多边形）
 
-// Perform trace
 bool bHit = GetWorld()->LineTraceSingleByChannel(
     HitResult,
     Start,
     End,
-    ECC_Visibility,
+    ECC_Visibility, // 追踪通道
     QueryParams
 );
 
-if (bHit) {
-    UE_LOG(LogTemp, Warning, TEXT("Hit: %s"), *HitResult.GetActor()->GetName());
-    DrawDebugLine(GetWorld(), Start, HitResult.Location, FColor::Red, false, 2.0f);
+if (bHit)
+{
+    AActor* HitActor = HitResult.GetActor();
+    DrawDebugLine(GetWorld(), Start, HitResult.ImpactPoint, FColor::Green, false, 2.0f);
 }
 ```
 
-### Multi Line Trace
-
+### 2. 形状追踪 (Shape Trace - 扫掠 / Sweeps)
+用于投射有体积的东西（例如，近战攻击，厚的激光）。
 ```cpp
-TArray<FHitResult> HitResults;
-bool bHit = GetWorld()->LineTraceMultiByChannel(
-    HitResults,
-    Start,
-    End,
-    ECC_Visibility,
-    QueryParams
-);
-
-for (const FHitResult& Hit : HitResults) {
-    UE_LOG(LogTemp, Warning, TEXT("Hit: %s"), *Hit.GetActor()->GetName());
-}
+// 使用 SphereTraceSingleByChannel (球体追踪) 代替 LineTrace
 ```
 
-### Sweep (Thick Trace)
+## UE 5 现代物理特性 (5.7)
 
-```cpp
-FHitResult HitResult;
-FCollisionShape Sphere = FCollisionShape::MakeSphere(50.0f);
+### 1. 异步物理 (Async Physics)
+- 物理现在可以在与游戏线程(Game Thread)分离的独立固定时间步(fixed-timestep)线程上运行。
+- 提供更具确定性的物理行为，这对于载具和基于物理的平台游戏至关重要。
+- 必须在项目设置中启用: `Tick Physics Async`。
 
-bool bHit = GetWorld()->SweepSingleByChannel(
-    HitResult,
-    Start,
-    End,
-    FQuat::Identity,
-    ECC_Visibility,
-    Sphere,
-    QueryParams
-);
-```
+### 2. 网络物理预测 (Networked Physics Prediction)
+- UE 5 的网络预测系统(Network Prediction system)建立在 Chaos 之上，以允许物理对象（像载具）由客户端预测并在服务器上回滚。
 
----
+### 3. Chaos 破坏 (Chaos Destruction)
+- 取代了 Apex Destruction。
+- 使用 **Geometry Collections (几何体集合)** 将网格体分解成碎片。
+- 在编辑器中使用 **Fracture Mode (破裂模式)** 工具配置它们如何破裂。
 
-## Character Movement
+## 最佳实践
 
-### Character Movement Component
-
-```cpp
-// Built into ACharacter class
-UCharacterMovementComponent* MoveComp = GetCharacterMovement();
-
-// Configure movement
-MoveComp->MaxWalkSpeed = 600.0f;
-MoveComp->JumpZVelocity = 600.0f;
-MoveComp->AirControl = 0.2f;
-MoveComp->GravityScale = 1.0f;
-MoveComp->bOrientRotationToMovement = true;
-```
-
-### Add Movement Input
-
-```cpp
-// In Character class
-void AMyCharacter::MoveForward(float Value) {
-    if (Value != 0.0f) {
-        AddMovementInput(GetActorForwardVector(), Value);
-    }
-}
-
-void AMyCharacter::MoveRight(float Value) {
-    if (Value != 0.0f) {
-        AddMovementInput(GetActorRightVector(), Value);
-    }
-}
-```
-
----
-
-## Physical Materials
-
-### Create Physical Material
-
-1. Content Browser > Right Click > Physics > Physical Material
-2. Configure properties:
-   - Friction: 0.0 - 1.0
-   - Restitution (bounciness): 0.0 - 1.0
-
-### Assign Physical Material
-
-```cpp
-// In static mesh editor: Physics > Phys Material Override
-// Or in C++:
-MeshComp->SetPhysMaterialOverride(PhysicalMaterial);
-```
-
----
-
-## Constraints (Physics Joints)
-
-### Physics Constraint Component
-
-```cpp
-UPhysicsConstraintComponent* Constraint = CreateDefaultSubobject<UPhysicsConstraintComponent>(TEXT("Constraint"));
-Constraint->SetConstrainedComponents(ComponentA, NAME_None, ComponentB, NAME_None);
-
-// Configure constraint
-Constraint->SetLinearXLimit(ELinearConstraintMotion::LCM_Limited, 100.0f);
-Constraint->SetLinearYLimit(ELinearConstraintMotion::LCM_Locked, 0.0f);
-Constraint->SetLinearZLimit(ELinearConstraintMotion::LCM_Free, 0.0f);
-
-Constraint->SetAngularSwing1Limit(EAngularConstraintMotion::ACM_Limited, 45.0f);
-```
-
----
-
-## Destruction (Chaos Destruction)
-
-### Enable Chaos Destruction
-
-```cpp
-// Plugin: Enable "Chaos" plugin
-// Create Geometry Collection asset for destructible objects
-```
-
-### Destroy Geometry Collection
-
-```cpp
-// Fracture mesh in Chaos editor
-// In game, apply damage:
-UGeometryCollectionComponent* GeoComp = /* Get component */;
-GeoComp->ApplyPhysicsField(/* Field parameters */);
-```
-
----
-
-## Performance Tips
-
-### Physics Optimization
-
-```cpp
-// Simplify collision shapes (use simple primitives)
-MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision); // Disable when not needed
-
-// Use Physics Asset for skeletal meshes (simplified collision)
-// Don't simulate physics for distant objects
-
-// Reduce physics substeps:
-// Project Settings > Engine > Physics > Max Substep Delta Time
-```
-
----
-
-## Debugging
-
-### Physics Debug Visualization
-
-```cpp
-// Console commands:
-// show collision - Show collision shapes
-// p.Chaos.DebugDraw.Enabled 1 - Show Chaos debug
-// pxvis collision - Visualize collision
-
-// Draw debug shapes:
-DrawDebugSphere(GetWorld(), Location, Radius, 12, FColor::Green, false, 2.0f);
-DrawDebugBox(GetWorld(), Location, Extent, FColor::Red, false, 2.0f);
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/physics-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/chaos-physics-overview-in-unreal-engine/
+- **查询 vs 物理 (Query vs Physics):** 
+  - `QueryOnly` (仅查询): 用于触发器和射线投射（开销低）。
+  - `PhysicsOnly` (仅物理): 仅用于模拟物理（布娃娃，掉落的物体）。
+  - `QueryAndPhysics`: 开销最高。仅在物体既需要被追踪又需要模拟物理时使用。
+- **复杂的 vs 简单的 (Complex vs Simple):** 
+  - 始终为移动的对象使用简单的碰撞体（盒子，胶囊体）。
+  - 仅将复杂的碰撞体（每个多边形）用于静态环境网格体。
+- **碰撞通道:** 在 `Project Settings > Engine > Collision` 中创建自定义对象通道(Object Channels)和追踪通道(Trace Channels)，而不是重用默认通道（这会导致混乱）。

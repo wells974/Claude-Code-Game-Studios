@@ -1,166 +1,157 @@
 ---
 name: release-checklist
-description: "Generates a comprehensive pre-release validation checklist covering build verification, certification requirements, store metadata, and launch readiness."
-argument-hint: "[platform: pc|console|mobile|all]"
+description: "生成一份全面的发布前验证检查清单，涵盖构建验证、认证要求、商店元数据和发布准备情况。"
+argument-hint: "[平台: pc|console|mobile|all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-> **Explicit invocation only**: This skill should only run when the user explicitly requests it with `/release-checklist`. Do not auto-invoke based on context matching.
+> **仅限显式调用**：此技能仅应在用户使用 `/release-checklist` 显式请求时运行。请勿基于上下文匹配自动调用。
 
-1. **Read the argument** for the target platform (`pc`, `console`, `mobile`,
-   or `all`). If no platform is specified, default to `all`.
+1. **读取参数** 以获取目标平台（`pc`、`console`、`mobile` 或 `all`）。如果未指定平台，则默认为 `all`。
 
-2. **Read CLAUDE.md** for project context, version information, and platform
-   targets.
+2. **读取 CLAUDE.md** 以获取项目上下文、版本信息和目标平台。
 
-3. **Read the current milestone** from `production/milestones/` to understand
-   what features and content should be included in this release.
+3. **从 `production/milestones/` 读取当前里程碑**，以了解此版本应包含哪些功能和内容。
 
-4. **Scan the codebase** for outstanding issues:
-   - Count `TODO` comments
-   - Count `FIXME` comments
-   - Count `HACK` comments
-   - Note their locations and severity
+4. **扫描代码库**查找未解决的问题：
+   - 计算 `TODO` 注释的数量
+   - 计算 `FIXME` 注释的数量
+   - 计算 `HACK` 注释的数量
+   - 记录它们的位置和严重程度
 
-5. **Check for test results** in any test output directories or CI logs if
-   available.
+5. **检查测试结果**（如果可用，在任何测试输出目录或 CI 日志中）。
 
-6. **Generate the release checklist**:
+6. **生成发布检查清单**：
 
 ```markdown
-## Release Checklist: [Version] -- [Platform]
-Generated: [Date]
+## 发布检查清单：[版本] -- [平台]
+生成日期：[日期]
 
-### Codebase Health
-- TODO count: [N] ([list top 5 if many])
-- FIXME count: [N] ([list all -- these are potential blockers])
-- HACK count: [N] ([list all -- these need review])
+### 代码库健康状况 (Codebase Health)
+- TODO 数量: [N] ([如果很多，列出前 5 个])
+- FIXME 数量: [N] ([列出全部 -- 这些是潜在的阻塞项])
+- HACK 数量: [N] ([列出全部 -- 这些需要审查])
 
-### Build Verification
-- [ ] Clean build succeeds on all target platforms
-- [ ] No compiler warnings (zero-warning policy)
-- [ ] All assets included and loading correctly
-- [ ] Build size within budget ([target size])
-- [ ] Build version number correctly set ([version])
-- [ ] Build is reproducible from tagged commit
+### 构建验证 (Build Verification)
+- [ ] 干净构建在所有目标平台上均成功
+- [ ] 没有编译器警告（零警告策略）
+- [ ] 包含所有资产并正确加载
+- [ ] 构建大小在预算内 ([目标大小])
+- [ ] 构建版本号设置正确 ([版本])
+- [ ] 构建可从打标签 (tag) 的提交中重现
 
-### Quality Gates
-- [ ] Zero S1 (Critical) bugs
-- [ ] Zero S2 (Major) bugs -- or documented exceptions with producer approval
-- [ ] All critical path features tested and signed off by QA
-- [ ] Performance within budgets:
-  - [ ] Target FPS met on minimum spec hardware
-  - [ ] Memory usage within budget
-  - [ ] Load times within budget
-  - [ ] No memory leaks over extended play sessions
-- [ ] No regression from previous build
-- [ ] Soak test passed (4+ hours continuous play)
+### 质量门控 (Quality Gates)
+- [ ] 零 S1 (致命) Bug
+- [ ] 零 S2 (严重) Bug -- 或经过制作人批准的记录在案的例外情况
+- [ ] 所有关键路径功能均经过 QA 测试并签核
+- [ ] 性能在预算内：
+  - [ ] 在最低规格硬件上达到目标 FPS
+  - [ ] 内存使用在预算内
+  - [ ] 加载时间在预算内
+  - [ ] 经过长时间游戏无内存泄漏
+- [ ] 与上一个构建相比无回归 (regression)
+- [ ] 通过浸泡测试 (4 小时以上连续游戏)
 
-### Content Complete
-- [ ] All placeholder assets replaced with final versions
-- [ ] All TODO/FIXME in content files resolved or documented
-- [ ] All player-facing text proofread
-- [ ] All text localization-ready (no hardcoded strings)
-- [ ] Audio mix finalized and approved
-- [ ] Credits complete and accurate
+### 内容完整性 (Content Complete)
+- [ ] 所有占位符资产已替换为最终版本
+- [ ] 内容文件中的所有 TODO/FIXME 已解决或记录
+- [ ] 所有面向玩家的文本已校对
+- [ ] 所有文本已准备好本地化（无硬编码字符串）
+- [ ] 音频混音已定稿并获批
+- [ ] 制作人员名单完整且准确
 ```
 
-7. **Add platform-specific sections** based on the argument:
+7. **根据参数添加特定平台的检查项**：
 
-For `pc`:
+对于 `pc`：
 ```markdown
-### Platform Requirements: PC
-- [ ] Minimum and recommended specs verified and documented
-- [ ] Keyboard+mouse controls fully functional
-- [ ] Controller support tested (Xbox, PlayStation, generic)
-- [ ] Resolution scaling tested (1080p, 1440p, 4K, ultrawide)
-- [ ] Windowed, borderless, and fullscreen modes working
-- [ ] Graphics settings save and load correctly
-- [ ] Steam/Epic/GOG SDK integrated and tested
-- [ ] Achievements functional
-- [ ] Cloud saves functional
-- [ ] Steam Deck compatibility verified (if targeting)
+### 平台要求：PC
+- [ ] 已验证并记录最低和推荐配置
+- [ ] 键盘+鼠标控制功能齐全
+- [ ] 测试了手柄支持（Xbox、PlayStation、通用手柄）
+- [ ] 测试了分辨率缩放（1080p、1440p、4K、带鱼屏）
+- [ ] 窗口模式、无边框模式和全屏模式工作正常
+- [ ] 图形设置可正确保存和加载
+- [ ] Steam/Epic/GOG SDK 已集成并测试
+- [ ] 成就功能正常
+- [ ] 云存档功能正常
+- [ ] 已验证 Steam Deck 兼容性（如果以其为目标平台）
 ```
 
-For `console`:
+对于 `console`（主机）：
 ```markdown
-### Platform Requirements: Console
-- [ ] TRC/TCR/Lotcheck requirements checklist complete
-- [ ] Platform-specific controller prompts display correctly
-- [ ] Suspend/resume works correctly
-- [ ] User switching handled properly
-- [ ] Network connectivity loss handled gracefully
-- [ ] Storage full scenario handled
-- [ ] Parental controls respected
-- [ ] Platform-specific achievement/trophy integration tested
-- [ ] First-party certification submission prepared
+### 平台要求：Console (主机)
+- [ ] TRC/TCR/Lotcheck 要求检查清单已完成
+- [ ] 正确显示特定平台的手柄按键提示
+- [ ] 挂起/恢复 (Suspend/resume) 正常工作
+- [ ] 正确处理用户切换
+- [ ] 优雅地处理网络连接丢失
+- [ ] 已处理存储空间满的场景
+- [ ] 遵守家长控制设置
+- [ ] 测试了特定平台的成就/奖杯集成
+- [ ] 准备好第一方认证提交材料
 ```
 
-For `mobile`:
+对于 `mobile`（移动端）：
 ```markdown
-### Platform Requirements: Mobile
-- [ ] App store guidelines compliance verified
-- [ ] All required device permissions justified and documented
-- [ ] Privacy policy linked and accurate
-- [ ] Data safety/nutrition labels completed
-- [ ] Touch controls tested on multiple screen sizes
-- [ ] Battery usage within acceptable range
-- [ ] Background behavior correct (pause, resume, terminate)
-- [ ] Push notification permissions handled correctly
-- [ ] In-app purchase flow tested (if applicable)
-- [ ] App size within store limits
+### 平台要求：Mobile (移动端)
+- [ ] 已验证符合应用商店指南
+- [ ] 所有请求的设备权限均有正当理由并已记录
+- [ ] 隐私政策已链接且准确
+- [ ] 数据安全/隐私标签已完成
+- [ ] 在多种屏幕尺寸上测试了触摸控制
+- [ ] 电池使用量在可接受范围内
+- [ ] 后台行为正确（暂停、恢复、终止）
+- [ ] 正确处理推送通知权限
+- [ ] 测试了应用内购买流程（如果适用）
+- [ ] 应用大小在商店限制范围内
 ```
 
-8. **Add store and launch sections**:
+8. **添加商店和发布部分**：
 
 ```markdown
-### Store / Distribution
-- [ ] Store page metadata complete and proofread
-  - [ ] Short description
-  - [ ] Long description
-  - [ ] Feature list
-  - [ ] System requirements (PC)
-- [ ] Screenshots up to date and per-platform resolution requirements met
-- [ ] Trailers up to date
-- [ ] Key art and capsule images current
-- [ ] Age rating obtained and configured:
+### 商店 / 分发 (Store / Distribution)
+- [ ] 商店页面元数据已完成并校对
+  - [ ] 简短描述
+  - [ ] 详细描述
+  - [ ] 功能列表
+  - [ ] 系统要求 (PC)
+- [ ] 截图是最新的，并满足各平台的分辨率要求
+- [ ] 预告片是最新的
+- [ ] 主视觉图和胶囊图片是最新的
+- [ ] 已获取并配置年龄评级：
   - [ ] ESRB
   - [ ] PEGI
-  - [ ] Other regional ratings as required
-- [ ] Legal notices, EULA, and privacy policy in place
-- [ ] Third-party license attributions complete
-- [ ] Pricing configured for all regions
+  - [ ] 根据需要的其他区域评级
+- [ ] 法律声明、EULA（最终用户许可协议）和隐私政策已就位
+- [ ] 第三方许可证归属说明已完成
+- [ ] 为所有区域配置了定价
 
-### Launch Readiness
-- [ ] Analytics / telemetry verified and receiving data
-- [ ] Crash reporting configured and dashboard accessible
-- [ ] Day-one patch prepared and tested (if needed)
-- [ ] On-call team schedule set for first 72 hours
-- [ ] Community launch announcements drafted
-- [ ] Press/influencer keys prepared for distribution
-- [ ] Support team briefed on known issues and FAQ
-- [ ] Rollback plan documented (if critical issues found post-launch)
+### 发布准备就绪 (Launch Readiness)
+- [ ] 分析 / 遥测 (telemetry) 已验证并正在接收数据
+- [ ] 崩溃报告已配置，仪表板可访问
+- [ ] 准备并测试了首日补丁（如果需要）
+- [ ] 设定了前 72 小时的待命团队排班表
+- [ ] 已起草社区发布公告
+- [ ] 准备好分发给媒体/影响者的激活码
+- [ ] 向支持团队简要介绍了已知问题和常见问题解答 (FAQ)
+- [ ] 已记录回滚计划（以防发布后发现严重问题）
 
-### Go / No-Go: [READY / NOT READY]
+### 发布/不发布决定 (Go / No-Go): [准备就绪 / 未准备好]
 
-**Rationale:**
-[Summary of readiness assessment. List any blocking items that must be
-resolved before launch. If NOT READY, list the specific items that need
-resolution and estimated time to address them.]
+**理由：**
+[准备情况评估摘要。列出发布前必须解决的任何阻塞项。如果“未准备好”，请列出需要解决的具体项目和预计处理时间。]
 
-**Sign-offs Required:**
-- [ ] QA Lead
-- [ ] Technical Director
-- [ ] Producer
-- [ ] Creative Director
+**需要签核：**
+- [ ] QA 主管 (QA Lead)
+- [ ] 技术总监 (Technical Director)
+- [ ] 制作人 (Producer)
+- [ ] 创意总监 (Creative Director)
 ```
 
-9. **Save the checklist** to
-   `production/releases/release-checklist-[version].md`, creating the
-   directory if it does not exist.
+9. **保存检查清单** 到 `production/releases/release-checklist-[version].md`，如果目录不存在则创建它。
 
-10. **Output a summary** to the user with: total checklist items, number of
-    known blockers (FIXME/HACK counts, known bugs), and the file path.
+10. **向用户输出摘要**，包括：检查清单项目总数、已知阻塞项数量（FIXME/HACK 数量，已知 bug），以及文件路径。

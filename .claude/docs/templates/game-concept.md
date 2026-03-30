@@ -1,316 +1,288 @@
-# Game Concept: [Working Title]
+# 游戏概念: [工作标题]
 
-*Created: [Date]*
-*Status: [Draft / Under Review / Approved]*
+*创建日期: [日期]*
+*状态: [草稿 (Draft) / 审查中 (Under Review) / 已批准 (Approved)]*
 
 ---
 
-## Elevator Pitch
+## 电梯演讲 (Elevator Pitch)
 
-> [1-2 sentences that capture the entire game. Should be compelling enough to
-> make someone want to hear more. Format: "It's a [genre] where you [core
-> action] in a [setting] to [goal]."
+> [1-2 句话，捕捉整个游戏的精髓。应该足够引人入胜，让人想听更多。格式："这是一个 [类型] 游戏，你在 [背景/环境] 中进行 [核心行动] 以达到 [目标]。"
 >
-> Test: Can someone who has never heard of this game understand what they'd
-> be doing in 10 seconds? If not, simplify.]
+> 测试：一个从未听说过这款游戏的人能在 10 秒内理解他们将要做什么吗？如果不能，请简化。]
 
 ---
 
-## Core Identity
+## 核心标识 (Core Identity)
 
-| Aspect | Detail |
+| 方面 | 细节 |
 | ---- | ---- |
-| **Genre** | [Primary genre + subgenre(s)] |
-| **Platform** | [PC / Console / Mobile / Cross-platform] |
-| **Target Audience** | [See Player Profile section below] |
-| **Player Count** | [Single-player / Co-op / Multiplayer / MMO] |
-| **Session Length** | [Typical play session: 10 min / 30 min / 1 hr / 2+ hr] |
-| **Monetization** | [Premium / F2P / Subscription / none yet] |
-| **Estimated Scope** | [Small (1-3 months) / Medium (3-9 months) / Large (9+ months)] |
-| **Comparable Titles** | [2-3 existing games in the same space] |
+| **类型 (Genre)** | [主要类型 + 子类型] |
+| **平台 (Platform)** | [PC / 主机 / 移动端 / 跨平台] |
+| **目标受众 (Target Audience)** | [见下文玩家特征部分] |
+| **玩家数量 (Player Count)** | [单人 / 合作 / 多人 / MMO] |
+| **会话长度 (Session Length)** | [典型的游玩会话: 10 分钟 / 30 分钟 / 1 小时 / 2+ 小时] |
+| **变现模式 (Monetization)** | [买断制 / 免费游玩 (F2P) / 订阅制 / 暂无] |
+| **预估范围 (Estimated Scope)** | [小 (1-3 个月) / 中 (3-9 个月) / 大 (9+ 个月)] |
+| **对标游戏 (Comparable Titles)** | [同一领域的 2-3 款现有游戏] |
 
 ---
 
-## Core Fantasy
+## 核心幻想 (Core Fantasy)
 
-[What power, experience, or feeling does the player get from this game?
-What can they do here that they can't do anywhere else?
+[玩家从这款游戏中获得了什么样的力量、体验或感觉？他们在这里能做到什么在其他地方做不到的事情？
 
-The core fantasy is the emotional promise. It's not a feature list — it's the
-answer to "why would someone choose THIS game over anything else they could
-be doing?"
+核心幻想是情感的承诺。它不是一个功能列表 —— 它是回答“为什么有人会选择这个游戏而不是他们能做的任何其他事情？”
 
-Examples of strong core fantasies:
-- "You are a lone survivor building a new life in a hostile wilderness" (survival)
-- "You command a civilization across millennia" (strategy)
-- "You explore a vast, beautiful world at your own pace" (open world)
-- "You master intricate combat and overcome impossible odds" (soulslike)]
+强大的核心幻想示例：
+- “你是一个在充满敌意的荒野中建立新生活的孤独幸存者”（生存）
+- “你指挥一个跨越千年的文明”（策略）
+- “你以自己的节奏探索一个广阔、美丽的世界”（开放世界）
+- “你掌握了复杂的战斗并克服了不可能的困难”（类魂）]
 
 ---
 
-## Unique Hook
+## 独特卖点 (Unique Hook)
 
-[What makes this game different from everything else in its genre? This is
-the single most important differentiator.
+[什么使这款游戏不同于其类型中的其他所有游戏？这是最重要的单一差异化因素。
 
-A strong hook passes the "and also" test: "It's like [comparable game],
-AND ALSO [unique thing]." If the "and also" doesn't spark curiosity, the
-hook needs work.
+一个强大的卖点需要通过“并且还有”测试：“它像 [对标游戏]，并且还有 [独特的东西]。”如果“并且还有”没有激发好奇心，这个卖点就需要改进。
 
-The hook should be:
-- Explainable in one sentence
-- Genuinely novel (not just a combination of existing features)
-- Connected to the core fantasy (not a gimmick bolted on)
-- Something that affects gameplay, not just aesthetics]
+该卖点应该是：
+- 能用一句话解释清楚
+- 真正新颖的（不仅仅是现有功能的组合）
+- 与核心幻想相关联（不是硬凑上去的噱头）
+- 影响玩法的东西，而不仅仅是美学]
 
 ---
 
-## Player Experience Analysis (MDA Framework)
+## 玩家体验分析 (Player Experience Analysis - MDA 框架)
 
-The MDA (Mechanics-Dynamics-Aesthetics) framework ensures we design from the
-player's emotional experience backward to the systems that create it.
+MDA (机制-动态-美学 / Mechanics-Dynamics-Aesthetics) 框架确保我们从玩家的情感体验倒推到创造这种体验的系统。
 
-### Target Aesthetics (What the player FEELS)
-Rank the following aesthetic goals for this game (1 = primary, mark N/A if not
-relevant). These come from the MDA framework's 8 aesthetic categories:
+### 目标美学 (Target Aesthetics) (玩家感受到了什么)
+为这款游戏对以下美学目标进行排名（1 = 最重要，如果不相关则标记为 N/A）。这些来自 MDA 框架的 8 个美学类别：
 
-| Aesthetic | Priority | How We Deliver It |
+| 美学 | 优先级 | 我们如何交付它 |
 | ---- | ---- | ---- |
-| **Sensation** (sensory pleasure) | [1-8 or N/A] | [Visual beauty, audio design, haptics] |
-| **Fantasy** (make-believe, role-playing) | [Priority] | [World, characters, player identity] |
-| **Narrative** (drama, story arc) | [Priority] | [Plot structure, player-driven stories] |
-| **Challenge** (obstacle course, mastery) | [Priority] | [Difficulty curve, skill ceiling] |
-| **Fellowship** (social connection) | [Priority] | [Co-op, guilds, shared experiences] |
-| **Discovery** (exploration, secrets) | [Priority] | [Hidden areas, emergent systems, lore] |
-| **Expression** (self-expression, creativity) | [Priority] | [Build variety, cosmetics, creation tools] |
-| **Submission** (relaxation, comfort zone) | [Priority] | [Low-stress loops, ambient gameplay] |
+| **感觉 (Sensation)** (感官愉悦) | [1-8 或 N/A] | [视觉美感，音频设计，触觉反馈] |
+| **幻想 (Fantasy)** (虚构，角色扮演) | [优先级] | [世界，角色，玩家身份] |
+| **叙事 (Narrative)** (戏剧，故事线) | [优先级] | [情节结构，玩家驱动的故事] |
+| **挑战 (Challenge)** (障碍训练，精通) | [优先级] | [难度曲线，技能上限] |
+| **伙伴关系 (Fellowship)** (社交连接) | [优先级] | [合作，公会，共享体验] |
+| **发现 (Discovery)** (探索，秘密) | [优先级] | [隐藏区域，涌现式系统，传说] |
+| **表达 (Expression)** (自我表达，创造力) | [优先级] | [构建多样性，外观，创作工具] |
+| **屈服 (Submission)** (放松，舒适区) | [优先级] | [低压力的循环，环境玩法] |
 
-### Key Dynamics (Emergent player behaviors)
-[What behaviors do we WANT to emerge from our mechanics? What should players
-naturally start doing without being told?
+### 关键动态 (Key Dynamics) (涌现的玩家行为)
+[我们**希望**从我们的机制中涌现出什么样的行为？玩家应该在没有被告知的情况下自然而然地开始做什么？
 
-Example: "Players will experiment with ability combinations to find synergies"
-Example: "Players will share discoveries with the community"]
+示例："玩家将尝试能力组合以寻找协同效应"
+示例："玩家将与社区分享发现"]
 
-### Core Mechanics (Systems we build)
-[What are the 3-5 mechanical systems that generate the dynamics and aesthetics
-above? These are the rules, verbs, and systems we actually implement.]
+### 核心机制 (Core Mechanics) (我们构建的系统)
+[生成上述动态和美学的 3-5 个机械系统是什么？这些是我们实际实现的规则、动作和系统。]
 
-1. [Mechanic 1 — e.g., "Real-time combat with stamina management"]
-2. [Mechanic 2 — e.g., "Procedurally generated dungeons with hand-crafted rooms"]
-3. [Mechanic 3 — e.g., "Crafting system with discoverable recipes"]
+1. [机制 1 — 例如，"带有耐力管理的实时战斗"]
+2. [机制 2 — 例如，"包含手工制作房间的程序生成地牢"]
+3. [机制 3 — 例如，"具有可发现配方的制作系统"]
 
 ---
 
-## Player Motivation Profile
+## 玩家动机特征 (Player Motivation Profile)
 
-Understanding WHY players play helps us make every design decision. Based on
-Self-Determination Theory (SDT) and the Player Experience of Need Satisfaction
-(PENS) model.
+了解玩家**为什么**玩，有助于我们做出每一个设计决策。基于自我决定理论 (SDT) 和玩家需求满足体验 (PENS) 模型。
 
-### Primary Psychological Needs Served
+### 满足的主要心理需求 (Primary Psychological Needs Served)
 
-| Need | How This Game Satisfies It | Strength |
+| 需求 | 这款游戏如何满足它 | 强度 |
 | ---- | ---- | ---- |
-| **Autonomy** (freedom, meaningful choice) | [How does the player feel in control?] | [Core / Supporting / Minimal] |
-| **Competence** (mastery, skill growth) | [How does the player feel skilled?] | [Core / Supporting / Minimal] |
-| **Relatedness** (connection, belonging) | [How does the player feel connected?] | [Core / Supporting / Minimal] |
+| **自主性 (Autonomy)** (自由，有意义的选择) | [玩家如何感到掌控？] | [核心 (Core) / 辅助 (Supporting) / 极少 (Minimal)] |
+| **胜任力 (Competence)** (精通，技能增长) | [玩家如何感到自己有技能？] | [核心 / 辅助 / 极少] |
+| **关联性 (Relatedness)** (连接，归属感) | [玩家如何感受到连接？] | [核心 / 辅助 / 极少] |
 
-### Player Type Appeal (Bartle Taxonomy)
+### 玩家类型吸引力 (Player Type Appeal) (Bartle 分类法)
 
-Which player types does this game primarily serve?
+这款游戏主要服务于哪些玩家类型？
 
-- [ ] **Achievers** (goal completion, collection, progression) — How: [...]
-- [ ] **Explorers** (discovery, understanding systems, finding secrets) — How: [...]
-- [ ] **Socializers** (relationships, cooperation, community) — How: [...]
-- [ ] **Killers/Competitors** (domination, PvP, leaderboards) — How: [...]
+- [ ] **成就者 (Achievers)** (目标完成，收集，进度) — 如何: [...]
+- [ ] **探索者 (Explorers)** (发现，理解系统，寻找秘密) — 如何: [...]
+- [ ] **社交者 (Socializers)** (关系，合作，社区) — 如何: [...]
+- [ ] **杀手/竞争者 (Killers/Competitors)** (统治，PvP，排行榜) — 如何: [...]
 
-### Flow State Design
+### 心流状态设计 (Flow State Design)
 
-Flow occurs when challenge matches skill. How does this game maintain flow?
+当挑战与技能相匹配时，就会产生心流。这款游戏如何保持心流？
 
-- **Onboarding curve**: [How do the first 10 minutes teach the player?]
-- **Difficulty scaling**: [How does challenge grow with player skill?]
-- **Feedback clarity**: [How does the player know they're improving?]
-- **Recovery from failure**: [How quickly can they try again? Is failure punishing or educational?]
-
----
-
-## Core Loop
-
-### Moment-to-Moment (30 seconds)
-[What is the player physically doing most of the time? The most basic, repeated
-action. This MUST be intrinsically satisfying — if the 30-second loop isn't
-fun in isolation, no amount of progression will save the game.]
-
-### Short-Term (5-15 minutes)
-[What objective or cycle structures the moment-to-moment play? Encounters,
-puzzles, rounds, quests. This is where "one more turn" or "one more run"
-psychology lives.]
-
-### Session-Level (30-120 minutes)
-[What does a full play session look like? What does the player accomplish?
-This should end with a natural stopping point AND a reason to come back.]
-
-### Long-Term Progression
-[How does the player grow over days/weeks? Character progression, unlocks,
-story advancement, mastery. What is the player working toward?]
-
-### Retention Hooks
-[What specifically brings the player back for their next session?]
-- **Curiosity**: [Unanswered questions, unexplored areas, locked content]
-- **Investment**: [Progress they don't want to lose, characters they care about]
-- **Social**: [Friends playing, guild obligations, shared goals]
-- **Mastery**: [Skills to improve, challenges to overcome, rankings to climb]
+- **引导曲线 (Onboarding curve)**: [最初的 10 分钟如何教导玩家？]
+- **难度缩放 (Difficulty scaling)**: [挑战如何随着玩家技能的提高而增长？]
+- **反馈清晰度 (Feedback clarity)**: [玩家如何知道自己在进步？]
+- **从失败中恢复 (Recovery from failure)**: [他们多快能再试一次？失败是惩罚性的还是有教育意义的？]
 
 ---
 
-## Game Pillars
+## 核心循环 (Core Loop)
 
-Design pillars are non-negotiable principles that guide EVERY decision. When
-two design choices conflict, pillars break the tie. Keep to 3-5 pillars.
+### 瞬间到瞬间 (Moment-to-Moment) (30 秒)
+[玩家在大部分时间里物理上在做什么？最基本、重复的动作。这**必须**具有内在的满足感 —— 如果 30 秒的循环孤立起来不好玩，那么再多的进度也救不了游戏。]
 
-Real AAA examples:
-- God of War: "Intense combat", "Father-son story", "World exploration"
-- Hades: "Fast fluid combat", "Narrative depth through repeated runs"
-- The Last of Us: "Story as essential", "AI partners build relationships", "Stealth encouraged"
+### 短期 (Short-Term) (5-15 分钟)
+[是什么目标或周期组织了瞬间到瞬间的游玩？遭遇战、谜题、回合、任务。这就是“再来一回合”或“再跑一次”心理存在的地方。]
 
-### Pillar 1: [Name]
-[One sentence defining this non-negotiable design principle.]
+### 会话级 (Session-Level) (30-120 分钟)
+[一个完整的游戏会话是什么样的？玩家完成了什么？这应该以一个自然的停止点**以及**一个回来的理由结束。]
 
-*Design test*: [A concrete decision this pillar would resolve. "If we're
-debating between X and Y, this pillar says we choose __."]
+### 长期进度 (Long-Term Progression)
+[玩家如何在几天/几周内成长？角色成长，解锁，故事推进，精通。玩家正在努力实现什么？]
 
-### Pillar 2: [Name]
-[Definition]
-
-*Design test*: [Decision it resolves]
-
-### Pillar 3: [Name]
-[Definition]
-
-*Design test*: [Decision it resolves]
-
-### Anti-Pillars (What This Game Is NOT)
-
-Anti-pillars are equally important — they prevent scope creep and keep the
-vision focused. Every "no" protects the "yes."
-
-- **NOT [thing]**: [Why this is explicitly excluded and what it would compromise]
-- **NOT [thing]**: [Why]
-- **NOT [thing]**: [Why]
+### 留存钩子 (Retention Hooks)
+[具体是什么让玩家在下一次会话时回来？]
+- **好奇心**: [未解之谜，未探索区域，锁定的内容]
+- **投资**: [他们不想失去的进度，他们关心的角色]
+- **社交**: [朋友在玩，公会义务，共同目标]
+- **精通**: [需要提高的技能，需要克服的挑战，需要攀升的排名]
 
 ---
 
-## Inspiration and References
+## 游戏支柱 (Game Pillars)
 
-| Reference | What We Take From It | What We Do Differently | Why It Matters |
+设计支柱是不容妥协的原则，指导着**每一个**决策。当两个设计选择发生冲突时，支柱打破僵局。保持在 3-5 个支柱。
+
+真实的 AAA 级示例：
+- 《战神》："激烈的战斗"，"父子故事"，"世界探索"
+- 《哈迪斯》："快速流畅的战斗"，"通过重复游玩体现叙事深度"
+- 《最后生还者》："故事是必不可少的"，"AI 伙伴建立关系"，"鼓励潜行"
+
+### 支柱 1: [名称]
+[用一句话定义这个不容妥协的设计原则。]
+
+*设计测试*: [这个支柱能解决的一个具体决策。"如果我们正在 X 和 Y 之间争论，这个支柱说我们选择 __。"]
+
+### 支柱 2: [名称]
+[定义]
+
+*设计测试*: [它能解决的决策]
+
+### 支柱 3: [名称]
+[定义]
+
+*设计测试*: [它能解决的决策]
+
+### 反支柱 (Anti-Pillars) (这款游戏**不是**什么)
+
+反支柱同样重要 —— 它们防止范围蔓延并保持愿景专注。每一个“不”都在保护“是”。
+
+- **不是 [事物]**: [为什么明确排除这个，以及它会妥协什么]
+- **不是 [事物]**: [为什么]
+- **不是 [事物]**: [为什么]
+
+---
+
+## 灵感和参考 (Inspiration and References)
+
+| 参考 | 我们借鉴什么 | 我们有何不同 | 为什么重要 |
 | ---- | ---- | ---- | ---- |
-| [Game 1] | [Specific mechanic, feeling, or approach] | [Our twist] | [What it validates about our concept] |
-| [Game 2] | [What we learn] | [Our twist] | [Validation] |
-| [Game 3] | [What we learn] | [Our twist] | [Validation] |
+| [游戏 1] | [具体的机制、感觉或方法] | [我们的改变] | [它如何验证我们的概念] |
+| [游戏 2] | [我们学到了什么] | [我们的改变] | [验证] |
+| [游戏 3] | [我们学到了什么] | [我们的改变] | [验证] |
 
-**Non-game inspirations**: [Films, books, music, art, real-world experiences
-that influence the tone, world, or feel. Great games often pull from outside
-the medium.]
+**非游戏灵感**: [影响基调、世界或感觉的电影、书籍、音乐、艺术、现实世界体验。伟大的游戏通常从媒介之外汲取灵感。]
 
 ---
 
-## Target Player Profile
+## 目标玩家特征 (Target Player Profile)
 
-[Be specific. "Gamers" is not a target audience.]
+[要具体。"玩家" 不是一个目标受众。]
 
-| Attribute | Detail |
+| 属性 | 细节 |
 | ---- | ---- |
-| **Age range** | [e.g., 18-35] |
-| **Gaming experience** | [Casual / Mid-core / Hardcore] |
-| **Time availability** | [e.g., "30-minute sessions on weeknights, longer on weekends"] |
-| **Platform preference** | [Where they play most] |
-| **Current games they play** | [2-3 specific titles] |
-| **What they're looking for** | [The unmet need this game fills] |
-| **What would turn them away** | [Dealbreakers for this audience] |
+| **年龄范围** | [例如，18-35] |
+| **游戏经验** | [休闲 / 中度 / 硬核] |
+| **时间可用性** | [例如，"工作日晚上 30 分钟的会话，周末更长"] |
+| **平台偏好** | [他们最常在哪里玩] |
+| **他们目前玩的游戏** | [2-3 款具体游戏] |
+| **他们在寻找什么** | [这款游戏填补的未满足需求] |
+| **什么会让他们离开** | [这个受众无法接受的缺点 (Dealbreakers)] |
 
 ---
 
-## Technical Considerations
+## 技术考虑 (Technical Considerations)
 
-| Consideration | Assessment |
+| 考虑因素 | 评估 |
 | ---- | ---- |
-| **Recommended Engine** | [Godot / Unity / Unreal and why — consider scope, team expertise, platform targets] |
-| **Key Technical Challenges** | [What's technically hard about this game?] |
-| **Art Style** | [Pixel / 2D / 2.5D / 3D stylized / 3D realistic] |
-| **Art Pipeline Complexity** | [Low (asset store + modifications) / Medium (custom 2D) / High (custom 3D)] |
-| **Audio Needs** | [Minimal / Moderate / Music-heavy / Adaptive] |
-| **Networking** | [None / P2P / Client-Server / Dedicated Servers] |
-| **Content Volume** | [Estimate: X levels, Y items, Z hours of gameplay] |
-| **Procedural Systems** | [Any procedural generation? What scope?] |
+| **推荐引擎** | [Godot / Unity / Unreal 以及原因 — 考虑范围，团队专长，目标平台] |
+| **关键技术挑战** | [这款游戏在技术上有什么难点？] |
+| **美术风格** | [像素 / 2D / 2.5D / 3D风格化 / 3D写实] |
+| **美术管线复杂度** | [低 (资产商店 + 修改) / 中 (自定义 2D) / 高 (自定义 3D)] |
+| **音频需求** | [极少 / 适中 / 以音乐为主 / 动态自适应] |
+| **网络** | [无 / P2P / 客户端-服务器 / 专用服务器] |
+| **内容体量** | [预估: X 个关卡，Y 个物品，Z 小时的玩法] |
+| **程序化系统** | [有任何程序生成吗？什么范围？] |
 
 ---
 
-## Risks and Open Questions
+## 风险和未决问题 (Risks and Open Questions)
 
-### Design Risks
-[Things that could make the game unfun or uncompelling]
-- [Risk 1 — e.g., "Core loop may not sustain sessions > 30 minutes"]
-- [Risk 2 — e.g., "Player motivation unclear after main story ends"]
+### 设计风险
+[可能使游戏变得不好玩或缺乏吸引力的事情]
+- [风险 1 — 例如，"核心循环可能无法维持 > 30 分钟的会话"]
+- [风险 2 — 例如，"主线故事结束后玩家的动机不明确"]
 
-### Technical Risks
-[Things that could be hard or impossible to build]
-- [Risk 1 — e.g., "Procedural generation quality is unproven"]
-- [Risk 2 — e.g., "Networking for 100+ players may require dedicated infrastructure"]
+### 技术风险
+[可能很难或不可能构建的事情]
+- [风险 1 — 例如，"程序生成的质量未经证实"]
+- [风险 2 — 例如，"100+ 玩家的网络可能需要专用的基础设施"]
 
-### Market Risks
-[Things that could prevent commercial success]
-- [Risk 1 — e.g., "Genre is saturated with established competitors"]
-- [Risk 2 — e.g., "Target audience may be too niche for financial sustainability"]
+### 市场风险
+[可能阻碍商业成功的事情]
+- [风险 1 — 例如，"该类型已被成熟的竞争对手饱和"]
+- [风险 2 — 例如，"目标受众可能太小众，无法维持财务运转"]
 
-### Scope Risks
-[Things that could blow the timeline]
-- [Risk 1 — e.g., "Content volume exceeds team capacity"]
-- [Risk 2 — e.g., "Feature X depends on technology we haven't prototyped"]
+### 范围风险
+[可能打破时间线的事情]
+- [风险 1 — 例如，"内容体量超出了团队能力"]
+- [风险 2 — 例如，"功能 X 依赖于我们尚未原型化的技术"]
 
-### Open Questions
-[Things that need prototyping or research before we can answer]
-- [Question 1 — and how we plan to answer it]
-- [Question 2 — and what prototype would resolve it]
+### 未决问题
+[我们需要在制作原型或研究之后才能回答的事情]
+- [问题 1 — 以及我们计划如何回答它]
+- [问题 2 — 以及什么原型能解决它]
 
 ---
 
-## MVP Definition
+## MVP 定义 (MVP Definition)
 
-[The absolute minimum version that validates the core hypothesis. The MVP
-answers ONE question: "Is the core loop fun?"]
+[验证核心假设的绝对最小版本。MVP 只回答**一个**问题：“核心循环好玩吗？”]
 
-**Core hypothesis**: [The single statement the MVP tests, e.g., "Players find
-the combat-crafting loop engaging for 30+ minute sessions"]
+**核心假设**: [MVP 测试的单一陈述，例如，"玩家发现战斗-制作循环能让他们投入 30+ 分钟的会话"]
 
-**Required for MVP**:
-1. [Essential feature 1 — directly tests the hypothesis]
-2. [Essential feature 2]
-3. [Essential feature 3]
+**MVP 必需**:
+1. [基本功能 1 — 直接测试假设]
+2. [基本功能 2]
+3. [基本功能 3]
 
-**Explicitly NOT in MVP** (defer to later):
-- [Feature that's nice but doesn't test the hypothesis]
-- [Feature that adds scope without validating the core]
+**明确不在 MVP 中** (推迟到以后):
+- [很好但不能测试假设的功能]
+- [增加范围但不能验证核心的功能]
 
-### Scope Tiers (if budget/time shrinks)
+### 范围层级 (Scope Tiers) (如果预算/时间缩减)
 
-| Tier | Content | Features | Timeline |
+| 层级 | 内容 | 功能 | 时间线 |
 | ---- | ---- | ---- | ---- |
-| **MVP** | [Minimal] | [Core loop only] | [X weeks] |
-| **Vertical Slice** | [One complete area] | [Core + progression] | [X weeks] |
-| **Alpha** | [All areas, placeholder] | [All features, rough] | [X weeks] |
-| **Full Vision** | [Complete content] | [All features, polished] | [X weeks] |
+| **MVP** | [最少] | [仅核心循环] | [X 周] |
+| **垂直切片** | [一个完整的区域] | [核心 + 进度] | [X 周] |
+| **Alpha** | [所有区域，占位符] | [所有功能，粗糙] | [X 周] |
+| **完整愿景** | [完整内容] | [所有功能，打磨过] | [X 周] |
 
 ---
 
-## Next Steps
+## 下一步 (Next Steps)
 
-- [ ] Get concept approval from creative-director
-- [ ] Fill in CLAUDE.md technology stack based on engine choice (`/setup-engine`)
-- [ ] Create game pillars document (`/design-review` to validate)
-- [ ] Decompose concept into systems (`/map-systems` — maps dependencies, assigns priorities, guides per-system GDD writing)
-- [ ] Create first architecture decision record (`/architecture-decision`)
-- [ ] Prototype core loop (`/prototype [core-mechanic]`)
-- [ ] Validate core loop with playtest (`/playtest-report`)
-- [ ] Plan first milestone (`/sprint-plan new`)
+- [ ] 获得 creative-director 的概念批准
+- [ ] 根据引擎选择填写 CLAUDE.md 技术栈 (`/setup-engine`)
+- [ ] 创建游戏支柱文档 (`/design-review` 进行验证)
+- [ ] 将概念分解为系统 (`/map-systems` — 映射依赖，分配优先级，指导每个系统的 GDD 编写)
+- [ ] 创建第一个架构决策记录 (`/architecture-decision`)
+- [ ] 制作核心循环原型 (`/prototype [核心机制]`)
+- [ ] 通过游戏测试验证核心循环 (`/playtest-report`)
+- [ ] 计划第一个里程碑 (`/sprint-plan new`)

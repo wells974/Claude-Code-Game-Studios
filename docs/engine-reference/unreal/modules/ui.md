@@ -1,353 +1,96 @@
-# Unreal Engine 5.7 — UI Module Reference
+# 虚幻引擎 5.7 - 用户界面 (UI / UMG)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 UMG and CommonUI improvements
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统：UMG (Unreal Motion Graphics)
 
-## Overview
+UMG 是基于 Slate（C++ UI 框架）构建的视觉 UI 创作工具。
 
-UE 5.7 UI systems:
-- **UMG (Unreal Motion Graphics)**: Visual widget-based UI (RECOMMENDED)
-- **CommonUI**: Cross-platform input-aware UI framework (console/PC)
-- **Slate**: Low-level C++ UI (engine/editor UI)
+### 核心组件
+1. **UserWidget (用户小部件):** 所有 UMG 屏幕的基类。
+2. **Canvas Panel (画布面板):** 允许通过锚点(Anchors)绝对定位子元素（最常用于 HUD）。
+3. **Horizontal/Vertical Boxes (水平/垂直框):** 自动将其子元素排成一行或一列。
+4. **Grid/Uniform Grid (网格/统一网格):** 将元素排列在行和列中（例如，物品栏）。
+5. **Overlay (覆盖层):** 将元素相互堆叠。
 
----
+## 现代工作流 (5.7)
 
-## UMG (Unreal Motion Graphics)
+### 1. Common UI 插件
+在现代 UE5 项目中，强烈推荐使用 **Common UI**（甚至对于非跨平台游戏也是如此）。
+- 它处理**焦点路由 (Focus Routing)**（游戏手柄导航的痛点）。
+- 它管理**层叠 (Layering/Stacking)**（例如，在 HUD 之上打开菜单，自动暂停下面的输入）。
+- 使用 `UCommonUserWidget` 和 `UCommonButtonBase` 而不是标准的 UMG 小部件。
 
-### Create Widget Blueprint
+### 2. C++ 与蓝图 (UMG) 结合的最佳实践
 
-1. Content Browser > User Interface > Widget Blueprint
-2. Open Widget Designer
-3. Drag widgets from Palette: Button, Text, Image, ProgressBar, etc.
-
----
-
-## Basic UMG Setup in C++
-
-### Create and Display Widget
+**规则：** 在 C++ 中编写逻辑，在蓝图中设计布局。
 
 ```cpp
-#include "Blueprint/UserWidget.h"
-
-UPROPERTY(EditAnywhere, Category = "UI")
-TSubclassOf<UUserWidget> HealthBarWidgetClass;
-
-void AMyCharacter::BeginPlay() {
-    Super::BeginPlay();
-
-    // Create widget
-    UUserWidget* HealthBarWidget = CreateWidget<UUserWidget>(GetWorld(), HealthBarWidgetClass);
-
-    // Add to viewport
-    HealthBarWidget->AddToViewport();
-}
-```
-
-### Remove Widget
-
-```cpp
-HealthBarWidget->RemoveFromParent();
-```
-
----
-
-## Access Widget Elements from C++
-
-### Bind to Widget Elements
-
-```cpp
+// 1. 在 C++ 中创建你的基类
 UCLASS()
-class UMyHealthWidget : public UUserWidget {
+class UMyInventoryUI : public UUserWidget
+{
     GENERATED_BODY()
 
-public:
-    // ✅ Bind to widget elements (must match names in Widget Blueprint)
+protected:
+    // 2. 将 C++ 变量绑定到蓝图小部件
+    // 变量名 MUST 完全匹配蓝图中的组件名！
     UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UTextBlock> HealthText;
+    class UTextBlock* TitleText;
 
     UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UProgressBar> HealthBar;
+    class UButton* CloseButton;
 
-    void UpdateHealth(int32 CurrentHealth, int32 MaxHealth) {
-        HealthText->SetText(FText::FromString(FString::Printf(TEXT("%d / %d"), CurrentHealth, MaxHealth)));
-        HealthBar->SetPercent((float)CurrentHealth / MaxHealth);
-    }
+    // 3. 在 NativeConstruct 中设置绑定
+    virtual void NativeConstruct() override;
+    
+    UFUNCTION()
+    void OnCloseButtonClicked();
 };
 ```
 
----
-
-## Common UMG Widgets
-
-### Text Block
-
 ```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UTextBlock> ScoreText;
-
-ScoreText->SetText(FText::FromString(TEXT("Score: 100")));
-ScoreText->SetColorAndOpacity(FLinearColor::Green);
-```
-
-### Button
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UButton> PlayButton;
-
-void NativeConstruct() override {
+// 在 cpp 文件中
+void UMyInventoryUI::NativeConstruct()
+{
     Super::NativeConstruct();
 
-    // Bind button click
-    PlayButton->OnClicked.AddDynamic(this, &UMyMenuWidget::OnPlayClicked);
-}
-
-UFUNCTION()
-void OnPlayClicked() {
-    UE_LOG(LogTemp, Warning, TEXT("Play clicked"));
-}
-```
-
-### Image
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UImage> PlayerAvatar;
-
-PlayerAvatar->SetBrushFromTexture(AvatarTexture);
-PlayerAvatar->SetColorAndOpacity(FLinearColor::White);
-```
-
-### Progress Bar
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UProgressBar> HealthBar;
-
-HealthBar->SetPercent(0.75f); // 75%
-HealthBar->SetFillColorAndOpacity(FLinearColor::Red);
-```
-
-### Slider
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<USlider> VolumeSlider;
-
-void NativeConstruct() override {
-    Super::NativeConstruct();
-    VolumeSlider->OnValueChanged.AddDynamic(this, &UMyWidget::OnVolumeChanged);
-}
-
-UFUNCTION()
-void OnVolumeChanged(float Value) {
-    // Value is 0.0 - 1.0
-    UE_LOG(LogTemp, Warning, TEXT("Volume: %f"), Value);
-}
-```
-
-### EditableTextBox (Input Field)
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UEditableTextBox> PlayerNameInput;
-
-void NativeConstruct() override {
-    Super::NativeConstruct();
-    PlayerNameInput->OnTextChanged.AddDynamic(this, &UMyWidget::OnNameChanged);
-}
-
-UFUNCTION()
-void OnNameChanged(const FText& Text) {
-    FString PlayerName = Text.ToString();
-}
-```
-
----
-
-## UMG Animations
-
-### Play Animation
-
-```cpp
-UPROPERTY(Transient, meta = (BindWidgetAnim))
-TObjectPtr<UWidgetAnimation> FadeInAnimation;
-
-void ShowUI() {
-    PlayAnimation(FadeInAnimation);
-}
-```
-
-### Stop Animation
-
-```cpp
-StopAnimation(FadeInAnimation);
-```
-
----
-
-## Canvas Panel (Layout)
-
-### Canvas Panel (Absolute Positioning)
-
-```cpp
-// Use in Widget Blueprint for absolute positioning
-// Anchor widgets to corners/edges for responsive UI
-```
-
-### Vertical Box (Stack Vertically)
-
-```cpp
-// Auto-stacks children vertically
-```
-
-### Horizontal Box (Stack Horizontally)
-
-```cpp
-// Auto-stacks children horizontally
-```
-
-### Grid Panel (Grid Layout)
-
-```cpp
-// Arranges children in a grid
-```
-
----
-
-## World Space UI (3D UI)
-
-### Widget Component (3D UI in World)
-
-```cpp
-#include "Components/WidgetComponent.h"
-
-UWidgetComponent* HealthBarWidget = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBar"));
-HealthBarWidget->SetupAttachment(RootComponent);
-HealthBarWidget->SetWidgetClass(HealthBarWidgetClass);
-HealthBarWidget->SetWidgetSpace(EWidgetSpace::World); // 3D world space
-HealthBarWidget->SetDrawSize(FVector2D(200, 50));
-```
-
----
-
-## Input Handling in UMG
-
-### Override Keyboard Input
-
-```cpp
-UCLASS()
-class UMyWidget : public UUserWidget {
-    GENERATED_BODY()
-
-public:
-    virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override {
-        if (InKeyEvent.GetKey() == EKeys::Escape) {
-            // Handle Escape key
-            CloseMenu();
-            return FReply::Handled();
-        }
-        return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+    if (CloseButton)
+    {
+        CloseButton->OnClicked.AddDynamic(this, &UMyInventoryUI::OnCloseButtonClicked);
     }
-};
+}
+
+void UMyInventoryUI::OnCloseButtonClicked()
+{
+    RemoveFromParent();
+}
 ```
 
----
-
-## CommonUI (Cross-Platform Input)
-
-### Enable CommonUI Plugin
+### 3. 显示/隐藏 UI 和输入模式
 
 ```cpp
-// Enable: Edit > Plugins > CommonUI
-// Restart editor
-```
-
-### Use CommonUI Widgets
-
-```cpp
-// CommonUI widgets:
-// - CommonActivatableWidget: Base for screens/menus
-// - CommonButtonBase: Input-aware button (gamepad + mouse)
-// - CommonTextBlock: Text with styling
-```
-
-### CommonActivatableWidget Example
-
-```cpp
-UCLASS()
-class UMyMenuWidget : public UCommonActivatableWidget {
-    GENERATED_BODY()
-
-public:
-    virtual void NativeOnActivated() override {
-        Super::NativeOnActivated();
-        // Menu activated (shown)
+// 显示 UI
+UMyInventoryUI* InventoryWidget = CreateWidget<UMyInventoryUI>(GetWorld(), InventoryWidgetClass);
+if (InventoryWidget)
+{
+    InventoryWidget->AddToViewport();
+    
+    // 切换到 UI 模式 (显示鼠标光标)
+    APlayerController* PC = GetWorld()->GetFirstPlayerController();
+    if (PC)
+    {
+        FInputModeUIOnly InputMode;
+        InputMode.SetWidgetToFocus(InventoryWidget->TakeWidget());
+        PC->SetInputMode(InputMode);
+        PC->bShowMouseCursor = true;
     }
-
-    virtual void NativeOnDeactivated() override {
-        Super::NativeOnDeactivated();
-        // Menu deactivated (hidden)
-    }
-};
+}
 ```
 
----
+## 性能最佳实践
 
-## HUD Class (Alternative to UMG)
-
-### Create HUD
-
-```cpp
-UCLASS()
-class AMyHUD : public AHUD {
-    GENERATED_BODY()
-
-public:
-    virtual void DrawHUD() override {
-        Super::DrawHUD();
-
-        // Draw text
-        DrawText(TEXT("Score: 100"), FLinearColor::White, 50, 50);
-
-        // Draw texture
-        DrawTexture(CrosshairTexture, Canvas->SizeX / 2, Canvas->SizeY / 2, 32, 32);
-    }
-};
-```
-
----
-
-## Performance Tips
-
-### Optimize UMG
-
-```cpp
-// Invalidation boxes: Only redraw when content changes
-// Add "Invalidation Box" widget to Widget Blueprint
-
-// Disable tick if not needed
-bIsFocusable = false;
-SetVisibility(ESlateVisibility::Collapsed); // Collapsed = not rendered
-```
-
----
-
-## Debugging
-
-### UI Debug Commands
-
-```cpp
-// Console commands:
-// widget.debug - Show widget hierarchy
-// Slate.ShowDebugOutlines 1 - Show widget bounds
-// stat slate - Show Slate performance
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/umg-ui-designer-for-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
+- **避免使用属性绑定 (Property Binding - Tick 函数):** 不要使用蓝图中的“Bind”下拉菜单来绑定文本/进度条。它每帧都会调用(Tick)。
+- **使用事件驱动的 UI (Event-Driven UI):** 相反，当基础数据发生变化时，使用事件分发器(Event Dispatchers)或 C++ 委托(Delegates)来更新 UI。
+- **失效框 (Invalidation Box):** 将很少改变的复杂 UI 包装在 `Invalidation Box` 中，以防止它们每帧都重新绘制。
+- **合并画布 (Collapse Canvas):** 不要嵌套太深的画布面板；使用水平/垂直框来进行布局排列。

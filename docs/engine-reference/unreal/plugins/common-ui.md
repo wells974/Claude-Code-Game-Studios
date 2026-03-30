@@ -1,389 +1,73 @@
-# Unreal Engine 5.7 — CommonUI Plugin
+# Common UI 插件 (虚幻引擎 5.7)
 
-**Last verified:** 2026-02-13
-**Status:** Production-Ready
-**Plugin:** `CommonUI` (built-in, enable in Plugins)
+**最后验证日期:** 2026-02-13
 
----
+## 概述
+Common UI 是一个随引擎提供的插件，专为具有深度菜单系统和需要健壮跨平台（PC/主机/移动端）输入路由的游戏而设计。
 
-## Overview
+它解决了标准 UMG 中最困难的问题：
+1. 正确地路由控制器焦点(Controller Focus)
+2. 管理 UI 层的堆栈（例如，在另一个菜单之上打开一个菜单）
+3. 显示特定于平台的按钮图标（例如，“按 X 跳跃”中的 X 会根据连接的手柄动态改变）
 
-**CommonUI** is a cross-platform UI framework that automatically handles input routing
-for gamepad, mouse, and touch. It's designed for games that need to work seamlessly
-across PC, console, and mobile platforms with minimal platform-specific code.
+## 核心组件
 
-**Use CommonUI for:**
-- Multi-platform games (console + PC)
-- Automatic gamepad/mouse/touch input routing
-- Input-agnostic UI (same UI works with any input method)
-- Widget focus and navigation
-- Action bars and input hints
+### 1. `UCommonUserWidget`
+取代了用于复杂 UI 的 `UUserWidget`。
+- **优点:** 能够感知自己在激活小部件树(Active Widget Tree)中的位置，可以自行处理停用(deactivation)逻辑。
 
-**DON'T use CommonUI for:**
-- PC-only games with mouse-only UI (standard UMG is simpler)
-- Simple UI with no navigation requirements
+### 2. `UCommonButtonBase`
+取代了标准的 `UButton`。
+- **优点:** 不只是“被点击”。它有诸如“被选中(Selected)”、“未被选中(Deselected)”、“被悬停(Hovered)”等状态。
+- 它自动处理特定于手柄的焦点状态。
 
----
+### 3. `UCommonActivatableWidget`
+所有可以“被推送(pushed)”到屏幕上的主要菜单屏幕（主菜单、物品栏、暂停菜单）的基类。
+- **功能:** 处理输入捕获。当它处于活动状态时，它可以拦截游戏输入或将其传递给它下面的内容。
 
-## Key Differences from Standard UMG
+### 4. `UCommonActivatableWidgetStack`
+管理屏幕层级的容器。
+- 如果你推送了一个“设置(Settings)”屏幕，堆栈会自动停用它下面的“主菜单(Main Menu)”，确保输入只流向最顶层的激活小部件。
 
-| Feature | Standard UMG | CommonUI |
-|---------|--------------|----------|
-| **Input Handling** | Manual per widget | Automatic routing |
-| **Focus Management** | Basic | Advanced navigation |
-| **Platform Switching** | Manual detection | Automatic |
-| **Input Prompts** | Hardcode icons | Dynamic per platform |
-| **Screen Stack** | Manual | Built-in activatable widgets |
+## 现代工作流
 
----
+### 1. 启用插件
+`Edit > Plugins > UI > 启用 "Common UI"`
 
-## Setup
-
-### 1. Enable Plugin
-
-`Edit > Plugins > CommonUI > Enabled > Restart`
-
-### 2. Configure Project Settings
-
-`Project Settings > Plugins > CommonUI`:
-- **Default Input Type**: Gamepad (or auto-detect)
-- **Platform-Specific Settings**: Configure input icons per platform
-
-### 3. Create Common Input Settings Asset
-
-1. Content Browser > Input > Common Input Settings
-2. Configure input data per platform:
-   - Default Gamepad Data
-   - Default Mouse & Keyboard Data
-   - Default Touch Data
-
----
-
-## Core Widgets
-
-### CommonActivatableWidget (Screen Management)
-
-Base class for screens/menus that can be activated/deactivated.
-
+### 2. C++ 设置示例
 ```cpp
+// 你的基础菜单类
 #include "CommonActivatableWidget.h"
 
 UCLASS()
-class UMyMenuWidget : public UCommonActivatableWidget {
+class UMyMainMenu : public UCommonActivatableWidget
+{
     GENERATED_BODY()
 
 protected:
-    virtual void NativeOnActivated() override {
-        Super::NativeOnActivated();
-        // Menu is now visible and focused
-        UE_LOG(LogTemp, Warning, TEXT("Menu activated"));
-    }
+    virtual void NativeOnActivated() override;
+    virtual void NativeOnDeactivated() override;
 
-    virtual void NativeOnDeactivated() override {
-        Super::NativeOnDeactivated();
-        // Menu is now hidden
-        UE_LOG(LogTemp, Warning, TEXT("Menu deactivated"));
-    }
-
-    virtual UWidget* NativeGetDesiredFocusTarget() const override {
-        // Return widget that should receive focus (e.g., first button)
-        return PlayButton;
-    }
-
-private:
+    // 获取对 Common UI 按钮的引用
     UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UCommonButtonBase> PlayButton;
+    class UCommonButtonBase* StartGameButton;
+    
+    UFUNCTION()
+    void OnStartClicked();
 };
 ```
 
----
-
-### CommonButtonBase (Input-Aware Button)
-
-Replaces standard UMG Button. Automatically handles gamepad/mouse/keyboard input.
-
-```cpp
-#include "CommonButtonBase.h"
-
-UCLASS()
-class UMyMenuWidget : public UCommonActivatableWidget {
-    GENERATED_BODY()
-
-protected:
-    UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UCommonButtonBase> PlayButton;
-
-    virtual void NativeConstruct() override {
-        Super::NativeConstruct();
-
-        // Bind button click (works with any input method)
-        PlayButton->OnClicked().AddUObject(this, &UMyMenuWidget::OnPlayClicked);
-
-        // Set button text
-        PlayButton->SetButtonText(FText::FromString(TEXT("Play")));
-    }
-
-    void OnPlayClicked() {
-        UE_LOG(LogTemp, Warning, TEXT("Play clicked"));
-    }
-};
-```
-
----
-
-### CommonTextBlock (Styled Text)
-
-Text widget with CommonUI styling support.
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UCommonTextBlock> TitleText;
-
-TitleText->SetText(FText::FromString(TEXT("Main Menu")));
-```
-
----
-
-### CommonActionWidget (Input Prompts)
-
-Displays input prompts (e.g., "Press A to Continue", automatically shows correct button icon).
-
-```cpp
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UCommonActionWidget> ConfirmActionWidget;
-
-// Bind to input action
-ConfirmActionWidget->SetInputAction(ConfirmInputActionData);
-// Automatically shows correct icon (A on Xbox, X on PlayStation, Enter on PC)
-```
-
----
-
-## Widget Stack (Screen Management)
-
-### CommonActivatableWidgetStack
-
-Manages a stack of screens (e.g., Main Menu → Settings → Controls).
-
-```cpp
-#include "Widgets/CommonActivatableWidgetContainer.h"
-
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UCommonActivatableWidgetStack> WidgetStack;
-
-// Push new screen onto stack
-void ShowSettingsMenu() {
-    WidgetStack->AddWidget(USettingsMenuWidget::StaticClass());
-}
-
-// Pop current screen (go back)
-void GoBack() {
-    WidgetStack->DeactivateWidget();
-}
-```
-
----
-
-## Input Actions (CommonUI Style)
-
-### Define Input Actions
-
-Create **Common Input Action Data Table**:
-1. Content Browser > Miscellaneous > Data Table
-2. Row Structure: `CommonInputActionDataBase`
-3. Add rows for actions (Confirm, Cancel, Navigate, etc.)
-
-Example row:
-- **Action Name**: Confirm
-- **Default Input**: Gamepad Face Button Bottom (A/Cross)
-- **Alternate Inputs**: Enter (keyboard), Left Mouse Button
-
----
-
-### Bind Input Actions in Widget
-
-```cpp
-#include "Input/CommonUIActionRouterBase.h"
-
-UCLASS()
-class UMyWidget : public UCommonActivatableWidget {
-    GENERATED_BODY()
-
-protected:
-    virtual void NativeOnActivated() override {
-        Super::NativeOnActivated();
-
-        // Bind input action
-        FBindUIActionArgs BindArgs(ConfirmInputAction, FSimpleDelegate::CreateUObject(this, &UMyWidget::OnConfirm));
-        BindArgs.bDisplayInActionBar = true; // Show in action bar
-        RegisterUIActionBinding(BindArgs);
-    }
-
-    void OnConfirm() {
-        UE_LOG(LogTemp, Warning, TEXT("Confirmed"));
-    }
-
-private:
-    UPROPERTY(EditDefaultsOnly, Category = "Input")
-    FDataTableRowHandle ConfirmInputAction;
-};
-```
-
----
-
-## Focus & Navigation
-
-### Automatic Gamepad Navigation
-
-CommonUI automatically handles gamepad navigation (D-Pad/Stick to move between buttons).
-
-```cpp
-// In Widget Blueprint:
-// - Widgets are automatically navigable if they inherit from CommonButton/CommonUserWidget
-// - Focus order is determined by widget hierarchy and layout
-```
-
-### Custom Focus Navigation
-
-```cpp
-// Override focus navigation
-virtual UWidget* NativeGetDesiredFocusTarget() const override {
-    return FirstButton; // Return widget that should receive focus
-}
-```
-
----
-
-## Input Mode (Game vs UI)
-
-### Switch Input Mode
-
-```cpp
-#include "CommonUIExtensions.h"
-
-// Switch to UI-only mode (pause game, show cursor)
-UCommonUIExtensions::PushStreamedGameplayUIInputConfig(this, FrontendInputConfig);
-
-// Return to game mode (hide cursor, resume gameplay)
-UCommonUIExtensions::PopInputConfig(this);
-```
-
----
-
-## Platform-Specific Input Icons
-
-### Configure Input Icons
-
-1. Create **Common Input Base Controller Data** asset for each platform:
-   - Gamepad (Xbox, PlayStation, Switch)
-   - Mouse & Keyboard
-   - Touch
-
-2. Assign platform-specific icons:
-   - Gamepad Face Button Bottom: `A` (Xbox), `Cross` (PlayStation)
-   - Confirm Key: `Enter` icon
-
-3. Assign to **Common Input Settings** asset
-
-### Automatically Display Correct Icons
-
-```cpp
-// CommonActionWidget automatically shows correct icon for current platform
-UPROPERTY(meta = (BindWidget))
-TObjectPtr<UCommonActionWidget> JumpActionWidget;
-
-JumpActionWidget->SetInputAction(JumpInputActionData);
-// Shows "A" on Xbox, "Cross" on PlayStation, "Space" on PC
-```
-
----
-
-## Common Patterns
-
-### Main Menu with Navigation
-
-```cpp
-UCLASS()
-class UMainMenuWidget : public UCommonActivatableWidget {
-    GENERATED_BODY()
-
-protected:
-    UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UCommonButtonBase> PlayButton;
-
-    UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UCommonButtonBase> SettingsButton;
-
-    UPROPERTY(meta = (BindWidget))
-    TObjectPtr<UCommonButtonBase> QuitButton;
-
-    virtual void NativeConstruct() override {
-        Super::NativeConstruct();
-
-        PlayButton->OnClicked().AddUObject(this, &UMainMenuWidget::OnPlayClicked);
-        SettingsButton->OnClicked().AddUObject(this, &UMainMenuWidget::OnSettingsClicked);
-        QuitButton->OnClicked().AddUObject(this, &UMainMenuWidget::OnQuitClicked);
-    }
-
-    virtual UWidget* NativeGetDesiredFocusTarget() const override {
-        return PlayButton; // Focus "Play" button when menu opens
-    }
-
-    void OnPlayClicked() { /* Start game */ }
-    void OnSettingsClicked() { /* Open settings */ }
-    void OnQuitClicked() { /* Quit game */ }
-};
-```
-
----
-
-### Pause Menu with Back Action
-
-```cpp
-UCLASS()
-class UPauseMenuWidget : public UCommonActivatableWidget {
-    GENERATED_BODY()
-
-protected:
-    UPROPERTY(EditDefaultsOnly, Category = "Input")
-    FDataTableRowHandle BackInputAction; // Assign "Cancel" action in Blueprint
-
-    virtual void NativeOnActivated() override {
-        Super::NativeOnActivated();
-
-        // Bind "Back" input (B/Circle/Escape)
-        FBindUIActionArgs BindArgs(BackInputAction, FSimpleDelegate::CreateUObject(this, &UPauseMenuWidget::OnBack));
-        RegisterUIActionBinding(BindArgs);
-    }
-
-    void OnBack() {
-        DeactivateWidget(); // Close pause menu
-    }
-};
-```
-
----
-
-## Performance Tips
-
-- Use **CommonActivatableWidgetStack** for screen management (automatically handles activation/deactivation)
-- Avoid creating/destroying widgets every frame (reuse widgets)
-- Use **Lazy Widgets** for complex menus (only create when needed)
-
----
-
-## Debugging
-
-### CommonUI Debug Commands
-
-```cpp
-// Console commands:
-// CommonUI.DumpActivatableTree - Show active widget hierarchy
-// CommonUI.DumpActionBindings - Show registered input actions
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/commonui-plugin-for-advanced-user-interfaces-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/commonui-quickstart-guide-for-unreal-engine/
+### 3. 在蓝图中创建按钮样式
+你不需要为每个按钮单独设置样式，而是创建一个定义外观（颜色、声音、填充）的 `CommonButtonStyle` 资源。所有 Common Buttons 都会引用这个样式，使得在整个游戏中更新 UI 变得容易。
+
+### 4. 输入路由 (Input Routing)
+- 使用 `CommonActivatableWidget` 上的 **GetDesiredInputConfig**。
+- 这允许你指定当这个菜单打开时：
+  - 鼠标是否可见？
+  - 输入是否只去 UI？或者去 UI 和游戏？
+
+## 何时使用它
+
+- **必须使用:** 任何打算在主机上发布，或者在 PC 上完全支持游戏手柄导航的游戏。
+- **必须使用:** 具有堆叠菜单的游戏（例如，RPG 游戏中有嵌套的物品栏、制作、设置界面）。
+- **可选 (可能有点大材小用):** 只有一个简单的主菜单且主要用鼠标操作的纯 PC 游戏。但即便如此，它也提供了一个很好的框架。

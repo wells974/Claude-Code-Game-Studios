@@ -1,99 +1,84 @@
 ---
 name: prototype
-description: "Rapid prototyping workflow. Skips normal standards to quickly validate a game concept or mechanic. Produces throwaway code and a structured prototype report."
+description: "快速原型制作工作流。跳过常规标准，快速验证游戏概念或机制。产生一次性代码和结构化的原型报告。"
 argument-hint: "[concept-description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the concept description** from the argument. Identify the core
-   question this prototype must answer. If the concept is vague, state the
-   question explicitly before proceeding.
+1. **从参数中读取概念描述**。确定该原型必须回答的核心问题。如果概念模糊，请在继续之前明确陈述问题。
 
-2. **Read CLAUDE.md** for project context and the current tech stack. Understand
-   what engine, language, and frameworks are in use so the prototype is built
-   with compatible tooling.
+2. **读取 CLAUDE.md** 以了解项目上下文和当前的技术栈。了解正在使用什么引擎、语言和框架，以便使用兼容的工具构建原型。
 
-3. **Create a prototype plan**: Define in 3-5 bullet points what the minimum
-   viable prototype looks like. What is the core question? What is the absolute
-   minimum code needed to answer it? What can be skipped?
+3. **创建原型计划**：用 3-5 个要点定义最小可行原型是什么样的。核心问题是什么？回答它所需的绝对最少代码是什么？什么可以跳过？
 
-4. **Create the prototype directory**: `prototypes/[concept-name]/` where
-   `[concept-name]` is a short, kebab-case identifier derived from the concept.
+4. **创建原型目录**：`prototypes/[concept-name]/`，其中 `[concept-name]` 是从概念派生的简短的、kebab-case（短横线分隔）标识符。
 
-5. **Implement the prototype** in the isolated directory. Every file must begin
-   with:
+5. **在隔离的目录中实现原型**。每个文件必须以以下内容开头：
    ```
    // PROTOTYPE - NOT FOR PRODUCTION
-   // Question: [Core question being tested]
-   // Date: [Current date]
+   // Question: [正在测试的核心问题]
+   // Date: [当前日期]
    ```
-   Standards are intentionally relaxed:
-   - Hardcode values freely
-   - Use placeholder assets
-   - Skip error handling
-   - Use the simplest approach that works
-   - Copy code rather than importing from production
+   标准被有意放宽：
+   - 自由硬编码数值
+   - 使用占位符资产
+   - 跳过错误处理
+   - 使用能起作用的最简单方法
+   - 复制代码而不是从生产环境中导入
 
-6. **Test the concept**: Run the prototype. Observe behavior. Collect any
-   measurable data (frame times, interaction counts, feel assessments).
+6. **测试概念**：运行原型。观察行为。收集任何可测量的数据（帧时间、交互计数、感觉评估）。
 
-7. **Generate the Prototype Report** and save it to
-   `prototypes/[concept-name]/REPORT.md`:
+7. **生成原型报告**并将其保存到 `prototypes/[concept-name]/REPORT.md`：
 
 ```markdown
-## Prototype Report: [Concept Name]
+## 原型报告: [概念名称]
 
-### Hypothesis
-[What we expected to be true -- the question we set out to answer]
+### 假设 (Hypothesis)
+[我们期望什么是真实的 —— 我们着手回答的问题]
 
-### Approach
-[What we built, how long it took, what shortcuts we took]
+### 方法 (Approach)
+[我们构建了什么，花了多长时间，我们采取了哪些捷径]
 
-### Result
-[What actually happened -- specific observations, not opinions]
+### 结果 (Result)
+[实际发生了什么 —— 具体的观察结果，而不是意见]
 
-### Metrics
-[Any measurable data collected during testing]
-- Frame time: [if relevant]
-- Feel assessment: [subjective but specific -- "response felt sluggish at
-  200ms delay" not "felt bad"]
-- Player action counts: [if relevant]
-- Iteration count: [how many attempts to get it working]
+### 指标 (Metrics)
+[在测试期间收集的任何可测量数据]
+- 帧时间: [如果相关]
+- 感觉评估: [主观但具体 —— “在 200ms 延迟时感觉响应迟缓” 而不是 “感觉不好”]
+- 玩家操作计数: [如果相关]
+- 迭代次数: [为了让它工作进行了多少次尝试]
 
-### Recommendation: [PROCEED / PIVOT / KILL]
+### 建议 (Recommendation): [继续 (PROCEED) / 调整方向 (PIVOT) / 终止 (KILL)]
 
-[One paragraph explaining the recommendation with evidence]
+[一段解释建议的段落及证据]
 
-### If Proceeding
-[What needs to change for a production-quality implementation]
-- Architecture requirements
-- Performance targets
-- Scope adjustments from the original design
-- Estimated production effort
+### 如果继续 (If Proceeding)
+[为了达到生产质量的实现，需要改变什么]
+- 架构要求
+- 性能目标
+- 与原始设计相比的范围调整
+- 预估的生产工作量
 
-### If Pivoting
-[What alternative direction the results suggest]
+### 如果调整方向 (If Pivoting)
+[结果暗示了什么替代方向]
 
-### If Killing
-[Why this concept does not work and what we should do instead]
+### 如果终止 (If Killing)
+[为什么这个概念行不通，我们应该改做什么]
 
-### Lessons Learned
-[Discoveries that affect other systems or future work]
+### 经验教训 (Lessons Learned)
+[影响其他系统或未来工作的发现]
 ```
 
-8. **Output a summary** to the user with: the core question, the result, and
-   the recommendation. Link to the full report at
-   `prototypes/[concept-name]/REPORT.md`.
+8. **向用户输出摘要**，包含：核心问题、结果和建议。提供到完整报告 `prototypes/[concept-name]/REPORT.md` 的链接。
 
-### Important Constraints
+### 重要约束
 
-- Prototype code must NEVER import from production source files
-- Production code must NEVER import from prototype directories
-- If the recommendation is PROCEED, the production implementation must be
-  written from scratch -- prototype code is not refactored into production
-- Total prototype effort should be timeboxed to 1-3 days equivalent of work
-- If the prototype scope starts growing, stop and reassess whether the
-  question can be simplified
+- 原型代码**绝对不能**从生产源文件导入
+- 生产代码**绝对不能**从原型目录导入
+- 如果建议是继续 (PROCEED)，则必须从头开始编写生产实现 —— 不应将原型代码重构为生产代码
+- 原型的总工作量应控制在相当于 1-3 天的工作时间内 (timeboxed)
+- 如果原型的范围开始扩大，请停止并重新评估是否可以简化问题

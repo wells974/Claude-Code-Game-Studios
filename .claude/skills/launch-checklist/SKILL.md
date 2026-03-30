@@ -1,221 +1,82 @@
 ---
 name: launch-checklist
-description: "Complete launch readiness validation covering every department: code, content, store, marketing, community, infrastructure, legal, and go/no-go sign-offs."
-argument-hint: "[launch-date or 'dry-run']"
+description: "生成针对目标平台和商店的发布准备检查表。验证法律、技术、市场营销和游戏内要求是否均已满足。"
+argument-hint: "[platform: steam | ios | android | console | web]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write
+allowed-tools: Read, Glob, Grep
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-> **Explicit invocation only**: This skill should only run when the user explicitly requests it with `/launch-checklist`. Do not auto-invoke based on context matching.
+1. **识别平台**。如果没有提供，默认为 Steam/PC，但要求澄清。
 
-1. **Read the argument** for the launch date or `dry-run` mode. Dry-run mode
-   generates the checklist without creating sign-off entries.
+2. **读取 `production/milestones/`** 以获取项目上下文和当前状态。
 
-2. **Gather project context**:
-   - Read `CLAUDE.md` for tech stack, target platforms, and team structure
-   - Read the latest milestone in `production/milestones/`
-   - Read any existing release checklist in `production/releases/`
-   - Read the content calendar in `design/live-ops/content-calendar.md` if it exists
+3. **读取 `design/gdd/game-concept.md`** 以了解目标受众和范围。
 
-3. **Scan codebase health**:
-   - Count `TODO`, `FIXME`, `HACK` comments and their locations
-   - Check for any `console.log`, `print()`, or debug output left in production code
-   - Check for placeholder assets (search for `placeholder`, `temp_`, `WIP_`)
-   - Check for hardcoded test/dev values (localhost, test credentials, debug flags)
+4. **根据目标平台生成全面的检查表**。
 
-4. **Generate the launch checklist**:
+5. **输出检查表**并提供将其保存到 `production/checklists/` 的选项。
 
-```markdown
-# Launch Checklist: [Game Title]
-Target Launch: [Date or DRY RUN]
-Generated: [Date]
+### 特定平台的基础要求
 
----
+**对于 Steam (PC/Mac/Linux)**：
+- 商店页面审核（资产、预告片、描述、系统要求）
+- 构建已上传至 Steamworks
+- Steam API 集成测试通过（成就、云存储、排行榜）
+- 控制器支持经过验证且正确标记
+- Steam Deck 兼容性检查
+- 默认设置在低端硬件上可以运行
+- Alt-Tab（切换窗口）行为符合预期
+- 退出游戏干净利落（无后台进程挂起）
+- 社区中心已设置
+- 定价已在所有区域配置完毕
 
-## 1. Code Readiness
+**对于 iOS (App Store)**：
+- Apple 开发者帐户有效且信誉良好
+- 配置文件和证书已更新
+- App Store Connect 元数据（截图、预览、隐私营养标签）
+- 移除所有提及外部支付系统的内容
+- 针对缺口/刘海屏和不同长宽比处理了安全区域
+- 电池消耗和热量管理经过测试
+- 网络丢失处理得当
+- 内存警告得到处理而未崩溃
+- 请求权限的用途字符串准确无误
+- 遵守 Apple 审核指南
 
-### Build Health
-- [ ] Clean build on all target platforms
-- [ ] Zero compiler warnings
-- [ ] All unit tests passing
-- [ ] All integration tests passing
-- [ ] Performance benchmarks within targets
-- [ ] No memory leaks (verified via extended soak test)
-- [ ] Build size within platform limits
-- [ ] Build version correctly set and tagged in source control
+**对于 Android (Google Play)**：
+- Google Play Console 商店列表已完成
+- 目标 API 级别符合当前要求 (API 33+)
+- 已配置 Android App Bundle (.aab)
+- 测试了后退按钮/手势导航
+- 处理了应用程序的挂起和恢复（状态保存）
+- 设备兼容性过滤设置正确
+- 处理了所有必需的权限
+- 遵守 Google Play 政策
 
-### Code Quality
-- [ ] TODO count: [N] (zero required for launch, or documented exceptions)
-- [ ] FIXME count: [N] (zero required)
-- [ ] HACK count: [N] (each must have documented justification)
-- [ ] No debug output in production code
-- [ ] No hardcoded dev/test values
-- [ ] All feature flags set to production values
-- [ ] Error handling covers all critical paths
-- [ ] Crash reporting integrated and verified
+### 常见要求 (所有平台)
 
-### Security
-- [ ] No exposed API keys or credentials in source
-- [ ] Save data encrypted
-- [ ] Network communication secured (TLS/DTLS)
-- [ ] Anti-cheat measures active (if multiplayer)
-- [ ] Input validation on all server endpoints (if multiplayer)
-- [ ] Privacy policy compliance verified
+**法律与合规**：
+- [ ] 第三方库许可证记录在案并归属正确
+- [ ] 最终用户许可协议 (EULA) 已到位（如适用）
+- [ ] 隐私政策已链接且准确无误
+- [ ] 没有未授权的版权/商标内容
+- [ ] 已获得年龄评级 (ESRB/PEGI/IARC)
 
----
+**技术准备**：
+- [ ] 去除了所有的调试构建标记和日志
+- [ ] 分析/遥测（如果使用）已指向生产端点
+- [ ] 已验证保存数据的迁移/兼容性（旧存档不会损坏）
+- [ ] 在最低规格和推荐规格上完成了完整的通关测试
+- [ ] 未知的严重/A 级错误为零
 
-## 2. Content Readiness
+**内容与本地化**：
+- [ ] 所有占位符资产 (美术/音频/文本) 均已移除
+- [ ] 致谢名单 (Credits) 准确且最新
+- [ ] 验证了所支持语言的本地化文本，无溢出
 
-### Assets
-- [ ] All placeholder art replaced with final assets
-- [ ] All placeholder audio replaced with final audio
-- [ ] Audio mix finalized and approved by audio director
-- [ ] All VFX polished and performance-verified
-- [ ] No missing or broken asset references
-- [ ] Asset naming conventions enforced
-
-### Text and Localization
-- [ ] All player-facing text proofread
-- [ ] No hardcoded strings (all externalized for localization)
-- [ ] All supported languages translated and verified
-- [ ] Text fits UI in all languages (text fitting pass complete)
-- [ ] Font coverage verified for all supported languages
-- [ ] Credits complete, accurate, and up to date
-
-### Game Content
-- [ ] All levels/maps playable from start to finish
-- [ ] Tutorial flow complete and tested with new players
-- [ ] All achievements/trophies implemented and tested
-- [ ] Save/load works correctly for all game states
-- [ ] Difficulty settings balanced and tested
-- [ ] End-game/credits sequence complete
-
----
-
-## 3. Quality Assurance
-
-### Testing
-- [ ] Full regression test suite passed
-- [ ] Zero S1 (Critical) bugs open
-- [ ] Zero S2 (Major) bugs open (or documented exceptions)
-- [ ] Soak test passed (8+ hours continuous play)
-- [ ] Multiplayer stress test passed (if applicable)
-- [ ] All critical user paths tested on every platform
-- [ ] Edge cases tested (full storage, no network, suspend/resume)
-
-### Platform Certification
-- [ ] PC: Steam/Epic/GOG SDK requirements met
-- [ ] Console: TRC/TCR/Lotcheck submission prepared
-- [ ] Mobile: App Store/Play Store guidelines compliant
-- [ ] Accessibility: minimum standards met (remapping, text scaling, colorblind)
-- [ ] Age ratings obtained (ESRB, PEGI, regional)
-
-### Performance
-- [ ] Target FPS met on minimum spec hardware
-- [ ] Load times within budget on all platforms
-- [ ] Memory usage within budget on all platforms
-- [ ] Network bandwidth within targets (if multiplayer)
-- [ ] No frame hitches in critical gameplay moments
-
----
-
-## 4. Store and Distribution
-
-### Store Pages
-- [ ] Store page copy finalized and proofread
-- [ ] Screenshots current and per-platform resolution
-- [ ] Trailers current and approved
-- [ ] Key art and capsule images finalized
-- [ ] System requirements accurate (PC)
-- [ ] Pricing configured for all regions
-- [ ] Pre-purchase/wishlist campaigns active (if applicable)
-
-### Legal
-- [ ] EULA finalized and approved by legal
-- [ ] Privacy policy published and linked
-- [ ] Third-party license attributions complete
-- [ ] Music/audio licensing verified
-- [ ] Trademark/IP clearance confirmed
-- [ ] GDPR/CCPA compliance verified (data collection, consent, deletion)
-
----
-
-## 5. Infrastructure
-
-### Servers (if multiplayer/online)
-- [ ] Production servers provisioned and load-tested
-- [ ] Auto-scaling configured and tested
-- [ ] Database backups configured
-- [ ] CDN configured for content delivery
-- [ ] DDoS protection active
-- [ ] Monitoring and alerting configured
-
-### Analytics and Monitoring
-- [ ] Analytics pipeline verified and receiving data
-- [ ] Crash reporting active and dashboard accessible
-- [ ] Server monitoring dashboards live
-- [ ] Key metrics tracked: DAU, session length, retention, crashes
-- [ ] Alerts configured for critical thresholds
-
----
-
-## 6. Community and Marketing
-
-### Community Readiness
-- [ ] Community guidelines published
-- [ ] Moderation team briefed and tools ready
-- [ ] Discord/forum/social channels set up
-- [ ] FAQ and known issues page prepared
-- [ ] Support email/ticketing system active
-
-### Marketing
-- [ ] Launch trailer published
-- [ ] Press/influencer review keys distributed
-- [ ] Social media launch posts scheduled
-- [ ] Launch day blog post/dev update drafted
-- [ ] Patch notes for launch version published
-
----
-
-## 7. Operations
-
-### Team Readiness
-- [ ] On-call schedule set for first 72 hours post-launch
-- [ ] Incident response playbook reviewed by team
-- [ ] Rollback plan documented and tested
-- [ ] Hotfix pipeline tested (can ship emergency fix within 4 hours)
-- [ ] Communication plan for launch issues (who posts, where, how fast)
-
-### Day-One Plan
-- [ ] Day-one patch prepared (if needed)
-- [ ] Server unlock/go-live procedure documented
-- [ ] Launch monitoring dashboard bookmarked by all leads
-- [ ] War room/channel established for launch day
-
----
-
-## Go / No-Go Decision
-
-**Overall Status**: [READY / NOT READY / CONDITIONAL]
-
-### Blocking Items
-[List any items that must be resolved before launch]
-
-### Conditional Items
-[List items that have documented workarounds or accepted risk]
-
-### Sign-Offs Required
-- [ ] Creative Director — Content and experience quality
-- [ ] Technical Director — Technical health and stability
-- [ ] QA Lead — Quality and test coverage
-- [ ] Producer — Schedule and overall readiness
-- [ ] Release Manager — Build and deployment readiness
-```
-
-5. **Save the checklist** to
-   `production/releases/launch-checklist-[date].md`, creating directories as needed.
-
-6. **Output a summary** to the user: total items, blocking items count,
-   conditional items count, departments with incomplete sections, and the file path.
+**市场营销与支持**：
+- [ ] 已准备好面向玩家的发布补丁说明
+- [ ] 已建立支持渠道并随时待命
+- [ ] 媒体资源包 (Press kit) 可用
+- [ ] 社区公告已排期

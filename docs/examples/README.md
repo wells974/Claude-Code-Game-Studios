@@ -1,199 +1,197 @@
-# Collaborative Session Examples
+# 协作会话示例
 
-This directory contains realistic, end-to-end session transcripts showing how the Game Studio Agent Architecture works in practice. Each example demonstrates the **collaborative workflow** where agents ask questions, present options, and wait for user approval rather than autonomously generating content.
-
----
-
-## 📚 **Available Examples**
-
-### [Session: Designing the Crafting System](session-design-crafting-system.md)
-**Type:** Design
-**Agent:** game-designer
-**Duration:** ~45 minutes (12 turns)
-**Complexity:** Medium
-
-**Scenario:**
-Solo dev needs to design a crafting system that serves Pillar 2 ("Emergent Discovery Through Experimentation"). The agent guides them through question/answer, presents 3 design options with game theory analysis, incorporates user modifications, and iteratively drafts the GDD with approval at each step.
-
-**Key Collaborative Moments:**
-- Agent asks 5 clarifying questions upfront
-- Presents 3 distinct options with pros/cons + MDA alignment
-- User modifies recommended option, agent incorporates immediately
-- Edge case flagged proactively ("what if non-recipe combo?")
-- Each GDD section shown for approval before moving to next
-- Explicit "May I write to [file]?" before creating file
-
-**Learn:**
-- How design agents ask about goals, constraints, references
-- How to present options using game design theory (MDA, SDT, Bartle)
-- How to iterate on drafts section-by-section
-- When to delegate to specialists (systems-designer, economy-designer)
+此目录包含真实的端到端会话记录，展示了 Game Studio 智能体架构在实践中是如何运作的。每个示例都展示了**协作工作流**：智能体会提出问题、提供选项并等待用户批准，而不是自主生成内容。
 
 ---
 
-### [Session: Implementing Combat Damage Calculation](session-implement-combat-damage.md)
-**Type:** Implementation
-**Agent:** gameplay-programmer
-**Duration:** ~30 minutes (10 turns)
-**Complexity:** Low-Medium
+## 📚 **可用示例**
 
-**Scenario:**
-User has a complete design doc and wants the damage calculation implemented. Agent reads the spec, identifies 7 ambiguities/gaps, asks clarifying questions, proposes architecture for approval, implements with rule enforcement, and proactively writes tests.
+### [会话：设计制作系统](session-design-crafting-system.md)
+**类型:** 设计 (Design)
+**智能体:** 游戏设计师 (game-designer)
+**持续时间:** ~45 分钟 (12 个回合)
+**复杂度:** 中等
 
-**Key Collaborative Moments:**
-- Agent reads design doc first, identifies 7 spec ambiguities
-- Architecture proposed with code samples BEFORE implementation
-- User requests type safety, agent refines and re-proposes
-- Rules catch issues (hardcoded values), agent fixes transparently
-- Tests written proactively following verification-driven development
-- Agent offers options for next steps rather than assuming
+**场景:**
+单人开发者需要设计一个服务于支柱 2（“通过实验进行涌现式发现”）的制作系统。智能体通过问答引导他们，提出 3 个带有博弈论分析的设计选项，采纳用户的修改意见，并在每个步骤都获得批准的情况下迭代起草 GDD。
 
-**Learn:**
-- How implementation agents clarify specs before coding
-- How to propose architecture with code samples for approval
-- How rules enforce standards automatically
-- How to handle spec gaps (ask, don't assume)
-- Verification-driven development (tests prove it works)
+**关键的协作时刻:**
+- 智能体预先提出 5 个澄清性问题
+- 提出 3 个截然不同的选项，包含优缺点以及与 MDA 的契合度
+- 用户修改了推荐的选项，智能体立即采纳
+- 主动标记边缘情况（“如果是不在配方中的组合会怎样？”）
+- 在进入下一节之前，GDD 的每一节都会展示出来以供批准
+- 在创建文件之前，明确询问“我可以将其写入 [文件] 吗？”
 
----
-
-### [Session: Scope Crisis - Strategic Decision Making](session-scope-crisis-decision.md)
-**Type:** Strategic Decision
-**Agent:** creative-director
-**Duration:** ~25 minutes (8 turns)
-**Complexity:** High
-
-**Scenario:**
-Solo dev faces crisis: Alpha milestone in 2 weeks, crafting system needs 3 weeks, investor demo is make-or-break. Creative director gathers context, frames the decision, presents 3 strategic options with honest trade-off analysis, makes recommendation but defers to user, then documents decision with ADR and demo script.
-
-**Key Collaborative Moments:**
-- Agent reads context docs before proposing solutions
-- Asks 5 questions to understand decision constraints
-- Frames decision properly (what's at stake, evaluation criteria)
-- Presents 3 options with risk analysis and historical precedent
-- Makes strong recommendation but explicitly: "this is your call"
-- Documents decision + provides demo script to support user
-
-**Learn:**
-- How leadership agents frame strategic decisions
-- How to present options with trade-off analysis
-- How to use game dev precedent and theory in recommendations
-- How to document decisions (ADRs)
-- How to cascade decisions to affected departments
+**可以学到:**
+- 设计智能体如何询问目标、约束和参考游戏
+- 如何使用游戏设计理论（MDA, SDT, Bartle）来呈现选项
+- 如何逐节迭代草稿
+- 何时委派给专家（systems-designer, economy-designer）
 
 ---
 
-## 🎯 **What These Examples Demonstrate**
+### [会话：实现战斗伤害计算](session-implement-combat-damage.md)
+**类型:** 实现 (Implementation)
+**智能体:** 玩法程序员 (gameplay-programmer)
+**持续时间:** ~30 分钟 (10 个回合)
+**复杂度:** 中低
 
-All examples follow the **collaborative workflow pattern:**
+**场景:**
+用户有一份完整的设计文档，想要实现伤害计算。智能体阅读规范，识别出 7 个模棱两可/缺失的地方，提出澄清性问题，提出架构供批准，在规则约束下进行实现，并主动编写测试。
+
+**关键的协作时刻:**
+- 智能体首先阅读设计文档，识别出 7 个规范模糊之处
+- 在实现之前，通过代码示例提出架构建议
+- 用户要求类型安全，智能体完善并重新提出建议
+- 规则捕获到问题（硬编码值），智能体透明地进行修复
+- 遵循验证驱动开发 (verification-driven development)，主动编写测试
+- 智能体为后续步骤提供选项，而不是自作主张
+
+**可以学到:**
+- 实现智能体如何在编码前澄清规范
+- 如何通过代码示例提出架构建议以供批准
+- 规则如何自动执行标准
+- 如何处理规范中的空白（去问，不要去猜）
+- 验证驱动开发（测试证明它能工作）
+
+---
+
+### [会话：范围危机 - 战略决策](session-scope-crisis-decision.md)
+**类型:** 战略决策 (Strategic Decision)
+**智能体:** 创意总监 (creative-director)
+**持续时间:** ~25 分钟 (8 个回合)
+**复杂度:** 高
+
+**场景:**
+单人开发者面临危机：距离 Alpha 里程碑还有 2 周，制作系统需要 3 周，而投资者演示是决定成败的关键。创意总监收集上下文，构建决策框架，提出 3 个包含诚实的权衡分析的战略选项，提出建议但由用户定夺，然后使用 ADR 和演示脚本记录决策。
+
+**关键的协作时刻:**
+- 智能体在提出解决方案之前阅读上下文文档
+- 提出 5 个问题以了解决策约束
+- 正确构建决策框架（有什么利害关系，评估标准是什么）
+- 提出 3 个选项，并附带风险分析和历史先例
+- 提出强烈建议，但明确表示：“这由你来决定”
+- 记录决策 + 提供演示脚本以支持用户
+
+**可以学到:**
+- 领导层智能体如何构建战略决策的框架
+- 如何通过权衡分析呈现选项
+- 如何在建议中使用游戏开发的先例和理论
+- 如何记录决策 (ADR)
+- 如何将决策传达给受影响的部门
+
+---
+
+## 🎯 **这些示例证明了什么**
+
+所有示例都遵循**协作工作流模式：**
 
 ```
-Question → Options → Decision → Draft → Approval
+提问 → 选项 → 决定 → 草稿 → 批准
 ```
 
-> **Note:** These examples show the collaborative pattern as conversational text.
-> In practice, agents now use the `AskUserQuestion` tool at decision points to
-> present structured option pickers (with labels, descriptions, and multi-select).
-> The pattern is **Explain → Capture**: agents explain their analysis in
-> conversation first, then present a structured UI picker for the user's decision.
+> **注意：** 这些示例以对话文本的形式展示了协作模式。
+> 在实践中，智能体现在在决策点使用 `AskUserQuestion` 工具来呈现结构化的选项选择器（包含标签、描述和多选功能）。
+> 模式是 **解释 → 捕获**：智能体首先在对话中解释其分析，然后为用户的决策呈现一个结构化的 UI 选择器。
 
-### ✅ **Collaborative Behaviors Shown:**
+### ✅ **展示的协作行为：**
 
-1. **Agents Ask Before Assuming**
-   - Design agents ask about goals, constraints, references
-   - Implementation agents clarify spec ambiguities
-   - Leadership agents gather full context before recommending
+1. **智能体在假设之前先提问**
+   - 设计智能体询问目标、约束、参考资料
+   - 实现智能体澄清规范的模糊之处
+   - 领导层智能体在推荐之前收集完整的上下文
 
-2. **Agents Present Options, Not Dictates**
-   - 2-4 options with pros/cons
-   - Reasoning based on theory, precedent, project pillars
-   - Recommendation made, but user decides
+2. **智能体提供选项，而不是发号施令**
+   - 提供 2-4 个带有优缺点的选项
+   - 基于理论、先例、项目支柱的推理
+   - 提出建议，但由用户做决定
 
-3. **Agents Show Work Before Finalizing**
-   - Design drafts shown section-by-section
-   - Architecture proposals shown before implementation
-   - Strategic analysis presented before decisions
+3. **智能体在最终确定之前展示工作**
+   - 设计草稿逐节展示
+   - 在实现之前展示架构提案
+   - 在决策之前呈现战略分析
 
-4. **Agents Get Approval Before Writing Files**
-   - Explicit "May I write to [file]?" before using Write/Edit tools
-   - Multi-file changes list all affected files first
-   - User says "Yes" before any file is created
+4. **智能体在写入文件之前获得批准**
+   - 在使用 Write/Edit 工具之前明确询问“我可以写入 [文件] 吗？”
+   - 多文件变更会先列出所有受影响的文件
+   - 用户说“可以”之后才会创建任何文件
 
-5. **Agents Iterate on Feedback**
-   - User modifications incorporated immediately
-   - No defensiveness when user changes recommendations
-   - Celebrate when user improves agent's suggestion
+5. **智能体对反馈进行迭代**
+   - 用户的修改被立即采纳
+   - 当用户更改建议时没有防御性态度
+   - 当用户改进了智能体的建议时予以庆祝
 
 ---
 
-## 📖 **How to Use These Examples**
+## 📖 **如何使用这些示例**
 
-### For New Users:
-Read these examples BEFORE your first session. They show realistic expectations for how agents work:
-- Agents are consultants, not autonomous executors
-- You make all creative/strategic decisions
-- Agents provide expert guidance and options
+### 针对新用户：
+在你的第一次会话之前阅读这些示例。它们展示了对智能体如何运作的切合实际的期望：
+- 智能体是顾问，不是自主执行者
+- 你做出所有创意/战略决策
+- 智能体提供专家指导和选项
 
-### For Understanding Specific Workflows:
-- **Designing a system?** → Read session-design-crafting-system.md
-- **Implementing code?** → Read session-implement-combat-damage.md
-- **Making strategic decisions?** → Read session-scope-crisis-decision.md
+### 针对理解特定工作流：
+- **正在设计系统？** → 阅读 session-design-crafting-system.md
+- **正在实现代码？** → 阅读 session-implement-combat-damage.md
+- **正在做战略决策？** → 阅读 session-scope-crisis-decision.md
 
-### For Training:
-If you're teaching someone to use this system, walk through one example turn-by-turn to show:
-- What good questions look like
-- How to evaluate presented options
-- When to approve vs. request changes
-- How to maintain creative control while leveraging AI expertise
-
----
-
-## 🔍 **Common Patterns Across All Examples**
-
-### Turn 1-2: **Understand Before Acting**
-- Agent reads context (design docs, specs, constraints)
-- Agent asks clarifying questions
-- No assumptions or guesses
-
-### Turn 3-5: **Present Options with Reasoning**
-- 2-4 distinct approaches
-- Pros/cons for each
-- Theory/precedent supporting the analysis
-- Recommendation made, decision deferred to user
-
-### Turn 6-8: **Iterate on Drafts**
-- Show work incrementally
-- Incorporate feedback immediately
-- Flag edge cases or ambiguities proactively
-
-### Turn 9-10: **Approval and Completion**
-- "May I write to [file]?"
-- User: "Yes"
-- Agent writes files
-- Agent offers next steps (tests, review, integration)
+### 针对培训：
+如果你在教别人使用这个系统，逐回合地走一遍示例以展示：
+- 什么是好的问题
+- 如何评估呈现的选项
+- 何时批准，何时要求修改
+- 如何在利用 AI 专长的同时保持创意控制
 
 ---
 
-## 🚀 **Try It Yourself**
+## 🔍 **所有示例的常见模式**
 
-After reading these examples, try this exercise:
+### 回合 1-2：**行动前先理解**
+- 智能体阅读上下文（设计文档、规范、约束）
+- 智能体提出澄清性问题
+- 不做假设或猜测
 
-1. Pick one of your game systems (combat, inventory, progression, etc.)
-2. Ask the relevant agent to design or implement it
-3. Notice if the agent:
-   - ✅ Asks clarifying questions upfront
-   - ✅ Presents options with reasoning
-   - ✅ Shows drafts before finalizing
-   - ✅ Requests approval before writing files
+### 回合 3-5：**提供带有推理的选项**
+- 2-4 种不同的方法
+- 每种方法的优缺点
+- 支持分析的理论/先例
+- 提出建议，决定权交给用户
 
-If the agent skips any of these, remind it:
-> "Please follow the collaborative protocol from docs/COLLABORATIVE-DESIGN-PRINCIPLE.md"
+### 回合 6-8：**迭代草稿**
+- 逐步展示工作成果
+- 立即采纳反馈
+- 主动标记边缘情况或模糊之处
+
+### 回合 9-10：**批准与完成**
+- “我可以将其写入 [文件] 吗？”
+- 用户：“可以”
+- 智能体写入文件
+- 智能体提供后续步骤建议（测试、审查、集成）
 
 ---
 
-## 📝 **Additional Resources**
+## 🚀 **自己试试看**
 
-- **Full Principle Documentation:** [docs/COLLABORATIVE-DESIGN-PRINCIPLE.md](../COLLABORATIVE-DESIGN-PRINCIPLE.md)
-- **Workflow Guide:** [docs/WORKFLOW-GUIDE.md](../WORKFLOW-GUIDE.md)
-- **Agent Roster:** [.claude/docs/agent-roster.md](../../.claude/docs/agent-roster.md)
-- **CLAUDE.md (Collaboration Protocol):** [CLAUDE.md](../../CLAUDE.md#collaboration-protocol)
+阅读完这些示例后，尝试这个练习：
+
+1. 选择你的一个游戏系统（战斗、物品栏、进度等）
+2. 要求相关智能体设计或实现它
+3. 观察智能体是否：
+   - ✅ 预先提出澄清性问题
+   - ✅ 提供带有推理的选项
+   - ✅ 在最终确定之前展示草稿
+   - ✅ 在写入文件之前请求批准
+
+如果智能体跳过了其中任何一步，提醒它：
+> "Please follow the collaborative protocol from docs/COLLABORATIVE-DESIGN-PRINCIPLE.md" (请遵循 docs/COLLABORATIVE-DESIGN-PRINCIPLE.md 中的协作协议)
+
+---
+
+## 📝 **其他资源**
+
+- **完整的原则文档:** [docs/COLLABORATIVE-DESIGN-PRINCIPLE.md](../COLLABORATIVE-DESIGN-PRINCIPLE.md)
+- **工作流指南:** [docs/WORKFLOW-GUIDE.md](../WORKFLOW-GUIDE.md)
+- **智能体花名册:** [.claude/docs/agent-roster.md](../../.claude/docs/agent-roster.md)
+- **CLAUDE.md (协作协议):** [CLAUDE.md](../../CLAUDE.md#collaboration-protocol)

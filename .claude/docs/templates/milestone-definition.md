@@ -1,79 +1,75 @@
-# Milestone: [Name]
+# 里程碑: [里程碑名称]
 
-## Overview
+*目标日期: [YYYY-MM-DD]*
+*状态: [计划中 (Planned) / 进行中 (In Progress) / 已完成 (Completed)]*
 
-- **Target Date**: [Date]
-- **Type**: [Prototype | Vertical Slice | Alpha | Beta | Gold | Post-Launch]
-- **Duration**: [N weeks]
-- **Number of Sprints**: [N]
+---
 
-## Milestone Goal
+## 执行摘要 (Executive Summary)
 
-[2-3 sentences describing what this milestone achieves and why it matters.
-What can we demonstrate or evaluate at the end of this milestone?]
+[用 2-3 句话描述此里程碑代表什么，以及为什么它对项目的进展至关重要。]
 
-## Success Criteria
+## 目标 (Objectives)
 
-[Specific, measurable criteria. The milestone is complete ONLY when all of
-these are met.]
+[此里程碑试图证明或交付的主要目标。]
+1. **[目标 1]**: [描述]
+2. **[目标 2]**: [描述]
+3. **[目标 3]**: [描述]
 
-- [ ] [Criterion 1 -- specific and testable]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
-- [ ] All S1 and S2 bugs resolved
-- [ ] Performance within budget on target hardware
-- [ ] Build stable for [X] consecutive days
+---
 
-## Feature List
+## 关键交付成果 (Key Deliverables)
 
-### Must Ship (Milestone Fails Without These)
+### 游戏系统 (Gameplay Systems)
+- [系统 1]: [预期的功能级别，例如，"基础实现"，"具有最终美术的完整功能"]
+- [系统 2]: [预期的功能级别]
 
-| Feature | Design Doc | Owner | Sprint Target | Status |
-|---------|-----------|-------|--------------|--------|
+### 内容和资产 (Content and Assets)
+- [内容 1]: [例如，"第一个可玩关卡的封区 (blockout)"]
+- [内容 2]: [例如，"主角的最终模型和基础动画"]
 
-### Should Ship (Planned but Cuttable)
+### 技术和基础设施 (Tech and Infrastructure)
+- [基础设施 1]: [例如，"保存/加载系统起作用"]
+- [基础设施 2]: [例如，"核心循环以 60fps 运行的性能基准测试"]
 
-| Feature | Design Doc | Owner | Sprint Target | Cut Impact | Status |
-|---------|-----------|-------|--------------|-----------|--------|
+---
 
-### Stretch Goals (Only if Ahead of Schedule)
+## 成功标准 (Success Criteria)
 
-| Feature | Design Doc | Owner | Value Add |
-|---------|-----------|-------|----------|
+[我们如何客观地知道这个里程碑是否完成？]
+- [ ] [标准 1: 例如，"可以从主菜单开始新游戏，完成关卡 1，并返回菜单。"]
+- [ ] [标准 2: 例如，"核心战斗循环通过了内部游戏测试，评级为'好玩'。"]
+- [ ] [标准 3: 例如，"零个已知的导致崩溃的错误。"]
 
-## Quality Gates
+---
 
-| Gate | Threshold | Measurement Method |
-|------|-----------|-------------------|
-| Crash rate | < [X] per hour | Automated crash reporting |
-| Frame rate | > [X] FPS on min spec | Performance profiling |
-| Load time | < [X] seconds | Automated timing |
-| Critical bugs | 0 open S1 | Bug tracker |
-| Major bugs | < [X] open S2 | Bug tracker |
-| Test coverage | > [X]% | Test framework report |
+## 范围边界 (Scope Boundaries)
 
-## Risk Register
+[明确不包含在此里程碑中的内容，以防止范围蔓延。]
+- **排除 (Out of scope)**: [例如，"除了基本占位符之外的任何 UI 打磨"]
+- **排除 (Out of scope)**: [例如，"音频实现（将在下一个里程碑进行）"]
+- **排除 (Out of scope)**: [例如，"多人网络连接"]
 
-| Risk | Probability | Impact | Mitigation | Owner | Status |
-|------|------------|--------|-----------|-------|--------|
+---
 
-## Dependencies
+## 依赖关系和风险 (Dependencies and Risks)
 
-### Internal Dependencies
+### 内部依赖 (Internal Dependencies)
+- [必须先完成什么才能开始另一项工作]
 
-| Feature | Depends On | Owner of Dependency | Status |
-|---------|-----------|-------------------|--------|
+### 外部依赖 (External Dependencies)
+- [等待第三方工具、资产、批准]
 
-### External Dependencies
+### 风险 (Risks)
+| 风险 | 可能性 | 影响 | 缓解策略 |
+|------|-------------|--------|---------------------|
+| [识别的风险] | [高/中/低] | [高/中/低] | [计划中的应对措施] |
 
-| Dependency | Provider | Status | Risk if Delayed |
-|-----------|---------|--------|----------------|
+---
 
-## Review Schedule
+## 冲刺映射 (Sprint Mapping)
 
-| Date | Review Type | Attendees |
-|------|-----------|-----------|
-| [Week 2] | Early progress check | Producer, Directors |
-| [Midpoint] | Mid-milestone review | Full team |
-| [Week N-1] | Pre-milestone review | Full team |
-| [Target Date] | Milestone review | Full team |
+[哪些冲刺构成了这个里程碑？]
+- **Sprint [N]**: [日期] - [重点]
+- **Sprint [N+1]**: [日期] - [重点]
+- **Sprint [N+2]**: [日期] - [重点，通常是打磨和错误修复]

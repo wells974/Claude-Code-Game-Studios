@@ -1,111 +1,107 @@
-# Character: [Name]
+# 角色档案: [角色全名]
 
-## Quick Reference
+*创建日期: [日期]*
+*状态: [草稿 (Draft) / 审查中 (Under Review) / 已批准 (Approved)]*
+*所有者: narrative-director (叙事总监)*
 
-- **Full Name**: [Name]
-- **Role in Story**: [Protagonist / Antagonist / Ally / Mentor / etc.]
-- **Role in Gameplay**: [Playable / NPC / Boss / Merchant / Quest Giver / etc.]
-- **First Appearance**: [Level/Area/Quest]
-- **Status**: [Canon Level: Established / Provisional / Under Review]
+---
 
-## Concept
+## 1. 核心标识 (Core Identity)
 
-[One paragraph describing who this character is, what they want, and why the
-player should care about them.]
+| 属性 | 细节 |
+| ---- | ---- |
+| **名字 (Name)** | [全名] |
+| **别名/头衔 (Aliases/Titles)** | [昵称，官方头衔] |
+| **原型 (Archetype)** | [例如，不情愿的英雄，导师，小丑] |
+| **角色 (Role)** | [主角，次要盟友，反派等] |
+| **阵营/所属 (Faction/Alignment)** | [所属团体，如果适用] |
+| **一句话总结 (Logline)** | [描述他们是谁以及他们的主要矛盾] |
 
-## Appearance
+---
 
-[Physical description sufficient for the art team to create concept art.
-Reference the art bible for style constraints.]
+## 2. 动机与冲突 (Motivations and Conflicts)
 
-- **Build**: [Body type, height relative to player]
-- **Distinguishing Features**: [What makes them visually recognizable at a distance]
-- **Color Palette**: [Key colors associated with this character]
-- **Costume/Armor**: [What they wear and why it makes sense for them]
+**主要目标 (Primary Goal)**: [他们在这个故事中最想要什么？]
 
-## Personality
+**内部冲突 (Internal Conflict)**: [阻碍他们获得目标的个人缺陷、恐惧或矛盾的想法]
 
-### Core Traits
+**外部冲突 (External Conflict)**: [阻止他们获得目标的物理或环境障碍]
 
-- [Trait 1 -- e.g., Loyal to a fault]
-- [Trait 2 -- e.g., Distrusts authority]
-- [Trait 3 -- e.g., Dark sense of humor]
+**核心弱点/缺陷 (Core Flaw)**: [通常导致他们做出错误选择的性格特征]
 
-### Voice Profile
+**救赎品质 (Redeeming Quality)**: [即使他们犯了错，是什么让他们具有同情心或引人注目？]
 
-- **Speech Pattern**: [Formal/casual, verbose/terse, accent/dialect notes]
-- **Vocabulary Level**: [Simple/educated/archaic/technical]
-- **Verbal Tics**: [Any recurring phrases or speech habits]
-- **Tone Reference**: [Reference character from another work, if helpful]
+---
 
-### Emotional Range
+## 3. 背景故事 (Backstory)
 
-| Emotion | Trigger | Expression | Example Line |
-|---------|---------|-----------|-------------|
+**起源 (Origin)**: [他们从哪里来？他们的童年或早期生活是怎样的？]
 
-## Motivation and Arc
+**关键事件 (Defining Moment)**: [改变了他们人生轨迹的单一事件]
 
-### Primary Motivation
+**到达当前状态的路径 (Path to Current State)**: [在游戏开始前，他们是如何到达现在的境地的？]
 
-[What does this character want more than anything? This drives every scene.]
+---
 
-### Character Arc
+## 4. 关系 (Relationships)
 
-| Phase | State | Turning Point |
-|-------|-------|---------------|
-| Introduction | [Who they are when the player meets them] | [What event starts their arc] |
-| Development | [How they change through the middle] | [Key moment of growth/change] |
-| Resolution | [Who they become by the end] | [Final transformative event] |
+| 角色 | 关系类型 | 动态 (Dynamics) |
+| --------- | ----------------- | -------- |
+| [角色 A] | [盟友/敌人/导师/等] | [他们如何互动，相互的感情] |
+| [角色 B] | [关系] | [动态] |
 
-### Internal Conflict
+---
 
-[What contradictory desires or beliefs create internal tension?]
+## 5. 语音和对话指南 (Voice and Dialogue Guide)
 
-## Relationships
+**语音原型 (Voice Archetype)**: [描述他们说话的方式。例如，"正式且生硬"，"充满俚语的街头智慧"，"简短而急躁"]
 
-| Character | Relationship | Dynamic | Player Can Affect? |
-|-----------|-------------|---------|-------------------|
+**词汇/术语 (Vocabulary/Jargon)**: [他们经常使用的特定词语，或者他们从不使用的词语]
 
-## Gameplay Function
+**肢体语言/习性 (Mannerisms/Tics)**: [说话时伴随的物理动作。例如，"说话时避免眼神接触"，"用手势强调"]
 
-### What This Character Provides to the Player
+**对话示例 (Dialogue Examples)**:
+- *问候 (Greeting)*: "..."
+- *愤怒/沮丧 (Angry/Frustrated)*: "..."
+- *特定于情境 (Situation-specific)*: "..."
 
-- [Services: shop, training, quests, etc.]
-- [Information: lore, hints, quest objectives]
-- [Mechanical interactions: buffs, unlocks, gates]
+---
 
-### Encounter Design Notes
+## 6. 游戏内表现 (In-Game Representation)
 
-[If this character is fought as an enemy or boss, include combat design notes
-or reference the relevant combat design document.]
+**视觉设计/外观 (Visual Design/Appearance)**:
+[描述服装，物理特征，轮廓，显著标志]
 
-## Dialogue Notes
+**游戏机制 (Gameplay Mechanics)** (如果是可玩角色或拥有相关系统):
+- [机制 1]
+- [机制 2]
 
-### Topics This Character Can Discuss
+**动画风格 (Animation Style)**:
+[他们移动的特征。例如，"沉重而刻意"，"快速而敏捷"]
 
-- [Topic 1 -- what they know and their perspective]
-- [Topic 2]
+**音频提示 (Audio Cues)**:
+[与角色相关的特定声音，脚步声，音乐主题]
 
-### Topics This Character Avoids or Lies About
+---
 
-- [Topic -- and why]
+## 7. 角色弧线 (Character Arc)
 
-### Dialogue State Dependencies
+*(随时间推移的情感和心理发展)*
 
-[What game states affect this character's dialogue?]
+**开场状态 (Starting State)**: [游戏开始时他们是谁]
 
-| Game State | Dialogue Change |
-|-----------|----------------|
+**煽动事件 (Inciting Incident)**: [迫使他们改变或行动的事件]
 
-## Lore Connections
+**低谷 (Lowest Point)**: [当一切似乎都失去了，他们的缺陷导致了重大失败的时刻]
 
-- [Connection to world history]
-- [Connection to factions]
-- [Connection to locations]
+**解决/成长 (Resolution/Growth)**: [他们如何克服（或未能克服）他们的缺陷]
 
-## Cross-References
+**结束状态 (Ending State)**: [游戏结束时他们是谁]
 
-- **Design Doc**: [Link to relevant gameplay design]
-- **Quest Doc**: [Link to quests involving this character]
-- **Art Reference**: [Link to concept art or art bible section]
-- **Audio Reference**: [Link to voice/theme direction]
+---
+
+## 8. 实施说明 (Implementation Notes)
+
+- **配音指导 (Voice Casting Direction)**: [对配音演员的指导，音色，口音，参考人物]
+- **传说一致性检查 (Lore Consistency Checks)**: [确保他们的背景故事与世界构建不冲突的注意事项]
+- **未决问题 (Open Questions)**: [角色设计中尚未解决的方面]

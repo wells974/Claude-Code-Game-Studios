@@ -1,409 +1,96 @@
-# Unreal Engine 5.7 — Networking Module Reference
+# 虚幻引擎 5.7 - 网络 (Networking)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 networking improvements
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统：客户端-服务器架构 (Client-Server Architecture)
 
-## Overview
+虚幻引擎使用权威服务器 (authoritative server) 模型。
+- **服务器 (Server):** 模拟世界，做出决策，并将状态复制(replicate)给客户端。
+- **客户端 (Client):** 向服务器发送输入，接收状态，并在本地进行预测。
 
-UE 5.7 networking:
-- **Client-Server Architecture**: Server-authoritative (RECOMMENDED)
-- **Replication**: Automatic state synchronization
-- **RPCs (Remote Procedure Calls)**: Call functions across network
-- **Relevancy**: Optimize bandwidth by only replicating relevant actors
+### 谁拥有什么？(Ownership)
+- **GameMode:** 仅存在于服务器上。包含核心游戏规则。
+- **GameState:** 存在于服务器和所有客户端上。包含全局状态（例如，剩余时间，团队得分）。
+- **PlayerController:** 存在于服务器和它所属的特定客户端上（其他客户端看不到它）。
+- **PlayerState:** 存在于服务器和所有客户端上。包含玩家特定的数据（例如，玩家名称，个人得分，Ping值）。
+- **Pawn/Character:** 存在于服务器和所有客户端上。
 
----
+## 现代工作流 (5.7)
 
-## Basic Multiplayer Setup
-
-### Enable Replication on Actor
-
-```cpp
-UCLASS()
-class AMyActor : public AActor {
-    GENERATED_BODY()
-
-public:
-    AMyActor() {
-        // ✅ Enable replication
-        bReplicates = true;
-        bAlwaysRelevant = true; // Always replicate to all clients
-    }
-};
-```
-
-### Network Role Checks
+### 1. 属性复制 (Property Replication)
+当状态在服务器上改变时，它会自动发送到客户端。
 
 ```cpp
-// Check role
-if (HasAuthority()) {
-    // Running on server
-}
+// 1. 在头文件中用 Replicated 标记属性
+UPROPERTY(ReplicatedUsing = OnRep_Health)
+float Health;
 
-if (GetLocalRole() == ROLE_AutonomousProxy) {
-    // This is the owning client (local player)
-}
-
-if (GetRemoteRole() == ROLE_SimulatedProxy) {
-    // This is a remote client (other players)
-}
-```
-
----
-
-## Replicated Variables
-
-### Basic Replication
-
-```cpp
-UPROPERTY(Replicated)
-int32 Health;
-
-UPROPERTY(Replicated)
-FVector Position;
-
-// ✅ Implement GetLifetimeReplicatedProps
-void AMyActor::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
-    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-
-    DOREPLIFETIME(AMyActor, Health);
-    DOREPLIFETIME(AMyActor, Position);
-}
-```
-
-### Conditional Replication
-
-```cpp
-// Only replicate to owner
-DOREPLIFETIME_CONDITION(AMyCharacter, Ammo, COND_OwnerOnly);
-
-// Skip owner (replicate to everyone else)
-DOREPLIFETIME_CONDITION(AMyCharacter, TeamID, COND_SkipOwner);
-
-// Only when changed
-DOREPLIFETIME_CONDITION(AMyCharacter, Score, COND_InitialOnly);
-```
-
-### RepNotify (Callback on Replication)
-
-```cpp
-UPROPERTY(ReplicatedUsing=OnRep_Health)
-int32 Health;
-
+// 2. 声明 RepNotify 函数 (当值到达客户端时调用)
 UFUNCTION()
-void OnRep_Health() {
-    // Called on clients when Health changes
-    UpdateHealthUI();
-}
+void OnRep_Health(float OldHealth); // 可选：传入旧值以比较变化
 
-// Implement GetLifetimeReplicatedProps (same as above)
-```
+// 3. 在 CPP 文件中包含 Net/UnrealNetwork.h
+#include "Net/UnrealNetwork.h"
 
----
-
-## RPCs (Remote Procedure Calls)
-
-### Server RPC (Client → Server)
-
-```cpp
-// Client calls, server executes
-UFUNCTION(Server, Reliable)
-void Server_TakeDamage(int32 Damage);
-
-void AMyCharacter::Server_TakeDamage_Implementation(int32 Damage) {
-    // Runs on server only
-    Health -= Damage;
-
-    if (Health <= 0) {
-        Server_Die();
-    }
-}
-
-bool AMyCharacter::Server_TakeDamage_Validate(int32 Damage) {
-    // Validate input (anti-cheat)
-    return Damage >= 0 && Damage <= 100;
+// 4. 实现 GetLifetimeReplicatedProps
+void AMyCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    
+    // 基本复制
+    DOREPLIFETIME(AMyCharacter, Health);
+    
+    // 现代最佳实践：条件复制 (节省带宽)
+    // 仅复制给拥有此 Pawn 的客户端
+    DOREPLIFETIME_CONDITION(AMyCharacter, Inventory, COND_OwnerOnly);
 }
 ```
 
-### Client RPC (Server → Client)
+### 2. 远程过程调用 (Remote Procedure Calls - RPCs)
+在网络中调用函数。
 
 ```cpp
-// Server calls, client executes
+// 在头文件中：
+
+// 客户端请求服务器做某事 (Client -> Server)
+UFUNCTION(Server, Reliable, WithValidation)
+void Server_EquipWeapon(int32 WeaponId);
+
+// 服务器告诉特定客户端做某事 (Server -> Owning Client)
 UFUNCTION(Client, Reliable)
-void Client_ShowDeathScreen();
+void Client_ShowDamageIndicator(float Amount, FVector Location);
 
-void AMyCharacter::Client_ShowDeathScreen_Implementation() {
-    // Runs on client only
-    ShowDeathUI();
+// 服务器告诉所有人做某事 (Server -> All Clients)
+// (用于不应基于属性绑定的瞬时事件，如爆炸)
+UFUNCTION(NetMulticast, Unreliable)
+void Multicast_PlayExplosionEffect(FVector Location);
+```
+
+```cpp
+// 在 CPP 文件中，实现添加了 _Implementation 后缀的方法：
+void AMyCharacter::Server_EquipWeapon_Implementation(int32 WeaponId)
+{
+    // 这个代码只在服务器上运行
+    EquipWeapon(WeaponId);
+}
+
+// 可选的验证 (防止作弊)：
+bool AMyCharacter::Server_EquipWeapon_Validate(int32 WeaponId)
+{
+    return WeaponId >= 0 && WeaponId < MaxWeapons;
 }
 ```
 
-### Multicast RPC (Server → All Clients)
-
-```cpp
-// Server calls, all clients execute
-UFUNCTION(NetMulticast, Reliable)
-void Multicast_PlayExplosion(FVector Location);
-
-void AMyActor::Multicast_PlayExplosion_Implementation(FVector Location) {
-    // Runs on server and all clients
-    UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), ExplosionEffect, Location);
-}
-```
-
-### RPC Reliability
-
-```cpp
-// Reliable: Guaranteed delivery (important events)
-UFUNCTION(Server, Reliable)
-void Server_FireWeapon();
-
-// Unreliable: Best-effort delivery (frequent updates, position sync)
-UFUNCTION(Server, Unreliable)
-void Server_UpdateAim(FRotator AimRotation);
-```
-
----
-
-## Server-Authoritative Pattern (RECOMMENDED)
-
-### Movement Example
-
-```cpp
-class AMyCharacter : public ACharacter {
-    UPROPERTY(Replicated)
-    FVector ServerPosition;
-
-    void Tick(float DeltaTime) override {
-        Super::Tick(DeltaTime);
-
-        if (GetLocalRole() == ROLE_AutonomousProxy) {
-            // Client: Send input to server
-            FVector Input = GetMovementInput();
-            Server_Move(Input);
-
-            // Client-side prediction (move locally)
-            AddMovementInput(Input);
-        }
-
-        if (HasAuthority()) {
-            // Server: Authoritative position
-            ServerPosition = GetActorLocation();
-        } else {
-            // Client: Interpolate toward server position
-            FVector NewPos = FMath::VInterpTo(GetActorLocation(), ServerPosition, DeltaTime, 5.0f);
-            SetActorLocation(NewPos);
-        }
-    }
-
-    UFUNCTION(Server, Unreliable)
-    void Server_Move(FVector Input);
-
-    void Server_Move_Implementation(FVector Input) {
-        // Server validates and applies movement
-        AddMovementInput(Input);
-    }
-};
-```
-
----
-
-## Network Relevancy (Bandwidth Optimization)
-
-### Custom Relevancy
-
-```cpp
-bool AMyActor::IsNetRelevantFor(const AActor* RealViewer, const AActor* ViewTarget, const FVector& SrcLocation) const {
-    // Only replicate if within range
-    float Distance = FVector::Dist(SrcLocation, GetActorLocation());
-    return Distance < 5000.0f;
-}
-```
-
-### Always Relevant Actors
-
-```cpp
-AMyActor() {
-    bAlwaysRelevant = true; // Replicate to all clients (e.g., GameState, PlayerController)
-    bOnlyRelevantToOwner = true; // Only replicate to owner (e.g., PlayerController)
-}
-```
-
----
-
-## Ownership
-
-### Set Owner
-
-```cpp
-// Assign owner (important for RPCs and relevancy)
-MyActor->SetOwner(OwningPlayerController);
-```
-
-### Check Owner
-
-```cpp
-if (GetOwner() == PlayerController) {
-    // This actor is owned by this player
-}
-```
-
----
-
-## Game Mode & Game State
-
-### Game Mode (Server Only)
-
-```cpp
-UCLASS()
-class AMyGameMode : public AGameMode {
-    GENERATED_BODY()
-
-public:
-    // Game mode only exists on server
-    // Use for server-side logic (spawning, scoring, rules)
-};
-```
-
-### Game State (Replicated to All Clients)
-
-```cpp
-UCLASS()
-class AMyGameState : public AGameState {
-    GENERATED_BODY()
-
-public:
-    // ✅ Replicate game state to all clients
-    UPROPERTY(Replicated)
-    int32 RedTeamScore;
-
-    UPROPERTY(Replicated)
-    int32 BlueTeamScore;
-
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override {
-        Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-        DOREPLIFETIME(AMyGameState, RedTeamScore);
-        DOREPLIFETIME(AMyGameState, BlueTeamScore);
-    }
-};
-```
-
----
-
-## Player Controller & Player State
-
-### Player Controller (One per Player)
-
-```cpp
-UCLASS()
-class AMyPlayerController : public APlayerController {
-    GENERATED_BODY()
-
-public:
-    // Exists on server and owning client
-    // Use for player-specific logic, input handling
-};
-```
-
-### Player State (Replicated Player Info)
-
-```cpp
-UCLASS()
-class AMyPlayerState : public APlayerState {
-    GENERATED_BODY()
-
-public:
-    UPROPERTY(Replicated)
-    int32 Kills;
-
-    UPROPERTY(Replicated)
-    int32 Deaths;
-
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override {
-        Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-        DOREPLIFETIME(AMyPlayerState, Kills);
-        DOREPLIFETIME(AMyPlayerState, Deaths);
-    }
-};
-```
-
----
-
-## Sessions & Matchmaking
-
-### Create Session
-
-```cpp
-#include "OnlineSubsystem.h"
-#include "OnlineSessionSettings.h"
-
-void CreateSession() {
-    IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
-    IOnlineSessionPtr Sessions = OnlineSub->GetSessionInterface();
-
-    TSharedPtr<FOnlineSessionSettings> SessionSettings = MakeShareable(new FOnlineSessionSettings());
-    SessionSettings->bIsLANMatch = false;
-    SessionSettings->NumPublicConnections = 4;
-    SessionSettings->bShouldAdvertise = true;
-
-    Sessions->CreateSession(0, FName("MySession"), *SessionSettings);
-}
-```
-
-### Find Sessions
-
-```cpp
-void FindSessions() {
-    IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
-    IOnlineSessionPtr Sessions = OnlineSub->GetSessionInterface();
-
-    TSharedRef<FOnlineSessionSearch> SearchSettings = MakeShareable(new FOnlineSessionSearch());
-    SearchSettings->bIsLanQuery = false;
-    SearchSettings->MaxSearchResults = 20;
-
-    Sessions->FindSessions(0, SearchSettings);
-}
-```
-
----
-
-## Performance Tips
-
-### Reduce Bandwidth
-
-```cpp
-// Use unreliable RPCs for frequent updates
-UFUNCTION(Server, Unreliable)
-void Server_UpdatePosition(FVector Pos);
-
-// Conditional replication (only replicate to relevant clients)
-DOREPLIFETIME_CONDITION(AMyActor, Health, COND_OwnerOnly);
-
-// Limit replication frequency
-SetReplicationFrequency(10.0f); // Update 10 times per second (default 100)
-```
-
----
-
-## Debugging
-
-### Network Debugging
-
-```cpp
-// Console commands:
-// stat net - Show network stats
-// stat netplayerupdate - Show player update stats
-// NetEmulation PktLoss=10 - Simulate 10% packet loss
-// NetEmulation PktLag=100 - Simulate 100ms latency
-
-// Draw debug for replication:
-UE_LOG(LogNet, Warning, TEXT("Replicating Health: %d"), Health);
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/networking-and-multiplayer-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/actor-replication-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/rpcs-in-unreal-engine/
+### 3. Iris 网络系统 (Iris Network System - UE 5.1+)
+Iris 是虚幻引擎新的、更快的复制系统。
+- 在 5.7 中它越来越成熟，但传统的复制方式仍然受支持且被广泛使用。
+- *如果需要支持海量玩家（例如大逃杀游戏），请考虑启用 Iris。*
+
+## 最佳实践
+
+- **永远不要信任客户端:** 客户端可以被黑客入侵。仅从客户端发送**意图**（“我想开火”），而不是**结果**（“我造成了 50 点伤害”）。
+- **优先使用属性复制而不是 RPC:** 属性处理了后期加入(late-joiners)和数据包丢失(packet loss)的问题。如果你用 RPC 触发“开门”事件，10 秒后加入的玩家会看到门是关着的。如果门是复制的属性 `bIsOpen`，引擎会自动同步它。
+- **使用可靠/不可靠(Reliable/Unreliable):** 
+  - `Reliable`: 必须送达（例如，物品栏变化）。带宽开销大。
+  - `Unreliable`: 丢了也没关系（例如，视觉特效触发器，频繁的位置更新）。
+- **客户端预测 (Client-Side Prediction):** 不要等待服务器确认才播放动画或音效。在本地播放（预测），如果服务器不同意则进行纠正。

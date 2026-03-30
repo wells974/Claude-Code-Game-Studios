@@ -1,91 +1,73 @@
 ---
 name: milestone-review
-description: "Generates a comprehensive milestone progress review including feature completeness, quality metrics, risk assessment, and go/no-go recommendation. Use at milestone checkpoints or when evaluating readiness for a milestone deadline."
-argument-hint: "[milestone-name|current]"
+description: "通过分析已完成的工作、测试结果和未决问题，审查当前里程碑的状态。生成一份状态报告，强调风险和下一步行动。"
+argument-hint: "[milestone-name]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write
+allowed-tools: Read, Glob, Grep, Bash
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the milestone definition** from `production/milestones/`.
+1. **识别里程碑**。如果未提供，则尝试通过读取 `production/milestones/` 来推断当前的活动里程碑。
 
-2. **Read all sprint reports** for sprints within this milestone from
-   `production/sprints/`.
+2. **收集里程碑定义**。读取 `production/milestones/[milestone-name].md` 以了解目标、成功标准和预期的可交付成果。
 
-3. **Scan the codebase** for TODO, FIXME, HACK markers that indicate
-   incomplete work.
+3. **评估进度**：
+   - 扫描 `production/sprints/` 中映射到此里程碑的冲刺报告。
+   - 检查 `design/gdd/systems-index.md` 以了解系统状态更新。
+   - 扫描代码库中反映已完成功能的新文件/模块。
 
-4. **Check the risk register** at `production/risk-register/`.
+4. **评估质量和稳定性**：
+   - 如果可用，请查阅 `tests/` 以了解通过/失败状态。
+   - 读取任何最近的错误报告或问题跟踪器数据。
+   - 读取任何最近的 `/playtest-report` 或 `/perf-profile` 结果。
 
-5. **Generate the milestone review**:
+5. **识别风险和偏差**：
+   - 哪些功能被推迟或被砍掉？
+   - 是否有任何“已完成”的功能未能满足质量或性能标准？
+   - 预计完成日期是否滑坡？
+
+6. **生成里程碑审查报告**：
 
 ```markdown
-# Milestone Review: [Milestone Name]
+# 里程碑审查: [里程碑名称]
 
-## Overview
-- **Target Date**: [Date]
-- **Current Date**: [Today]
-- **Days Remaining**: [N]
-- **Sprints Completed**: [X/Y]
+**审查日期**: [日期]
+**目标日期**: [日期]
+**状态**: [按计划进行 (ON TRACK) / 有风险 (AT RISK) / 延迟 (DELAYED) / 已完成 (COMPLETED)]
 
-## Feature Completeness
+## 执行摘要
+[用 2-3 句话总结里程碑的状态，是否实现了主要目标，以及主要关注点是什么。]
 
-### Fully Complete
-| Feature | Acceptance Criteria | Test Status |
-|---------|-------------------|-------------|
+## 目标进度
 
-### Partially Complete
-| Feature | % Done | Remaining Work | Risk to Milestone |
-|---------|--------|---------------|------------------|
+| 目标 | 状态 | 备注 |
+|-----------|--------|-------|
+| [里程碑目标 1] | [已完成/进行中/未开始] | [简短上下文] |
+| [里程碑目标 2] | [状态] | [简短上下文] |
 
-### Not Started
-| Feature | Priority | Can Cut? | Impact of Cutting |
-|---------|----------|----------|------------------|
+## 交付成果状态
 
-## Quality Metrics
-- **Open S1 Bugs**: [N] -- [List]
-- **Open S2 Bugs**: [N]
-- **Open S3 Bugs**: [N]
-- **Test Coverage**: [X%]
-- **Performance**: [Within budget? Details]
+### 已完成 (Completed)
+- [已完全实现、测试并符合质量标准的功能/资产。]
 
-## Code Health
-- **TODO count**: [N across codebase]
-- **FIXME count**: [N]
-- **HACK count**: [N]
-- **Technical debt items**: [List critical ones]
+### 进行中/未完成 (In Progress / Incomplete)
+- [正在进行或尚未开始的项目。注意剩余工作量估算。]
 
-## Risk Assessment
-| Risk | Status | Impact if Realized | Mitigation Status |
-|------|--------|-------------------|------------------|
+### 被砍掉/推迟 (Cut / Pushed)
+- [原本计划在此里程碑完成但已被移出范围的项目。解释原因。]
 
-## Velocity Analysis
-- **Planned vs Completed** (across all sprints): [X/Y tasks = Z%]
-- **Trend**: [Improving / Stable / Declining]
-- **Adjusted estimate for remaining work**: [Days needed at current velocity]
+## 质量和稳定性评估
+- **错误/问题**: [已知问题的严重程度和数量。]
+- **性能**: [与技术偏好中定义的目标相比的当前性能。]
+- **游戏测试反馈**: [任何游戏测试结果的简短摘要。]
 
-## Scope Recommendations
-### Protect (Must ship with milestone)
-- [Feature and why]
+## 主要风险和阻碍项
+1. **[风险 1]**: [描述] -> **缓解措施**: [提议的操作]
+2. **[风险 2]**: [描述] -> **缓解措施**: [提议的操作]
 
-### At Risk (May need to cut or simplify)
-- [Feature and risk]
-
-### Cut Candidates (Can defer without compromising milestone)
-- [Feature and impact of cutting]
-
-## Go/No-Go Assessment
-
-**Recommendation**: [GO / CONDITIONAL GO / NO-GO]
-
-**Conditions** (if conditional):
-- [Condition 1 that must be met]
-- [Condition 2 that must be met]
-
-**Rationale**: [Explanation of the recommendation]
-
-## Action Items
-| # | Action | Owner | Deadline |
-|---|--------|-------|----------|
+## 下一步和建议
+- [为确保里程碑成功（如果仍在进行中）或准备下一个里程碑（如果已完成）而采取的优先操作列表。]
 ```
+
+7. **输出报告**，并提供将其保存到 `production/milestones/reviews/` 的选项。如果里程碑被认为已完成，请建议运行 `/gate-check`。

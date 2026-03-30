@@ -1,78 +1,75 @@
-# Hook: post-sprint-retrospective
+# 钩子: post-sprint-retrospective (冲刺后回顾)
 
-## Trigger
+## 触发器 (Trigger)
 
-Manual trigger at the end of each sprint (typically invoked by the producer
-agent or the human developer).
+在每个冲刺结束时手动触发（通常由 `producer` (制作人) 智能体或人类开发者调用）。
 
-## Purpose
+## 目的 (Purpose)
 
-Automatically generates a retrospective starting point by analyzing the sprint
-data: what was planned vs completed, velocity changes, bug trends, and common
-blockers. This is not a git hook but a workflow hook invoked through the
-`producer` agent.
+通过分析冲刺数据（计划完成的与实际完成的对比、速度变化、错误趋势和常见的阻碍项），自动生成回顾会议的起点。这不是一个 git 钩子，而是一个通过 `producer` 智能体调用的工作流钩子。
 
-## Implementation
+## 实现 (Implementation)
 
-This is a workflow hook, not a git hook. It is invoked by running:
+这是一个工作流钩子，而不是 git 钩子。它的调用方式为：
 
 ```
 @producer Generate sprint retrospective for Sprint [N]
+(@producer 为冲刺 [N] 生成冲刺回顾)
 ```
 
-The producer agent should:
+`producer` 智能体应该：
 
-1. **Read the sprint plan** from `production/sprints/sprint-[N].md`
-2. **Calculate metrics**:
-   - Tasks planned vs completed
-   - Story points planned vs completed (if used)
-   - Carryover items from previous sprint
-   - New tasks added mid-sprint
-   - Average task completion time
-3. **Analyze patterns**:
-   - Most common blockers
-   - Which agent/area had the most incomplete work
-   - Which estimates were most inaccurate
-4. **Generate the retrospective**:
+1. **读取冲刺计划** 从 `production/sprints/sprint-[N].md` 获取
+2. **计算指标**：
+   - 计划任务数 vs 完成任务数
+   - 计划故事点数 vs 完成故事点数（如果使用了）
+   - 上一个冲刺的遗留工作项
+   - 冲刺中途添加的新任务
+   - 平均任务完成时间
+3. **分析模式**：
+   - 最常见的阻碍项
+   - 哪个智能体/领域有最多未完成的工作
+   - 哪些估算最不准确
+4. **生成回顾报告**：
 
 ```markdown
-# Sprint [N] Retrospective
+# 冲刺 [N] 回顾
 
-## Metrics
-| Metric | Value |
+## 指标 (Metrics)
+| 指标 | 值 |
 |--------|-------|
-| Tasks Planned | [N] |
-| Tasks Completed | [N] |
-| Completion Rate | [X%] |
-| Carryover from Previous | [N] |
-| New Tasks Added | [N] |
-| Bugs Found | [N] |
-| Bugs Fixed | [N] |
+| 计划任务数 | [N] |
+| 完成任务数 | [N] |
+| 完成率 | [X%] |
+| 上期遗留 | [N] |
+| 新增任务 | [N] |
+| 发现的 Bug | [N] |
+| 修复的 Bug | [N] |
 
-## Velocity Trend
-[Sprint N-2]: [X] | [Sprint N-1]: [Y] | [Sprint N]: [Z]
-Trend: [Improving / Stable / Declining]
+## 速度趋势 (Velocity Trend)
+[冲刺 N-2]: [X] | [冲刺 N-1]: [Y] | [冲刺 N]: [Z]
+趋势: [改善中 (Improving) / 稳定 (Stable) / 下降中 (Declining)]
 
-## What Went Well
-- [Automatically detected: tasks completed ahead of estimate]
-- [Facilitator adds team observations]
+## 做得好的地方 (What Went Well)
+- [自动检测：比预估提前完成的任务]
+- [主持人添加团队观察结果]
 
-## What Went Poorly
-- [Automatically detected: tasks that were carried over or cut]
-- [Automatically detected: areas with significant estimate overruns]
-- [Facilitator adds team observations]
+## 做得不好的地方 (What Went Poorly)
+- [自动检测：被遗留或被砍掉的任务]
+- [自动检测：估算严重超出的领域]
+- [主持人添加团队观察结果]
 
-## Blockers
-| Blocker | Frequency | Resolution Time | Prevention |
+## 阻碍项 (Blockers)
+| 阻碍项 | 频率 | 解决时间 | 预防措施 |
 |---------|-----------|----------------|-----------|
 
-## Action Items for Next Sprint
-| # | Action | Owner | Priority |
+## 下个冲刺的行动项 (Action Items for Next Sprint)
+| # | 行动 | 负责人 | 优先级 |
 |---|--------|-------|----------|
 
-## Estimation Accuracy
-| Area | Avg Planned | Avg Actual | Accuracy |
+## 估算准确性 (Estimation Accuracy)
+| 领域 | 平均计划 | 平均实际 | 准确性 |
 |------|------------|-----------|----------|
 ```
 
-5. **Save** to `production/sprints/sprint-[N]-retro.md`
+5. **保存** 到 `production/sprints/sprint-[N]-retro.md`

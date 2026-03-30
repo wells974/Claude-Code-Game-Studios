@@ -1,289 +1,55 @@
-# Unreal Engine 5.7 — Audio Module Reference
+# 虚幻引擎 5.7 - 音频 (Audio)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 MetaSounds production-ready
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统
 
-## Overview
+1. **MetaSounds**
+   - **UE5 的标准音频系统**。
+   - 基于节点的程序化音频（类似于材质编辑器，但用于声音）。
+   - 取代了 Sound Cues 用于大多数复杂的音频逻辑。
+   - 极其强大的合成、动态参数和精确到采样的时序(sample-accurate timing)功能。
 
-UE 5.7 audio systems:
-- **MetaSounds**: Node-based procedural audio (RECOMMENDED, production-ready)
-- **Sound Cues**: Legacy node-based audio (use for simple cases)
-- **Audio Component**: Play sounds on actors
+2. **Sound Waves (声音波形文件)**
+   - 基础音频资产 (.wav)。
+   - 可以被 MetaSounds 或旧版 Sound Cues 引用。
 
----
+3. **Audio Components (音频组件)**
+   - 附加到 Actor 上，用于在 3D 空间中播放声音。
+   - 可以在运行时设置 MetaSound 参数。
 
-## Basic Audio Playback
+## 现代工作流 (5.7)
 
-### Play Sound at Location
+### 1. 从 Sound Cues 迁移
+- **不要**在新逻辑中使用 Sound Cues。
+- **请使用** MetaSound Sources (用于单个声音) 或 MetaSound Patches (用于可重用的逻辑)。
 
-```cpp
-#include "Kismet/GameplayStatics.h"
-
-// ✅ Play 2D sound (no spatialization)
-UGameplayStatics::PlaySound2D(GetWorld(), ExplosionSound);
-
-// ✅ Play sound at location (3D spatial audio)
-UGameplayStatics::PlaySoundAtLocation(GetWorld(), ExplosionSound, GetActorLocation());
-
-// ✅ With volume and pitch
-UGameplayStatics::PlaySoundAtLocation(GetWorld(), ExplosionSound, GetActorLocation(), 0.7f, 1.2f);
-```
-
----
-
-## Audio Component
-
-### Audio Component (Persistent Sound)
+### 2. 与 MetaSounds 交互 (C++)
+你可以将参数传递给正在播放的 MetaSound：
 
 ```cpp
-// Create audio component
-UAudioComponent* AudioComp = CreateDefaultSubobject<UAudioComponent>(TEXT("Audio"));
-AudioComp->SetupAttachment(RootComponent);
-AudioComp->SetSound(LoopingAmbience);
+// 播放 MetaSound
+UAudioComponent* AudioComp = UGameplayStatics::SpawnSoundAtLocation(this, MyMetaSound, GetActorLocation());
 
-// Play/Stop
-AudioComp->Play();
-AudioComp->Stop();
-
-// Fade in/out
-AudioComp->FadeIn(2.0f); // 2 seconds
-AudioComp->FadeOut(1.5f, 0.0f); // 1.5s to volume 0
-
-// Adjust volume/pitch
-AudioComp->SetVolumeMultiplier(0.5f);
-AudioComp->SetPitchMultiplier(1.2f);
-```
-
----
-
-## 3D Spatial Audio
-
-### Attenuation Settings
-
-```cpp
-// Create Sound Attenuation asset:
-// Content Browser > Sounds > Sound Attenuation
-
-// Configure:
-// - Attenuation Shape: Sphere, Capsule, Box, Cone
-// - Falloff Distance: Distance where sound becomes inaudible
-// - Attenuation Function: Linear, Logarithmic, Inverse, etc.
-
-// Assign in C++:
-AudioComp->AttenuationSettings = AttenuationAsset;
-```
-
-### Attenuation Override in Code
-
-```cpp
-FSoundAttenuationSettings AttenuationOverride;
-AttenuationOverride.AttenuationShape = EAttenuationShape::Sphere;
-AttenuationOverride.FalloffDistance = 1000.0f;
-AttenuationOverride.AttenuationShapeExtents = FVector(1000.0f);
-
-AudioComp->AttenuationOverrides = AttenuationOverride;
-AudioComp->bOverrideAttenuation = true;
-```
-
----
-
-## MetaSounds (Procedural Audio)
-
-### Create MetaSound Source
-
-1. Content Browser > Sounds > MetaSound Source
-2. Open MetaSound editor
-3. Build node graph:
-   - **Inputs**: Triggers, parameters
-   - **Generators**: Oscillators, noise, samples
-   - **Modulators**: Envelopes, LFOs
-   - **Effects**: Filters, reverb, delay
-   - **Output**: Audio output
-
-### Play MetaSound
-
-```cpp
-// Play MetaSound like any sound
-UGameplayStatics::PlaySound2D(GetWorld(), MetaSoundSource);
-
-// Or with Audio Component
-AudioComp->SetSound(MetaSoundSource);
-AudioComp->Play();
-```
-
-### Set MetaSound Parameters
-
-```cpp
-// Define parameter in MetaSound (Input node with exposed parameter)
-// Set parameter in C++:
-AudioComp->SetFloatParameter(FName("Volume"), 0.8f);
-AudioComp->SetIntParameter(FName("OctaveShift"), 2);
-AudioComp->SetBoolParameter(FName("EnableReverb"), true);
-```
-
----
-
-## Sound Cues (Legacy)
-
-### Create Sound Cue
-
-1. Content Browser > Sounds > Sound Cue
-2. Open Sound Cue editor
-3. Add nodes: Random, Modulator, Mixer, etc.
-
-### Use Sound Cue
-
-```cpp
-// Play like any sound
-UGameplayStatics::PlaySound2D(GetWorld(), SoundCue);
-```
-
----
-
-## Sound Classes & Sound Mixes
-
-### Sound Class (Volume Groups)
-
-```cpp
-// Create Sound Class: Content Browser > Sounds > Sound Class
-// Hierarchy: Master > Music, SFX, Dialogue
-
-// Assign to sound asset:
-// Sound Wave > Sound Class = SFX
-
-// Set volume in C++:
-UAudioSettings* AudioSettings = GetMutableDefault<UAudioSettings>();
-// Configure via Sound Class hierarchy
-```
-
-### Sound Mix (Dynamic Mixing)
-
-```cpp
-// Create Sound Mix asset
-// Define adjustments: Lower music during dialogue, etc.
-
-// Push sound mix
-UGameplayStatics::PushSoundMixModifier(GetWorld(), DuckedMusicMix);
-
-// Pop sound mix
-UGameplayStatics::PopSoundMixModifier(GetWorld(), DuckedMusicMix);
-```
-
----
-
-## Audio Occlusion & Reverb
-
-### Audio Occlusion (Walls Block Sound)
-
-```cpp
-// Enable in Audio Component:
-AudioComp->bEnableOcclusion = true;
-
-// Requires geometry with collision
-```
-
-### Reverb Volumes
-
-```cpp
-// Add Audio Volume to level (Volumes > Audio Volume)
-// Configure reverb settings in Details panel
-// Audio component automatically picks up reverb when inside volume
-```
-
----
-
-## Common Patterns
-
-### Footstep Sounds (Random Variation)
-
-```cpp
-// Use Sound Cue with Random node, or:
-UPROPERTY(EditAnywhere, Category = "Audio")
-TArray<TObjectPtr<USoundBase>> FootstepSounds;
-
-void PlayFootstep() {
-    int32 Index = FMath::RandRange(0, FootstepSounds.Num() - 1);
-    UGameplayStatics::PlaySoundAtLocation(GetWorld(), FootstepSounds[Index], GetActorLocation());
+// 设置参数（必须与 MetaSound 图表中的输入名称匹配）
+if (AudioComp)
+{
+    AudioComp->SetFloatParameter(FName("Intensity"), 0.8f);
+    AudioComp->SetBoolParameter(FName("IsIndoors"), true);
 }
 ```
 
-### Music Crossfade
+### 3. 音频调制 (Audio Modulation)
+- 用于混音 (mixing) 和总线 (buses)。
+- 取代了旧的 Sound Classes 和 Sound Mixes。
+- 创建 **Modulation Control Buses** 来全局控制参数（例如，主音量、环境音音量）。
 
-```cpp
-UAudioComponent* MusicA;
-UAudioComponent* MusicB;
+### 4. 空间化 (Spatialization)
+- 使用 **Attenuation Settings (衰减设置)** 资源来定义声音如何随距离衰减。
+- UE5 支持原生的双耳(binaural)空间化和第三方插件 (例如，Google Resonance, Steam Audio)。
 
-void CrossfadeMusic(float Duration) {
-    MusicA->FadeOut(Duration, 0.0f);
-    MusicB->FadeIn(Duration);
-}
-```
+## 最佳实践
 
-### Check if Sound is Playing
-
-```cpp
-if (AudioComp->IsPlaying()) {
-    // Sound is playing
-}
-```
-
----
-
-## Audio Concurrency
-
-### Limit Concurrent Sounds
-
-```cpp
-// Create Sound Concurrency asset:
-// Content Browser > Sounds > Sound Concurrency
-
-// Configure:
-// - Max Count: Maximum instances of this sound
-// - Resolution Rule: Stop Oldest, Stop Quietest, etc.
-
-// Assign to sound:
-// Sound Wave > Concurrency Settings
-```
-
----
-
-## Performance Tips
-
-### Audio Optimization
-
-```cpp
-// Compression settings (Sound Wave asset):
-// - Compression Quality: 40 (balance quality/size)
-// - Streaming: Enable for large files (music)
-
-// Reduce audio mixing cost:
-// - Limit concurrent sounds via Sound Concurrency
-// - Use simple attenuation shapes
-
-// Disable audio for distant actors:
-if (Distance > MaxAudibleDistance) {
-    AudioComp->Stop();
-}
-```
-
----
-
-## Debugging
-
-### Audio Debug Commands
-
-```cpp
-// Console commands:
-// au.Debug.Sounds 1 - Show active sounds
-// au.3dVisualize.Enabled 1 - Visualize 3D audio
-// stat soundwaves - Show sound statistics
-// stat soundmixes - Show active sound mixes
-```
-
----
-
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/audio-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/metasounds-in-unreal-engine/
+- **合并声音:** 避免播放太多重叠的独立声音。
+- **并发(Concurrency)设置:** 使用 Concurrency 资源来限制可以同时播放的相同声音的数量（防止音频出现毛刺/爆音）。
+- **缓存:** 谨慎使用音频内存；对于不常用的长音频使用流式传输(streaming)。

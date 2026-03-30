@@ -1,127 +1,125 @@
-# ADR-[NNNN]: [Title]
+# ADR-[NNNN]: [标题]
 
-## Status
+## 状态 (Status)
 
-[Proposed | Accepted | Deprecated | Superseded by ADR-XXXX]
+[提议 (Proposed) | 已接受 (Accepted) | 已弃用 (Deprecated) | 被 ADR-XXXX 取代 (Superseded by ADR-XXXX)]
 
-## Date
+## 日期 (Date)
 
 [YYYY-MM-DD]
 
-## Decision Makers
+## 决策者 (Decision Makers)
 
-[Who was involved in this decision]
+[参与此决策的人员]
 
-## Context
+## 背景 (Context)
 
-### Problem Statement
+### 问题陈述 (Problem Statement)
 
-[What problem are we solving? Why must this decision be made now? What is the
-cost of not deciding?]
+[我们正在解决什么问题？为什么现在必须做出这个决定？不做出决定的代价是什么？]
 
-### Current State
+### 当前状态 (Current State)
 
-[How does the system work today? What is wrong with the current approach?]
+[今天系统是如何运作的？当前的方法有什么问题？]
 
-### Constraints
+### 约束条件 (Constraints)
 
-- [Technical constraints -- engine limitations, platform requirements]
-- [Timeline constraints -- deadline pressures, dependencies]
-- [Resource constraints -- team size, expertise available]
-- [Compatibility requirements -- must work with existing systems]
+- [技术约束 -- 引擎限制、平台要求]
+- [时间线约束 -- 截止日期压力、依赖关系]
+- [资源约束 -- 团队规模、可用的专业知识]
+- [兼容性要求 -- 必须与现有系统协同工作]
 
-### Requirements
+### 需求 (Requirements)
 
-- [Functional requirement 1]
-- [Functional requirement 2]
-- [Performance requirement -- specific, measurable]
-- [Scalability requirement]
+- [功能需求 1]
+- [功能需求 2]
+- [性能需求 -- 具体的、可衡量的]
+- [可扩展性需求]
 
-## Decision
+## 决策 (Decision)
 
-[The specific technical decision, described in enough detail for someone to
-implement it without further clarification.]
+[具体的架构决策，描述应足够详细，以便他人无需进一步澄清即可实现。]
 
-### Architecture
+### 架构 (Architecture)
 
 ```
-[ASCII diagram showing the system architecture this decision creates.
-Show components, data flow direction, and key interfaces.]
+[显示此决策创建的系统架构的 ASCII 图。
+显示组件、数据流向和关键接口。]
 ```
 
-### Key Interfaces
+### 关键接口 (Key Interfaces)
 
 ```
-[Pseudocode or language-specific interface definitions that this decision
-creates. These become the contracts that implementers must respect.]
+[此决策创建的伪代码或特定语言的接口定义。
+这些将成为实现者必须遵守的契约。]
 ```
 
-### Implementation Guidelines
+### 实现指南 (Implementation Guidelines)
 
-[Specific guidance for the programmer implementing this decision.]
+[给实现此决策的程序员的具体指导。]
 
-## Alternatives Considered
+## 考虑的替代方案 (Alternatives Considered)
 
-### Alternative 1: [Name]
+### 替代方案 1: [名称]
 
-- **Description**: [How this approach would work]
-- **Pros**: [What is good about this approach]
-- **Cons**: [What is bad about this approach]
-- **Estimated Effort**: [Relative effort compared to chosen approach]
-- **Rejection Reason**: [Why this was not chosen]
+- **描述 (Description)**: [这种方法将如何运作]
+- **优点 (Pros)**: [这种方法的优点]
+- **缺点 (Cons)**: [这种方法的缺点]
+- **预估工作量 (Estimated Effort)**: [与所选方法相比的相对工作量]
+- **拒绝原因 (Rejection Reason)**: [为什么没有选择这个]
 
-### Alternative 2: [Name]
+### 替代方案 2: [名称]
 
-[Same structure as above]
+[与上述结构相同]
 
-## Consequences
+## 后果 (Consequences)
 
-### Positive
+### 积极影响 (Positive)
 
-- [Good outcomes of this decision]
+- [此决策的良好结果]
 
-### Negative
+### 消极影响 (Negative)
 
-- [Trade-offs and costs we are accepting]
+- [我们接受的权衡和代价]
 
-### Neutral
+### 中性影响 (Neutral)
 
-- [Changes that are neither good nor bad, just different]
+- [既不好也不坏的变化，仅仅是不同而已]
 
-## Risks
+## 风险 (Risks)
 
-| Risk | Probability | Impact | Mitigation |
+| 风险 (Risk) | 可能性 (Probability) | 影响 (Impact) | 缓解措施 (Mitigation) |
 |------|------------|--------|-----------|
 
-## Performance Implications
+## 性能影响 (Performance Implications)
 
-| Metric | Before | Expected After | Budget |
+| 指标 (Metric) | 之前 (Before) | 预期之后 (Expected After) | 预算 (Budget) |
 |--------|--------|---------------|--------|
-| CPU (frame time) | [X]ms | [Y]ms | [Z]ms |
-| Memory | [X]MB | [Y]MB | [Z]MB |
-| Load Time | [X]s | [Y]s | [Z]s |
-| Network (if applicable) | [X]KB/s | [Y]KB/s | [Z]KB/s |
+| CPU (帧时间) | [X]ms | [Y]ms | [Z]ms |
+| 内存 (Memory) | [X]MB | [Y]MB | [Z]MB |
+| 加载时间 (Load Time) | [X]s | [Y]s | [Z]s |
+| 网络 (如果适用) | [X]KB/s | [Y]KB/s | [Z]KB/s |
 
-## Migration Plan
+## 迁移计划 (Migration Plan)
 
-[If this changes existing systems, the step-by-step plan to migrate.]
+[如果这会改变现有的系统，提供逐步迁移的计划。]
 
-1. [Step 1 -- what changes, what breaks, how to verify]
-2. [Step 2]
-3. [Step 3]
+1. [步骤 1 -- 改变什么，破坏什么，如何验证]
+2. [步骤 2]
+3. [步骤 3]
 
-**Rollback plan**: [How to revert if this decision proves wrong]
+**回滚计划 (Rollback plan)**: [如果证明此决策是错误的，如何还原]
 
-## Validation Criteria
+## 验证标准 (Validation Criteria)
 
-[How we will know this decision was correct after implementation.]
+[在实现之后，我们如何知道这个决定是正确的。]
 
-- [ ] [Measurable criterion 1]
-- [ ] [Measurable criterion 2]
-- [ ] [Performance criterion]
+- [ ] [可衡量的标准 1]
+- [ ] [可衡量的标准 2]
+- [ ] [性能标准]
 
-## Related
+## 相关资源 (Related)
 
-- [Link to related ADRs]
-- [Link to related design documents]
-- [Link to relevant code files]
+- [相关 ADR 的链接]
+- [相关设计文档的链接]
+- [相关代码文件的链接]

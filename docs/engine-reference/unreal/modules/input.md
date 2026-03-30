@@ -1,288 +1,128 @@
-# Unreal Engine 5.7 — Input Module Reference
+# 虚幻引擎 5.7 - 输入 (Input)
 
-**Last verified:** 2026-02-13
-**Knowledge Gap:** UE 5.7 uses Enhanced Input as default (legacy input deprecated)
+**最后验证日期:** 2026-02-13
 
----
+## 核心系统：增强输入 (Enhanced Input)
 
-## Overview
+在 UE 5.1+ 中，**增强输入 (Enhanced Input)** 是默认且唯一的受支持方法。**传统的输入绑定 (Action/Axis mappings) 已被弃用。**
 
-UE 5.7 input systems:
-- **Enhanced Input** (RECOMMENDED, default in UE5): Modular, rebindable, context-based
-- **Legacy Input**: Deprecated, avoid for new projects
+### 核心组件
+1. **Input Action (输入操作 - UInputAction):** 概念性的操作（例如，“Jump/跳跃”, “Move/移动”）。它不知道它绑定到了什么按键。
+2. **Input Mapping Context (输入映射上下文 - UInputMappingContext):** 将物理按键（例如，W/A/S/D，手柄摇杆）映射到输入操作的集合。
+3. **Modifiers (修饰符):** 改变输入值（例如，死区(Deadzone)，取反(Negate)，调整大小(Swizzle)）。
+4. **Triggers (触发器):** 决定操作何时触发（例如，按下(Pressed)，按住(Hold)，连按(Chorded Action)）。
 
----
+## 现代工作流 (5.7)
 
-## Enhanced Input System
-
-### Setup Enhanced Input
-
-1. **Enable Plugin**: `Edit > Plugins > Enhanced Input` (enabled by default in UE5)
-2. **Project Settings**: `Engine > Input > Default Classes > Default Player Input Class = EnhancedPlayerInput`
-
----
-
-### Create Input Actions
-
-1. Content Browser > Input > Input Action
-2. Name it (e.g., `IA_Jump`, `IA_Move`)
-3. Configure:
-   - **Value Type**: Digital (bool), Axis1D (float), Axis2D (Vector2D), Axis3D (Vector)
-
-Example Input Actions:
-- `IA_Jump`: Digital (bool)
-- `IA_Move`: Axis2D (Vector2D)
-- `IA_Look`: Axis2D (Vector2D)
-- `IA_Fire`: Digital (bool)
-
----
-
-### Create Input Mapping Context
-
-1. Content Browser > Input > Input Mapping Context
-2. Name it (e.g., `IMC_Default`)
-3. Add mappings:
-   - `IA_Jump` → Space Bar
-   - `IA_Move` → W/A/S/D keys (combine X/Y)
-   - `IA_Look` → Mouse XY
-   - `IA_Fire` → Left Mouse Button
-
----
-
-### Bind Input in C++
+### 1. 设置 C++ 头文件
+需要 `EnhancedInput` 模块（在 `Build.cs` 中添加）。
 
 ```cpp
-#include "EnhancedInputComponent.h"
-#include "EnhancedInputSubsystems.h"
-#include "InputActionValue.h"
+// MyCharacter.h
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "InputActionValue.h" // 增强输入所需
+#include "MyCharacter.generated.h"
 
-class AMyCharacter : public ACharacter {
-public:
-    // Input Actions (assign in Blueprint)
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-    TObjectPtr<UInputAction> MoveAction;
+class UInputAction;
+class UInputMappingContext;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-    TObjectPtr<UInputAction> LookAction;
-
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-    TObjectPtr<UInputAction> JumpAction;
-
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
-    TObjectPtr<UInputMappingContext> DefaultMappingContext;
+UCLASS()
+class AMyCharacter : public ACharacter
+{
+    GENERATED_BODY()
 
 protected:
-    virtual void BeginPlay() override {
-        Super::BeginPlay();
+    // 在蓝图中分配这些资源
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    UInputMappingContext* DefaultMappingContext;
 
-        // Add Input Mapping Context
-        if (APlayerController* PC = Cast<APlayerController>(Controller)) {
-            if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
-                ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer())) {
-                Subsystem->AddMappingContext(DefaultMappingContext, 0);
-            }
-        }
-    }
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    UInputAction* MoveAction;
 
-    virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override {
-        Super::SetupPlayerInputComponent(PlayerInputComponent);
+    UPROPERTY(EditDefaultsOnly, Category = "Input")
+    UInputAction* JumpAction;
 
-        UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent);
-        if (EIC) {
-            // Bind actions
-            EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
-            EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
-
-            EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMyCharacter::Move);
-            EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &AMyCharacter::Look);
-        }
-    }
-
-    void Move(const FInputActionValue& Value) {
-        FVector2D MoveVector = Value.Get<FVector2D>();
-
-        if (Controller) {
-            AddMovementInput(GetActorForwardVector(), MoveVector.Y);
-            AddMovementInput(GetActorRightVector(), MoveVector.X);
-        }
-    }
-
-    void Look(const FInputActionValue& Value) {
-        FVector2D LookVector = Value.Get<FVector2D>();
-
-        if (Controller) {
-            AddControllerYawInput(LookVector.X);
-            AddControllerPitchInput(LookVector.Y);
-        }
-    }
+    // 回调函数
+    void Move(const FInputActionValue& Value);
+    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+    virtual void BeginPlay() override;
 };
 ```
 
----
-
-## Input Triggers
-
-### Trigger Types
-
-Input Actions can have triggers to control when they fire:
-- **Pressed**: When input starts
-- **Released**: When input ends
-- **Hold**: Hold for duration
-- **Tap**: Quick press
-- **Pulse**: Repeated firing while held
-
-### Add Trigger in Editor
-
-1. Open Input Action asset
-2. Triggers > Add > Select trigger type (e.g., `Hold`)
-3. Configure (e.g., Hold Time = 0.5s)
-
----
-
-## Input Modifiers
-
-### Modifier Types
-
-Modifiers transform input values:
-- **Negate**: Flip sign (-1 ↔ 1)
-- **Dead Zone**: Ignore small inputs
-- **Scalar**: Multiply by value
-- **Smooth**: Smoothing over time
-
-### Add Modifier in Editor
-
-1. Open Input Action asset
-2. Modifiers > Add > Select modifier (e.g., `Negate`)
-3. Configure
-
----
-
-## Input Mapping Contexts (Context Switching)
-
-### Multiple Contexts
+### 2. 添加映射上下文 (BeginPlay)
+在使用输入之前，必须将上下文添加到本地玩家的子系统中。
 
 ```cpp
-// Define contexts
-UPROPERTY(EditAnywhere, Category = "Input")
-TObjectPtr<UInputMappingContext> DefaultContext;
+// MyCharacter.cpp
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
 
-UPROPERTY(EditAnywhere, Category = "Input")
-TObjectPtr<UInputMappingContext> VehicleContext;
+void AMyCharacter::BeginPlay()
+{
+    Super::BeginPlay();
 
-// Switch context
-void EnterVehicle() {
-    if (APlayerController* PC = Cast<APlayerController>(Controller)) {
-        if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
-            ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer())) {
-            Subsystem->RemoveMappingContext(DefaultContext);
-            Subsystem->AddMappingContext(VehicleContext, 0);
+    // 添加输入映射上下文
+    if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+    {
+        if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+        {
+            Subsystem->AddMappingContext(DefaultMappingContext, 0); // 0 是优先级
         }
     }
 }
 ```
 
----
-
-## Legacy Input (Deprecated)
-
-### Legacy Input Bindings
+### 3. 绑定操作 (SetupPlayerInputComponent)
+不要使用 `BindAction`/`BindAxis`，使用 `EnhancedInputComponent` 的方法。
 
 ```cpp
-// ❌ DEPRECATED: Do not use for new projects
+void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+    Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) {
-    // Legacy action binding
-    PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
+    // 转换为 EnhancedInputComponent
+    if (UEnhancedInputComponent* EnhancedInputComponent = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
+    {
+        // 绑定移动 (连续的，Triggered)
+        EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMyCharacter::Move);
 
-    // Legacy axis binding
-    PlayerInputComponent->BindAxis("MoveForward", this, &AMyCharacter::MoveForward);
-}
-
-void MoveForward(float Value) {
-    AddMovementInput(GetActorForwardVector(), Value);
-}
-```
-
-**Migration:** Use Enhanced Input instead.
-
----
-
-## Gamepad Input
-
-### Gamepad with Enhanced Input
-
-```cpp
-// Input Mapping Context:
-// - IA_Move → Gamepad Left Thumbstick
-// - IA_Look → Gamepad Right Thumbstick
-// - IA_Jump → Gamepad Face Button Bottom (A/Cross)
-
-// No code changes needed, just add gamepad mappings to Input Mapping Context
-```
-
----
-
-## Touch Input (Mobile)
-
-### Touch Input with Enhanced Input
-
-```cpp
-// Input Mapping Context:
-// - IA_Move → Touch (virtual thumbstick)
-// - IA_Look → Touch (swipe)
-
-// Use Touch Interface asset for virtual controls
-```
-
----
-
-## Rebinding Input at Runtime
-
-### Change Key Mapping
-
-```cpp
-#include "PlayerMappableInputConfig.h"
-
-// Get subsystem
-UEnhancedInputLocalPlayerSubsystem* Subsystem = /* Get subsystem */;
-
-// Get player mappable keys
-FPlayerMappableKeySlot KeySlot = FPlayerMappableKeySlot(/*..*/);
-FKey NewKey = EKeys::F; // Rebind to F key
-
-// Apply new mapping
-Subsystem->AddPlayerMappedKey(/*..*/);
-```
-
----
-
-## Input Debugging
-
-### Debug Input
-
-```cpp
-// Console commands:
-// showdebug input - Show input debug info
-
-// Log input values:
-UE_LOG(LogTemp, Warning, TEXT("Move Input: %s"), *MoveVector.ToString());
-```
-
----
-
-## Common Patterns
-
-### Check if Key Pressed (Quick & Dirty)
-
-```cpp
-// For debugging only (not recommended for gameplay)
-if (GetWorld()->GetFirstPlayerController()->IsInputKeyDown(EKeys::SpaceBar)) {
-    // Space bar is down
+        // 绑定跳跃 (单次按下，Started)
+        EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
+        EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+    }
 }
 ```
 
----
+### 4. 处理输入值
+操作(Actions)可以返回 `bool`、`float`、`FVector2D` 或 `FVector`。
 
-## Sources
-- https://docs.unrealengine.com/5.7/en-US/enhanced-input-in-unreal-engine/
-- https://docs.unrealengine.com/5.7/en-US/enhanced-input-action-and-input-mapping-context-in-unreal-engine/
+```cpp
+void AMyCharacter::Move(const FInputActionValue& Value)
+{
+    // 输入是一个 Vector2D (例如，WASD 移动)
+    FVector2D MovementVector = Value.Get<FVector2D>();
+
+    if (Controller != nullptr)
+    {
+        // 找出向前的方向
+        const FRotator Rotation = Controller->GetControlRotation();
+        const FRotator YawRotation(0, Rotation.Yaw, 0);
+
+        // 获取向前向量
+        const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+        // 获取向右向量
+        const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+
+        // 增加移动输入
+        AddMovementInput(ForwardDirection, MovementVector.Y);
+        AddMovementInput(RightDirection, MovementVector.X);
+    }
+}
+```
+
+## 最佳实践
+- **切换上下文:** 动态地添加/移除映射上下文（例如，当进入车辆时，移除 `步行_上下文`，添加 `驾驶_上下文`）。
+- **优先级:** 赋予更具体的上下文更高的优先级，以覆盖基础控制。
+- **触发器(Triggers):** 使用引擎内置的触发器（Hold, Tap, Pulse），而不是用 C++ 编写自定义的计时器逻辑。

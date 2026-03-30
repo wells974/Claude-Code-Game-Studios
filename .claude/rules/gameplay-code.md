@@ -3,29 +3,29 @@ paths:
   - "src/gameplay/**"
 ---
 
-# Gameplay Code Rules
+# 玩法代码规则
 
-- ALL gameplay values MUST come from external config/data files, NEVER hardcoded
-- Use delta time for ALL time-dependent calculations (frame-rate independence)
-- NO direct references to UI code — use events/signals for cross-system communication
-- Every gameplay system must implement a clear interface
-- State machines must have explicit transition tables with documented states
-- Write unit tests for all gameplay logic — separate logic from presentation
-- Document which design doc each feature implements in code comments
-- No static singletons for game state — use dependency injection
+- **所有**玩法数值**必须**来自外部配置文件/数据文件，**绝对不能**硬编码
+- 在**所有**与时间相关的计算中使用 delta time（实现帧率独立性）
+- **不要**直接引用 UI 代码 —— 使用事件/信号进行跨系统通信
+- 每个玩法系统都必须实现一个清晰的接口
+- 状态机必须有明确的转换表，并记录了文档的状态
+- 为所有玩法逻辑编写单元测试 —— 将逻辑与表现分离
+- 在代码注释中记录每个功能实现了哪个设计文档
+- 不要使用静态单例来管理游戏状态 —— 使用依赖注入
 
-## Examples
+## 示例
 
-**Correct** (data-driven):
+**正确**（数据驱动）：
 
 ```gdscript
 var damage: float = config.get_value("combat", "base_damage", 10.0)
 var speed: float = stats_resource.movement_speed * delta
 ```
 
-**Incorrect** (hardcoded):
+**错误**（硬编码）：
 
 ```gdscript
-var damage: float = 25.0   # VIOLATION: hardcoded gameplay value
-var speed: float = 5.0      # VIOLATION: not from config, not using delta
+var damage: float = 25.0   # 违规：硬编码了玩法数值
+var speed: float = 5.0      # 违规：不是来自配置，没有使用 delta
 ```

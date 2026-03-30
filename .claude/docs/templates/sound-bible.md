@@ -1,130 +1,130 @@
-# Sound Bible: [Project Name]
+# 声音圣经：[项目名称]
 
-## Audio Vision
+## 音频愿景
 
-### Sonic Identity
-[Describe the overall audio personality of the game in 2-3 sentences. What does the game "sound like"? What emotions should the audio evoke?]
+### 声音特征
+[用 2-3 句话描述游戏的整体音频个性。游戏“听起来”像什么？音频应该唤起什么情感？]
 
-### Audio Pillars
-1. **[Pillar 1]**: [How this pillar manifests in audio]
-2. **[Pillar 2]**: [How this pillar manifests in audio]
-3. **[Pillar 3]**: [How this pillar manifests in audio]
+### 音频支柱
+1. **[支柱 1]**: [此支柱在音频中的体现方式]
+2. **[支柱 2]**: [此支柱在音频中的体现方式]
+3. **[支柱 3]**: [此支柱在音频中的体现方式]
 
-### Reference Games / Media
-| Reference | What to Take From It | What to Avoid |
+### 参考游戏 / 媒体
+| 参考 | 借鉴之处 | 避免之处 |
 | ---- | ---- | ---- |
-| [Game/Film 1] | [Specific audio quality to emulate] | [What doesn't fit our vision] |
-| [Game/Film 2] | [Specific audio quality to emulate] | [What doesn't fit our vision] |
+| [游戏/电影 1] | [要模仿的特定音频质量] | [不符合我们愿景的内容] |
+| [游戏/电影 2] | [要模仿的特定音频质量] | [不符合我们愿景的内容] |
 
 ---
 
-## Music Direction
+## 音乐方向
 
-### Style and Genre
-[Primary musical style, instrumentation palette, tempo ranges]
+### 风格与流派
+[主要的音乐风格、配器库、节奏范围]
 
-### Instrumentation Palette
-- **Core instruments**: [List the primary instruments/synths that define the sound]
-- **Accent instruments**: [Used for emphasis, transitions, special moments]
-- **Avoid**: [Instruments or styles that do NOT fit the game]
+### 配器库
+- **核心乐器**: [列出定义声音特征的主要乐器/合成器]
+- **强调乐器**: [用于强调、过渡、特殊时刻]
+- **避免**: [不适合游戏的乐器或风格]
 
-### Adaptive Music System
-| Game State | Music Behavior | Transition |
+### 自适应音乐系统
+| 游戏状态 | 音乐行为 | 过渡 |
 | ---- | ---- | ---- |
-| Exploration | [Tempo, energy, instrumentation] | [How it transitions to next state] |
-| Combat | [Tempo, energy, instrumentation] | [Trigger condition and crossfade time] |
-| Stealth/Tension | [Tempo, energy, instrumentation] | [Trigger and transition] |
-| Victory/Reward | [Stinger or transition behavior] | [Return to exploration] |
-| Menu/UI | [Style for menus] | [Fade on game start] |
+| 探索 | [节奏、能量、配器] | [如何过渡到下一个状态] |
+| 战斗 | [节奏、能量、配器] | [触发条件和交叉淡入淡出时间] |
+| 潜行/紧张 | [节奏、能量、配器] | [触发和过渡] |
+| 胜利/奖励 | [点缀音或过渡行为] | [返回探索] |
+| 菜单/UI | [菜单的风格] | [游戏开始时淡出] |
 
-### Music Rules
-- [Rule about looping, e.g., "All exploration tracks must loop seamlessly after 2-4 minutes"]
-- [Rule about silence, e.g., "Allow 10-15 seconds of silence between exploration loops"]
-- [Rule about intensity, e.g., "Combat music must reach full intensity within 3 seconds of combat start"]
-- [Rule about transitions, e.g., "All music transitions use 1.5 second crossfades"]
+### 音乐规则
+- [关于循环的规则，例如：“所有探索曲目必须在 2-4 分钟后无缝循环”]
+- [关于静音的规则，例如：“探索循环之间允许有 10-15 秒的静音”]
+- [关于强度的规则，例如：“战斗音乐必须在战斗开始后 3 秒内达到最大强度”]
+- [关于过渡的规则，例如：“所有音乐过渡使用 1.5 秒的交叉淡入淡出”]
 
 ---
 
-## Sound Effects
+## 音效 (SFX)
 
-### SFX Palette
-| Category | Description | Style Notes |
+### 音效库
+| 类别 | 描述 | 风格说明 |
 | ---- | ---- | ---- |
-| Player Actions | [Movement, attacks, abilities] | [Punchy, responsive, front-of-mix] |
-| Enemy Actions | [Attacks, abilities, death] | [Distinct from player, slightly recessed] |
-| UI | [Button clicks, menu transitions, notifications] | [Clean, subtle, never annoying on repeat] |
-| Environment | [Ambient loops, weather, objects] | [Immersive, layered, spatial] |
-| Feedback | [Damage taken, item pickup, level up] | [Clear, satisfying, non-fatiguing] |
+| 玩家行为 | [移动、攻击、技能] | [有力、响应迅速、混音靠前] |
+| 敌人行为 | [攻击、技能、死亡] | [与玩家不同，稍微靠后] |
+| UI | [按钮点击、菜单切换、通知] | [干净、微妙，重复时不令人厌烦] |
+| 环境 | [环境循环、天气、物体] | [沉浸式、层次感、空间感] |
+| 反馈 | [受到伤害、拾取物品、升级] | [清晰、令人满足、不令人疲劳] |
 
-### Audio Feedback Priority
-When multiple sounds compete, this priority determines what plays:
-1. Player damage / critical warnings (always audible)
-2. Player actions (attacks, abilities)
-3. Enemy actions (nearby enemies first)
-4. UI feedback
-5. Environment / ambient
+### 音频反馈优先级
+当多个声音竞争时，此优先级决定播放什么：
+1. 玩家受到伤害 / 关键警告（必须始终能听到）
+2. 玩家行为（攻击、技能）
+3. 敌人行为（附近的敌人优先）
+4. UI 反馈
+5. 环境 / 背景音
 
-### SFX Rules
-- [Rule about repetition, e.g., "Every SFX with >3 plays/minute needs 3+ variations"]
-- [Rule about spatial audio, e.g., "All gameplay SFX must be 3D positioned, UI SFX are 2D"]
-- [Rule about ducking, e.g., "Player hit SFX ducks all other SFX by 3dB for 200ms"]
-- [Rule about response time, e.g., "Action SFX must trigger within 1 frame of the action"]
+### 音效规则
+- [关于重复的规则，例如：“每分钟播放 >3 次的任何音效都需要 3 种以上的变体”]
+- [关于空间音频的规则，例如：“所有游戏内音效必须是 3D 定位的，UI 音效是 2D 的”]
+- [关于闪避(Ducking)的规则，例如：“玩家受击音效会使所有其他音效闪避 3dB，持续 200ms”]
+- [关于响应时间的规则，例如：“动作音效必须在动作发生的 1 帧内触发”]
 
 ---
 
-## Mixing
+## 混音
 
-### Mix Bus Structure
-| Bus | Content | Target Level |
+### 混音总线结构
+| 总线 | 内容 | 目标电平 |
 | ---- | ---- | ---- |
-| Master | Everything | 0 dB |
-| Music | All music tracks | [target dBFS] |
-| SFX | All sound effects | [target dBFS] |
-| Dialogue | All voice/narration | [target dBFS] |
-| UI | All interface sounds | [target dBFS] |
-| Ambient | Environment loops | [target dBFS] |
+| Master (主总线) | 所有内容 | 0 dB |
+| Music (音乐) | 所有音乐曲目 | [目标 dBFS] |
+| SFX (音效) | 所有音效 | [目标 dBFS] |
+| Dialogue (对话) | 所有语音/旁白 | [目标 dBFS] |
+| UI | 所有界面声音 | [目标 dBFS] |
+| Ambient (环境音) | 环境循环音 | [目标 dBFS] |
 
-### Mixing Rules
-- Dialogue always takes priority — duck music and SFX during dialogue
-- Music should be felt, not dominate — if players can't hear SFX over music, music is too loud
-- Master output must never clip — use a limiter on the master bus
-- All volumes must be adjustable by the player (per bus)
-- Default mix should sound good on both speakers and headphones
+### 混音规则
+- 对话始终优先 — 在对话期间降低音乐和音效的音量
+- 音乐应该被感觉到，而不是占据主导 — 如果玩家听不到音乐之上的音效，说明音乐太响了
+- 主输出绝不能削峰(clip) — 在主总线上使用限制器(limiter)
+- 所有音量都必须由玩家调节（每个总线）
+- 默认混音在扬声器和耳机上听起来都应该很好
 
-### Dynamic Range
-- [Specify loudness targets, e.g., "Target -14 LUFS integrated, -1 dBTP true peak"]
-- [Specify compression policy, e.g., "Light compression on SFX bus, no compression on music"]
+### 动态范围
+- [指定响度目标，例如：“目标 -14 LUFS 综合响度，-1 dBTP 真实峰值”]
+- [指定压缩策略，例如：“音效总线上使用轻度压缩，音乐上不使用压缩”]
 
 ---
 
-## Technical Specifications
+## 技术规范
 
-### Format Requirements
-| Type | Format | Sample Rate | Bit Depth | Notes |
+### 格式要求
+| 类型 | 格式 | 采样率 | 位深 | 备注 |
 | ---- | ---- | ---- | ---- | ---- |
-| Music | [OGG/WAV] | [44.1/48 kHz] | [16/24 bit] | [Streaming from disk] |
-| SFX | [WAV/OGG] | [44.1/48 kHz] | [16 bit] | [Loaded into memory] |
-| Ambient | [OGG] | [44.1 kHz] | [16 bit] | [Streaming, loopable] |
-| Dialogue | [OGG/WAV] | [44.1 kHz] | [16 bit] | [Streaming] |
+| 音乐 | [OGG/WAV] | [44.1/48 kHz] | [16/24 bit] | [从磁盘流式传输] |
+| 音效 | [WAV/OGG] | [44.1/48 kHz] | [16 bit] | [加载到内存] |
+| 环境音 | [OGG] | [44.1 kHz] | [16 bit] | [流式传输，可循环] |
+| 对话 | [OGG/WAV] | [44.1 kHz] | [16 bit] | [流式传输] |
 
-### Naming Convention
-`[category]_[subcategory]_[name]_[variation].ext`
-- Example: `sfx_weapon_sword_swing_01.wav`
-- Example: `music_exploration_forest_loop.ogg`
-- Example: `amb_environment_cave_drip_loop.ogg`
+### 命名约定
+`[类别]_[子类别]_[名称]_[变体].ext`
+- 示例：`sfx_weapon_sword_swing_01.wav`
+- 示例：`music_exploration_forest_loop.ogg`
+- 示例：`amb_environment_cave_drip_loop.ogg`
 
-### Memory Budget
-- Total audio memory: [target, e.g., 128 MB]
-- SFX pool: [target]
-- Music streaming buffer: [target]
-- Voice streaming buffer: [target]
+### 内存预算
+- 总音频内存：[目标，例如，128 MB]
+- 音效池：[目标]
+- 音乐流缓冲：[目标]
+- 语音流缓冲：[目标]
 
 ---
 
-## Accessibility
+## 可访问性
 
-- All critical audio cues must have visual alternatives (subtitles, screen flash, icon)
-- Mono audio option for hearing-impaired players
-- Separate volume controls for all buses
-- Option to disable sudden loud sounds
-- Subtitle support for all dialogue with speaker identification
+- 所有关键的音频提示必须有视觉替代方案（字幕、屏幕闪烁、图标）
+- 为听力受损的玩家提供单声道音频选项
+- 所有总线都有独立的音量控制
+- 禁用突然巨大声响的选项
+- 所有对话的字幕支持，并附有说话者标识

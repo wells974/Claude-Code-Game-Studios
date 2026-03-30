@@ -1,70 +1,70 @@
 ---
 name: hotfix
-description: "Emergency fix workflow that bypasses normal sprint processes with a full audit trail. Creates hotfix branch, tracks approvals, and ensures the fix is backported correctly."
+description: "紧急修复工作流，绕过正常的冲刺流程，提供完整的审计跟踪。创建热修复分支，跟踪审批，并确保修复被正确地向后移植。"
 argument-hint: "[bug-id or description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
 ---
-When this skill is invoked:
+当调用此技能时：
 
-> **Explicit invocation only**: This skill should only run when the user explicitly requests it with `/hotfix`. Do not auto-invoke based on context matching.
+> **仅限显式调用**: 此技能只能在用户使用 `/hotfix` 明确请求时运行。请勿基于上下文匹配自动调用。
 
-1. **Assess the emergency** — Read the bug description or ID. Determine severity:
-   - **S1 (Critical)**: Game unplayable, data loss, security vulnerability — hotfix immediately
-   - **S2 (Major)**: Significant feature broken, workaround exists — hotfix within 24 hours
-   - If severity is S3 or lower, recommend using the normal bug fix workflow instead
+1. **评估紧急情况** — 阅读错误描述或 ID。确定严重程度：
+   - **S1 (致命/Critical)**: 游戏无法运行，数据丢失，安全漏洞 — 立即进行热修复 (hotfix)
+   - **S2 (严重/Major)**: 重大功能损坏，但存在变通方法 — 在 24 小时内进行热修复
+   - 如果严重程度是 S3 或更低，建议改用正常的错误修复工作流
 
-2. **Create the hotfix record** at `production/hotfixes/hotfix-[date]-[short-name].md`:
+2. **创建热修复记录**，路径为 `production/hotfixes/hotfix-[date]-[short-name].md`:
 
    ```markdown
-   ## Hotfix: [Short Description]
-   Date: [Date]
-   Severity: [S1/S2]
-   Reporter: [Who found it]
-   Status: IN PROGRESS
+   ## 热修复: [简短描述]
+   日期: [Date]
+   严重程度: [S1/S2]
+   报告人: [谁发现的]
+   状态: 进行中 (IN PROGRESS)
 
-   ### Problem
-   [Clear description of what is broken and the player impact]
+   ### 问题
+   [清晰描述损坏了什么以及对玩家的影响]
 
-   ### Root Cause
-   [To be filled during investigation]
+   ### 根本原因
+   [在调查期间填写]
 
-   ### Fix
-   [To be filled during implementation]
+   ### 修复方案
+   [在实现期间填写]
 
-   ### Testing
-   [What was tested and how]
+   ### 测试
+   [测试了什么以及如何测试]
 
-   ### Approvals
-   - [ ] Fix reviewed by lead-programmer
-   - [ ] Regression test passed (qa-tester)
-   - [ ] Release approved (producer)
+   ### 审批
+   - [ ] 修复由 lead-programmer 审查
+   - [ ] 回归测试通过 (qa-tester)
+   - [ ] 发布已批准 (producer)
 
-   ### Rollback Plan
-   [How to revert if the fix causes new issues]
+   ### 回滚计划
+   [如果修复引发了新问题，如何还原]
    ```
 
-3. **Create the hotfix branch** (if git is initialized):
-   ```
+3. **创建热修复分支**（如果已初始化 git）：
+   ```bash
    git checkout -b hotfix/[short-name] [release-tag-or-main]
    ```
 
-4. **Investigate and implement the fix** — Focus on the minimal change that resolves the issue. Do NOT refactor, clean up, or add features alongside the hotfix.
+4. **调查并实现修复** — 专注于解决该问题的**最小**更改。**切勿**在进行热修复的同时重构、清理或添加功能。
 
-5. **Validate the fix** — Run targeted tests for the affected system. Check for regressions in adjacent systems.
+5. **验证修复** — 对受影响的系统运行针对性测试。检查相邻系统中是否存在回归。
 
-6. **Update the hotfix record** with root cause, fix details, and test results.
+6. **更新热修复记录**，包含根本原因、修复细节和测试结果。
 
-6b. **Collect approvals** — Use the Task tool to request sign-off:
-   - `subagent_type: lead-programmer` — Review the fix for correctness and side effects
-   - `subagent_type: qa-tester` — Run targeted regression tests on the affected system
-   - `subagent_type: producer` — Approve deployment timing and communication plan
+6b. **收集审批** — 使用 Task 工具请求签字批准：
+   - `subagent_type: lead-programmer` — 审查修复的正确性和副作用
+   - `subagent_type: qa-tester` — 在受影响的系统上运行针对性的回归测试
+   - `subagent_type: producer` — 批准部署时间和沟通计划
 
-7. **Output a summary** with: severity, root cause, fix applied, testing status, and what approvals are still needed before deployment.
+7. **输出摘要**，包含：严重程度、根本原因、应用的修复、测试状态，以及部署前仍需要哪些审批。
 
-### Rules
-- Hotfixes must be the MINIMUM change to fix the issue — no cleanup, no refactoring, no "while we're here" changes
-- Every hotfix must have a rollback plan documented before deployment
-- Hotfix branches merge to BOTH the release branch AND the development branch
-- All hotfixes require a post-incident review within 48 hours
-- If the fix is complex enough to need more than 4 hours, escalate to technical-director for a scope decision
+### 规则
+- 热修复必须是解决问题的**最小**更改 — 不做清理，不重构，不进行“来都来了”顺便做的更改
+- 每个热修复在部署前都必须有记录在案的回滚计划
+- 热修复分支合并到**发布分支**（release branch）和**开发分支**（development branch）两者中
+- 所有热修复都需要在 48 小时内进行事后审查
+- 如果修复过于复杂，预计需要超过 4 小时，则升级给技术总监 (`technical-director`) 以决定范围

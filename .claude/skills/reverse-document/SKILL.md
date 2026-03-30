@@ -1,262 +1,260 @@
 ---
 name: reverse-document
-description: "Generate design or architecture documents from existing implementation. Works backwards from code/prototypes to create missing planning docs."
+description: "从现有的实现中生成设计或架构文档。从代码/原型逆向工作以创建缺失的规划文档。"
 argument-hint: "<type> <path> (e.g., 'design src/gameplay/combat' or 'architecture src/core')"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
 ---
 
-# Reverse Documentation
+# 逆向文档化 (Reverse Documentation)
 
-This skill analyzes existing implementation (code, prototypes, systems) and generates
-appropriate design or architecture documentation. Use this when:
-- You built a feature without writing a design doc first
-- You inherited a codebase without documentation
-- You prototyped a mechanic and need to formalize it
-- You need to document "why" behind existing code
+此技能分析现有的实现（代码、原型、系统）并生成适当的设计或架构文档。在以下情况使用：
+- 您构建了一个功能但没有先编写设计文档
+- 您继承了一个没有文档的代码库
+- 您制作了一个机制的原型并需要将其正式化
+- 您需要记录现有代码背后的“原因”
 
 ---
 
-## Workflow
+## 工作流
 
-### 1. Parse Arguments
+### 1. 解析参数
 
-**Format**: `/reverse-document <type> <path>`
+**格式**: `/reverse-document <类型> <路径>`
 
-**Type options**:
-- `design` → Generate a game design document (GDD section)
-- `architecture` → Generate an Architecture Decision Record (ADR)
-- `concept` → Generate a concept document from prototype
+**类型选项**:
+- `design` → 生成游戏设计文档 (GDD 章节)
+- `architecture` → 生成架构决策记录 (ADR)
+- `concept` → 从原型生成概念文档
 
-**Path**: Directory or file to analyze
-- `src/gameplay/combat/` → All combat-related code
-- `src/core/event-system.cpp` → Specific file
-- `prototypes/stealth-mech/` → Prototype directory
+**路径**: 要分析的目录或文件
+- `src/gameplay/combat/` → 所有与战斗相关的代码
+- `src/core/event-system.cpp` → 特定文件
+- `prototypes/stealth-mech/` → 原型目录
 
-**Examples**:
+**示例**:
 ```bash
 /reverse-document design src/gameplay/magic-system
 /reverse-document architecture src/core/entity-component
 /reverse-document concept prototypes/vehicle-combat
 ```
 
-### 2. Analyze Implementation
+### 2. 分析实现
 
-**Read and understand the code/prototype**:
+**阅读并理解代码/原型**：
 
-**For design docs (GDD):**
-- Identify mechanics, rules, formulas
-- Extract gameplay values (damage, cooldowns, ranges)
-- Find state machines, ability systems, progression
-- Detect edge cases handled in code
-- Map dependencies (what systems interact?)
+**对于设计文档 (GDD):**
+- 识别机制、规则、公式
+- 提取玩法数值（伤害、冷却时间、范围）
+- 寻找状态机、能力系统、进度
+- 检测代码中处理的边缘情况
+- 映射依赖关系（哪些系统在交互？）
 
-**For architecture docs (ADR):**
-- Identify patterns (ECS, singleton, observer, etc.)
-- Understand technical decisions (threading, serialization, etc.)
-- Map dependencies and coupling
-- Assess performance characteristics
-- Find constraints and trade-offs
+**对于架构文档 (ADR):**
+- 识别模式（ECS、单例、观察者等）
+- 理解技术决策（多线程、序列化等）
+- 映射依赖关系和耦合度
+- 评估性能特征
+- 寻找约束和权衡
 
-**For concept docs (prototype analysis):**
-- Identify core mechanic
-- Extract emergent gameplay patterns
-- Note what worked vs what didn't
-- Find technical feasibility insights
-- Document player fantasy / feel
+**对于概念文档（原型分析）:**
+- 识别核心机制
+- 提取涌现式 (emergent) 玩法模式
+- 记录哪些有效，哪些无效
+- 发现技术可行性见解
+- 记录玩家幻想 / 体验手感
 
-### 3. Ask Clarifying Questions (Collaborative Protocol)
+### 3. 提出澄清问题（协作协议）
 
-**DO NOT** just describe the code. **ASK** about intent:
+**绝对不要**仅仅描述代码。要**询问**意图：
 
-**Design questions**:
-- "I see a stamina system that depletes during combat. Was this for:
-  - Pacing (prevent spam)?
-  - Resource management (strategic depth)?
-  - Or something else?"
-- "The stagger mechanic seems central. Is this a core pillar, or supporting feature?"
-- "Damage scales exponentially with level. Intentional power fantasy, or needs rebalancing?"
+**设计问题**:
+- “我看到了一个在战斗中会消耗的耐力系统。这是为了：
+  - 节奏控制（防止无脑连按）？
+  - 资源管理（战略深度）？
+  - 还是其他原因？”
+- “硬直 (stagger) 机制似乎很核心。这是核心支柱，还是辅助功能？”
+- “伤害随等级呈指数级缩放。是故意想要这种力量幻想，还是需要重新平衡？”
 
-**Architecture questions**:
-- "You're using a service locator pattern. Was this chosen for:
-  - Testability (mock dependencies)?
-  - Decoupling (reduce hard references)?
-  - Or inherited from existing code?"
-- "I see manual memory management instead of smart pointers. Performance requirement, or legacy?"
+**架构问题**:
+- “您正在使用服务定位器 (service locator) 模式。选择这是为了：
+  - 可测试性（模拟依赖）？
+  - 解耦（减少硬引用）？
+  - 还是从现有代码继承的？”
+- “我看到使用了手动内存管理而不是智能指针。是性能要求，还是历史遗留问题？”
 
-**Concept questions**:
-- "The prototype emphasizes stealth over combat. Is that the intended pillar?"
-- "Players seem to exploit the grappling hook for speed. Feature or bug?"
+**概念问题**:
+- “这个原型强调潜行而不是战斗。那是预期的核心支柱吗？”
+- “玩家似乎利用抓钩来加速。这是功能还是错误 (bug)？”
 
-### 4. Present Findings
+### 4. 展示发现
 
-Before drafting, show what you discovered:
+在起草之前，展示您发现了什么：
 
 ```
-I've analyzed src/gameplay/combat/. Here's what I found:
+我分析了 src/gameplay/combat/。以下是我的发现：
 
-MECHANICS IMPLEMENTED:
-- 3-hit combo system with timing windows
-- Guard-break mechanic (heavy attack vs blocking enemy)
-- Stamina system (depletes on attack/dodge, regens when idle)
-- Stagger system (builds up, triggers vulnerable state)
+已实现的机制:
+- 带有时间窗口的 3 连击系统
+- 破防机制（重攻击 vs 格挡中的敌人）
+- 耐力系统（攻击/闪避时消耗，空闲时恢复）
+- 硬直系统（积累值，触发脆弱状态）
 
-FORMULAS DISCOVERED:
-- Damage = Base * (1 + StrengthScaling * Level)
-- Stagger buildup = AttackStaggerValue / (Enemy.Poise * 0.5)
-- Stamina cost = BaseStaminaCost * (1 - EfficiencyBonus)
+发现的公式:
+- 伤害 = 基础伤害 * (1 + 力量加成 * 等级)
+- 硬直积累 = 攻击硬直值 / (敌人.强韧度 * 0.5)
+- 耐力消耗 = 基础耐力消耗 * (1 - 效率加成)
 
-UNCLEAR INTENT AREAS:
-1. Stamina system — pacing or resource management?
-2. Stagger — core pillar or supporting feature?
-3. Damage scaling — power fantasy or needs tuning?
+意图不明确的区域:
+1. 耐力系统 — 用于节奏控制还是资源管理？
+2. 硬直 — 核心支柱还是辅助功能？
+3. 伤害缩放 — 力量幻想还是需要调整？
 
-Before I draft the design doc, could you clarify these points?
+在我起草设计文档之前，您能澄清一下这些点吗？
 ```
 
-Wait for user to clarify intent before drafting.
+等待用户澄清意图后再进行起草。
 
-### 5. Draft Document Using Template
+### 5. 使用模板起草文档
 
-Based on type, use appropriate template:
+根据类型，使用适当的模板：
 
-| Type | Template | Output Path |
+| 类型 | 模板 | 输出路径 |
 |------|----------|-------------|
-| `design` | `templates/design-doc-from-implementation.md` | `design/gdd/[system-name].md` |
-| `architecture` | `templates/architecture-doc-from-code.md` | `docs/architecture/[decision-name].md` |
-| `concept` | `templates/concept-doc-from-prototype.md` | `prototypes/[name]/CONCEPT.md` or `design/concepts/[name].md` |
+| `design` | `templates/design-doc-from-implementation.md` | `design/gdd/[系统名称].md` |
+| `architecture` | `templates/architecture-doc-from-code.md` | `docs/architecture/[决策名称].md` |
+| `concept` | `templates/concept-doc-from-prototype.md` | `prototypes/[名称]/CONCEPT.md` 或 `design/concepts/[名称].md` |
 
-**Draft structure**:
-- Capture **what exists** (mechanics, patterns, implementation)
-- Document **why it exists** (intent clarified with user)
-- Identify **what's missing** (edge cases not handled, gaps in design)
-- Flag **follow-up work** (balance tuning, missing features)
+**草稿结构**:
+- 捕捉**现有什么**（机制、模式、实现）
+- 记录**为什么存在**（与用户澄清的意图）
+- 识别**缺少什么**（未处理的边缘情况、设计差距）
+- 标记**后续工作**（平衡调整、缺失功能）
 
-### 6. Show Draft and Request Approval
+### 6. 展示草稿并请求批准
 
-**Collaborative protocol**:
+**协作协议**:
 ```
-I've drafted the combat system design doc based on your code and clarifications.
+我根据您的代码和澄清起草了战斗系统设计文档。
 
-[Show key sections: Overview, Mechanics, Formulas, Design Intent]
+[展示关键部分：概述、机制、公式、设计意图]
 
-ADDITIONS I MADE:
-- Documented stamina as "pacing mechanic" per your clarification
-- Added edge cases not in code (what if stamina hits 0 mid-combo?)
-- Flagged balance concern: exponential damage scaling at high levels
+我所做的添加：
+- 根据您的澄清，将耐力记录为“节奏控制机制”
+- 添加了代码中没有的边缘情况（如果在连击中耐力达到 0 会怎样？）
+- 标记了平衡性隐患：高等级时的指数级伤害缩放
 
-SECTIONS MARKED AS INCOMPLETE:
-- "Enemy AI interaction with stagger" (not fully implemented yet)
-- "Weapon variety and scaling" (only sword implemented so far)
+标记为不完整的部分：
+- “敌人 AI 与硬直的交互”（尚未完全实现）
+- “武器多样性和缩放”（目前只实现了剑）
 
-May I write this to design/gdd/combat-system.md?
+我可以将此内容写入 design/gdd/combat-system.md 吗？
 ```
 
-Wait for approval. User may request changes before writing.
+等待批准。用户在写入之前可能会要求修改。
 
-### 7. Write Document with Metadata
+### 7. 写入带有元数据的文档
 
-When approved, write the file with special markers:
+批准后，写入带有特殊标记的文件：
 
 ```markdown
 ---
 status: reverse-documented
 source: src/gameplay/combat/
 date: 2026-02-13
-verified-by: [User name]
+verified-by: [用户名称]
 ---
 
-# Combat System Design
+# 战斗系统设计
 
-> **Note**: This document was reverse-engineered from the existing implementation.
-> It captures current behavior and clarified design intent. Some sections may be
-> incomplete where implementation is partial or intent was unclear.
+> **注意**: 本文档是从现有实现中逆向工程得出的。
+> 它捕捉了当前的行为和澄清的设计意图。在实现不完全或意图不明确的地方，某些部分可能不完整。
 
-[Rest of document...]
+[文档的其余部分...]
 ```
 
-### 8. Flag Follow-Up Work
+### 8. 标记后续工作
 
-After writing, suggest next steps:
+写入后，建议后续步骤：
 
 ```
-✅ Written to design/gdd/combat-system.md
+✅ 已写入 design/gdd/combat-system.md
 
-FOLLOW-UP RECOMMENDED:
-1. Run /balance-check on combat formulas (exponential scaling concern)
-2. Create ADR for stamina system architecture decision
-3. Implement missing edge cases:
-   - Stamina depletion mid-combo behavior
-   - Stagger state during dodge
-4. Extend design doc when weapon variety is implemented
+建议后续跟进:
+1. 对战斗公式运行 /balance-check（针对指数缩放问题）
+2. 为耐力系统的架构决策创建 ADR
+3. 实现缺失的边缘情况：
+   - 连击中耐力耗尽的行为
+   - 闪避期间的硬直状态
+4. 在实现武器多样性后扩展设计文档
 
-Would you like me to tackle any of these now?
+您希望我现在处理其中任何一项吗？
 ```
 
 ---
 
-## Template Selection Logic
+## 模板选择逻辑
 
-| If analyzing... | Use template... | Because... |
+| 如果分析的是... | 使用模板... | 因为... |
 |----------------|-----------------|------------|
-| `src/gameplay/*` | design-doc-from-implementation.md | Gameplay mechanics → GDD |
-| `src/core/*`, `src/ai/*` | architecture-doc-from-code.md | Core systems → ADR |
-| `prototypes/*` | concept-doc-from-prototype.md | Experiments → concept doc |
-| `src/networking/*` | architecture-doc-from-code.md | Technical systems → ADR |
-| `src/ui/*` | design-doc-from-implementation.md | UI/UX → design spec |
+| `src/gameplay/*` | design-doc-from-implementation.md | 玩法机制 → GDD |
+| `src/core/*`, `src/ai/*` | architecture-doc-from-code.md | 核心系统 → ADR |
+| `prototypes/*` | concept-doc-from-prototype.md | 实验 → 概念文档 |
+| `src/networking/*` | architecture-doc-from-code.md | 技术系统 → ADR |
+| `src/ui/*` | design-doc-from-implementation.md | UI/UX → 设计规范 |
 
 ---
 
-## Example Session: Reverse-Document Combat Code
+## 示例会话：逆向文档化战斗代码
 
 ```
 User: /reverse-document design src/gameplay/combat
 
-Agent: I'll analyze your combat implementation to create a design doc.
-       [Reads code, discovers mechanics, formulas]
+Agent: 我将分析您的战斗实现以创建设计文档。
+       [读取代码，发现机制、公式]
 
-Agent: I've analyzed src/gameplay/combat/. Here's what I found:
-       [Shows mechanics, formulas, unclear areas]
+Agent: 我分析了 src/gameplay/combat/。以下是我的发现：
+       [展示机制、公式、不明确的区域]
 
-       Before drafting, could you clarify:
-       1. Stamina system intent?
-       2. Is stagger a core pillar?
-       3. Damage scaling — intentional or needs tuning?
+       在起草之前，您能澄清一下吗：
+       1. 耐力系统的意图？
+       2. 硬直是核心支柱吗？
+       3. 伤害缩放 — 是有意的还是需要调整？
 
-User: 1. Stamina is for pacing, prevent button mashing
-      2. Stagger is core — I want deliberate combat
-      3. Yeah, exponential is too much, should be linear
+User: 1. 耐力是为了控制节奏，防止无脑连按
+      2. 硬直是核心 — 我想要深思熟虑的战斗
+      3. 是的，指数级太过了，应该是线性的
 
-Agent: Perfect, that clarifies the vision. Let me draft the design doc.
-       [Shows draft with clarified intent]
+Agent: 完美，这澄清了愿景。让我起草设计文档。
+       [展示带有澄清意图的草稿]
 
-       May I write this to design/gdd/combat-system.md?
+       我可以将此写入 design/gdd/combat-system.md 吗？
 
-User: Yes, write it.
+User: 是的，写入吧。
 
-Agent: ✅ Written to design/gdd/combat-system.md
-       ✅ Marked as [REVERSE-DOCUMENTED]
-       ✅ Flagged damage scaling for rebalancing
+Agent: ✅ 已写入 design/gdd/combat-system.md
+       ✅ 标记为 [REVERSE-DOCUMENTED] (逆向文档化)
+       ✅ 标记了伤害缩放以重新平衡
 
-       Next steps:
-       - Update damage formula to linear scaling
-       - Run /balance-check to validate progression curve
-       - Document stagger as core pillar in game-pillars.md
+       下一步：
+       - 将伤害公式更新为线性缩放
+       - 运行 /balance-check 以验证进度曲线
+       - 在 game-pillars.md 中将硬直记录为核心支柱
 ```
 
 ---
 
-## Collaborative Protocol
+## 协作协议
 
-This skill follows the collaborative design principle:
+此技能遵循协作设计原则：
 
-1. **Analyze First**: Read code, understand implementation
-2. **Question Intent**: Ask about "why", not just "what"
-3. **Present Findings**: Show discoveries, highlight unclear areas
-4. **User Clarifies**: Separate intent from accidents
-5. **Draft Document**: Create doc based on reality + intent
-6. **Show Draft**: Display key sections, explain additions
-7. **Get Approval**: "May I write to [filepath]?"
-8. **Flag Follow-Up**: Suggest related work, don't auto-execute
+1. **先分析**: 阅读代码，理解实现
+2. **询问意图**: 询问“为什么”，而不仅仅是“是什么”
+3. **展示发现**: 显示发现，突出显示不明确的区域
+4. **用户澄清**: 区分意图与意外
+5. **起草文档**: 根据现实 + 意图创建文档
+6. **展示草稿**: 显示关键部分，解释添加的内容
+7. **获取批准**: "我可以写入 [文件路径] 吗？"
+8. **标记后续跟进**: 建议相关工作，不要自动执行
 
-**Never assume intent. Always ask before documenting "why".**
+**绝对不要假设意图。在记录“原因”之前始终要询问。**

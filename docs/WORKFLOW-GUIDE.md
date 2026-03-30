@@ -1,99 +1,84 @@
-# Claude Code Game Studios -- Complete Workflow Guide
+# Claude Code Game Studios -- 完整工作流指南
 
-> **How to go from zero to a shipped game using the Agent Architecture.**
+> **如何使用智能体架构从零开始开发并发布一款游戏。**
 >
-> This guide walks you through every phase of game development using the
-> 48-agent system, 37 slash commands, and automated hooks. It assumes you
-> have Claude Code installed and are working from the project root.
+> 本指南将引导你完成使用 48 个智能体系统、37 个斜杠命令和自动化钩子的游戏开发的每个阶段。它假设你已经安装了 Claude Code 并且正在从项目根目录进行工作。
 
 ---
 
-## Table of Contents
+## 目录
 
-1. [Phase 0: Setup & Configuration](#phase-0-setup--configuration)
-2. [Phase 1: Ideation & Concept](#phase-1-ideation--concept)
-3. [Phase 2: Pre-Production & Design](#phase-2-pre-production--design)
-4. [Phase 3: Prototyping & Validation](#phase-3-prototyping--validation)
-5. [Phase 4: Production Sprint Workflow](#phase-4-production-sprint-workflow)
-6. [Phase 5: Implementation Deep-Dive](#phase-5-implementation-deep-dive)
-7. [Phase 6: Testing & Quality Assurance](#phase-6-testing--quality-assurance)
-8. [Phase 7: Polish & Optimization](#phase-7-polish--optimization)
-9. [Phase 8: Localization & Accessibility](#phase-8-localization--accessibility)
-10. [Phase 9: Release & Launch](#phase-9-release--launch)
-11. [Phase 10: Post-Launch & Live Ops](#phase-10-post-launch--live-ops)
-12. [Appendix A: Agent Quick-Reference](#appendix-a-agent-quick-reference)
-13. [Appendix B: Slash Command Quick-Reference](#appendix-b-slash-command-quick-reference)
-14. [Appendix C: Common Workflows](#appendix-c-common-workflows)
+1. [第 0 阶段：设置与配置](#阶段-0-设置与配置)
+2. [第 1 阶段：构思与概念](#阶段-1-构思与概念)
+3. [第 2 阶段：前期制作与设计](#阶段-2-前期制作与设计)
+4. [第 3 阶段：原型制作与验证](#阶段-3-原型制作与验证)
+5. [第 4 阶段：生产冲刺工作流](#阶段-4-生产冲刺工作流)
+6. [第 5 阶段：实现深潜](#阶段-5-实现深潜)
+7. [第 6 阶段：测试与质量保证 (QA)](#阶段-6-测试与质量保证)
+8. [第 7 阶段：打磨与优化](#阶段-7-打磨与优化)
+9. [第 8 阶段：本地化与无障碍](#阶段-8-本地化与无障碍)
+10. [第 9 阶段：发布与上线](#阶段-9-发布与上线)
+11. [第 10 阶段：上线后与在线运营 (Live Ops)](#阶段-10-上线后与在线运营)
+12. [附录 A：智能体快速参考](#附录-a-智能体快速参考)
+13. [附录 B：斜杠命令快速参考](#附录-b-斜杠命令快速参考)
+14. [附录 C：常见工作流](#附录-c-常见工作流)
 
 ---
 
-## Phase 0: Setup & Configuration
+## 第 0 阶段：设置与配置
 
-### What You Need
+### 你需要什么
 
-Before you start, make sure you have:
+在开始之前，请确保你拥有：
 
-- **Claude Code** installed and working
-- **Git** with Git Bash (Windows) or standard terminal (Mac/Linux)
-- **jq** (optional but recommended -- hooks fall back to `grep` if missing)
-- **Python 3** (optional -- some hooks use it for JSON validation)
+- 已安装并可运行的 **Claude Code**
+- 带有 Git Bash (Windows) 或标准终端 (Mac/Linux) 的 **Git**
+- **jq**（可选但推荐 -- 如果缺失，钩子会回退到 `grep`）
+- **Python 3**（可选 -- 某些钩子使用它进行 JSON 验证）
 
-### Step 0.1: Clone and Configure
+### 步骤 0.1：克隆和配置
 
-Clone the repository and open it in your editor:
+克隆仓库并在编辑器中打开它：
 
 ```bash
 git clone <repo-url> my-game
 cd my-game
 ```
 
-### Step 0.2: Run /start (Recommended for New Users)
+### 步骤 0.2：运行 /start（推荐新用户使用）
 
-If you're new to the project or don't yet know what game you're building:
+如果你是刚接触该项目，或者还不知道要制作什么游戏：
 
 ```
 /start
 ```
 
-This guided onboarding asks where you are (no idea, vague idea, clear concept,
-existing work) and routes you to the right phase. Skip this if you already have
-a game concept and engine decision.
+这个引导流程会询问你所处的阶段（毫无头绪、想法模糊、概念清晰、已有工作成果），并将你路由到正确的阶段。如果你已经有了游戏概念和引擎决定，请跳过此步骤。
 
-### Step 0.3: Choose Your Engine
+### 步骤 0.3：选择你的引擎
 
-Run `/setup-engine` in Claude Code. This is the single most important
-configuration step -- it tells every agent what engine, language, and toolchain
-you're using:
+在 Claude Code 中运行 `/setup-engine`。这是最重要的一步配置 -- 它告诉每个智能体你正在使用什么引擎、语言和工具链：
 
 ```bash
 /setup-engine godot 4.6
 ```
 
-Or run `/setup-engine` with no arguments to get an interactive recommendation
-based on your game's needs (2D/3D, platforms, team size, language preferences).
+或者不带参数运行 `/setup-engine`，以获得基于你的游戏需求（2D/3D、平台、团队规模、语言偏好）的交互式推荐。
 
-**What `/setup-engine` does:**
+**`/setup-engine` 的作用：**
 
-- Pins the engine and version in `CLAUDE.md`
-- Populates `.claude/docs/technical-preferences.md` with naming conventions,
-  performance budgets, and engine-specific defaults
-- Detects knowledge gaps (engine version newer than LLM training data) and
-  fetches current docs from the web so agents suggest correct APIs
-- Creates version-pinned reference docs in `docs/engine-reference/`
+- 在 `CLAUDE.md` 中固定引擎和版本
+- 使用命名规范、性能预算和引擎特定的默认值填充 `.claude/docs/technical-preferences.md`
+- 检测知识空白（引擎版本比大语言模型训练数据更新），并从网络获取当前文档，以便智能体提出正确的 API 建议
+- 在 `docs/engine-reference/` 中创建版本固定的参考文档
 
-**Why this matters:** Once you set the engine, the system knows which
-engine-specialist agents to use. If you pick Godot, agents like
-`godot-specialist`, `godot-gdscript-specialist`, and `godot-shader-specialist`
-become your go-to experts. The Unity and Unreal specialists remain available
-but won't be primary.
+**为什么这很重要：** 一旦你设置了引擎，系统就知道要使用哪些引擎专家智能体。如果你选择 Godot，像 `godot-specialist`、`godot-gdscript-specialist` 和 `godot-shader-specialist` 这样的智能体将成为你的首选专家。Unity 和 Unreal 专家仍然可用，但不会是首选。
 
-> **Manual alternative:** You can also edit the Technology Stack section in
-> `CLAUDE.md` directly if you prefer.
+> **手动替代方案：** 如果你愿意，也可以直接编辑 `CLAUDE.md` 中的技术栈 (Technology Stack) 部分。
 
-### Step 0.3: Verify Hooks Are Working
+### 步骤 0.3：验证钩子是否正常工作
 
-Start a new Claude Code session. You should see output from the
-`session-start.sh` hook:
+启动一个新的 Claude Code 会话。你应该能看到来自 `session-start.sh` 钩子的输出：
 
 ```
 === Claude Code Game Studios -- Session Context ===
@@ -103,1484 +88,1382 @@ Recent commits:
 ===================================
 ```
 
-If you see this, hooks are working. If not, check `.claude/settings.json` to
-make sure the hook paths are correct for your OS.
+如果你看到了这个，说明钩子正在工作。如果没有，请检查 `.claude/settings.json` 以确保钩子路径对你的操作系统是正确的。
 
-### Step 0.4: Create Your Directory Structure
+### 步骤 0.4：创建你的目录结构
 
-The directories listed in `CLAUDE.md` don't all exist yet. Create them as
-needed -- the system expects this layout:
+`CLAUDE.md` 中列出的目录尚未全部存在。根据需要创建它们 -- 系统期望这样的布局：
 
 ```
-src/                  # Game source code
-  core/               # Engine/framework code
-  gameplay/           # Gameplay systems
-  ai/                 # AI systems
-  networking/         # Multiplayer code
-  ui/                 # UI code
-  tools/              # Dev tools
-assets/               # Game assets
-  art/                # Sprites, models, textures
-  audio/              # Music, SFX
-  vfx/                # Particle effects
-  shaders/            # Shader files
-  data/               # JSON config/balance data
-design/               # Design documents
-  gdd/                # Game design documents
-  narrative/          # Story, lore, dialogue
-  levels/             # Level design documents
-  balance/            # Balance spreadsheets and data
-docs/                 # Technical documentation
-  architecture/       # Architecture Decision Records
-  api/                # API documentation
-  postmortems/        # Post-mortems
-tests/                # Test suites
-prototypes/           # Throwaway prototypes
-production/           # Sprint plans, milestones, releases
+src/                  # 游戏源代码
+  core/               # 引擎/框架代码
+  gameplay/           # 玩法系统
+  ai/                 # AI 系统
+  networking/         # 多人游戏代码
+  ui/                 # UI 代码
+  tools/              # 开发工具
+assets/               # 游戏资产
+  art/                # 精灵图，模型，纹理
+  audio/              # 音乐，音效 (SFX)
+  vfx/                # 粒子特效
+  shaders/            # 着色器文件
+  data/               # JSON 配置/平衡数据
+design/               # 设计文档
+  gdd/                # 游戏设计文档 (GDD)
+  narrative/          # 故事，背景传说，对话
+  levels/             # 关卡设计文档
+  balance/            # 平衡性电子表格和数据
+docs/                 # 技术文档
+  architecture/       # 架构决策记录 (ADR)
+  api/                # API 文档
+  postmortems/        # 事后分析 (Post-mortems)
+tests/                # 测试套件
+prototypes/           # 废弃的原型
+production/           # 冲刺计划，里程碑，发布
   sprints/
   milestones/
   releases/
 ```
 
-> **Tip:** You don't need all of these on day one. Create directories as you
-> reach the phase that needs them. The important thing is to follow this
-> structure when you do create them, because the **rules system** enforces
-> standards based on file paths. Code in `src/gameplay/` gets gameplay rules,
-> code in `src/ai/` gets AI rules, and so on.
+> **提示：** 你不需要在第一天就全部创建它们。在你进行到需要它们的阶段时再创建目录。重要的是，当你创建它们时要遵循这个结构，因为 **规则系统** 是基于文件路径强制执行标准的。`src/gameplay/` 中的代码受 gameplay 规则约束，`src/ai/` 中的代码受 AI 规则约束，以此类推。
 
 ---
 
-## Phase 1: Ideation & Concept
+## 第 1 阶段：构思与概念
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-You go from "no idea" or "vague idea" to a structured game concept document.
-This is where you figure out **what** you're making.
+你从“毫无头绪”或“想法模糊”走向一个结构化的游戏概念文档。这是你弄清楚**你正在制作什么**的阶段。
 
-> **Tip:** If you ran `/start` in Phase 0 and chose Path A or B, you're already
-> here. `/start` routes you to `/brainstorm` automatically.
+> **提示：** 如果你在第 0 阶段运行了 `/start` 并选择了路径 A 或 B，那么你已经在这里了。`/start` 会自动将你路由到 `/brainstorm`。
 
-### Step 1.1: Brainstorm With `/brainstorm`
+### 步骤 1.1：使用 `/brainstorm` 进行头脑风暴
 
-This is your starting point if you skipped `/start`. Run the brainstorm skill:
+如果你跳过了 `/start`，这是你的起点。运行头脑风暴技能：
 
 ```
 /brainstorm
 ```
 
-Or with a genre hint:
+或者带上类型提示：
 
 ```
 /brainstorm roguelike deckbuilder
 ```
 
-**What happens:** The brainstorm skill guides you through a collaborative 6-phase
-ideation process using professional studio techniques:
+**会发生什么：** brainstorm 技能使用专业工作室的技术，引导你完成一个协作式的 6 阶段构思过程：
 
-Agent: "Let's explore game concepts. What genre or theme interests you? (Optional,
-       or leave blank for open exploration)"
+智能体：“让我们探索游戏概念。你对什么类型或主题感兴趣？（可选，或者留空进行开放式探索）”
 
-User: "Roguelike deckbuilder"
+用户：“Roguelike 牌组构建 (deckbuilder)”
 
-Agent: "I've generated 10 concept seeds combining roguelike and deckbuilder mechanics.
-       Here are the top 3:
+智能体：“我已经生成了 10 个结合了 roguelike 和 deckbuilder 机制的概念种子。
+       这里是排名前 3 的：
 
-       **Concept A: Spell Compiler** - Code-themed deckbuilder where cards are functions
-       **Concept B: Memory Palace** - Psychological thriller where cards are memories
-       **Concept C: Ecosystem Builder** - Nature theme where cards are species
+       **概念 A：Spell Compiler（法术编译器）** - 代码主题的牌组构建，卡牌是函数
+       **概念 B：Memory Palace（记忆宫殿）** - 心理惊悚，卡牌是记忆
+       **概念 C：Ecosystem Builder（生态系统构建者）** - 自然主题，卡牌是物种
 
-       Which concept(s) would you like me to develop with MDA analysis?"
+       你想让我用 MDA 分析来深入开发哪个/些概念？”
 
-User: "Concept B sounds unique"
+用户：“概念 B 听起来很独特”
 
-Agent: [Performs MDA Analysis, Player Motivation mapping, Audience Targeting, Verb-First
-       Design for Concept B, showing work at each stage and asking for feedback]
+智能体：[对概念 B 进行 MDA 分析、玩家动机映射、目标受众定位、动词优先设计，并在每个阶段展示成果并寻求反馈]
 
-       "Here's the complete analysis. Should I formalize this into a structured
-       concept document?"
+       “这里是完整的分析。我应该将它正式化为一个结构化的概念文档吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Creates structured concept document with top ideas, target audience,
-       core mechanics, and emotional goals]
+智能体：[创建结构化的概念文档，包含核心想法、目标受众、核心机制和情感目标]
 
-### Step 1.2: Document the Winning Concept
+### 步骤 1.2：记录获胜概念
 
-Take the brainstorm output and formalize it. Use the **game concept template**:
+将头脑风暴的输出正式化。使用 **游戏概念模板**：
 
 ```
-Ask Claude to create a game concept document using the template at
-.claude/docs/templates/game-concept.md
+要求 Claude 使用位于 .claude/docs/templates/game-concept.md 的模板创建一个游戏概念文档
 ```
 
-This template includes:
-- Elevator pitch (one sentence)
-- Core fantasy (what the player imagines themselves doing)
-- MDA breakdown
-- Target audience (Bartle types, demographics)
-- Core loop diagram
-- Unique selling proposition
-- Comparable titles and differentiation
+此模板包含：
+- 电梯演讲（一句话介绍）
+- 核心幻想（玩家想象自己在做什么）
+- MDA 分解
+- 目标受众（巴特尔类型，人口统计）
+- 核心循环图
+- 独特的卖点 (USP)
+- 对标作品与差异化
 
-### Step 1.3: Define Your Game Pillars
+### 步骤 1.3：定义你的游戏支柱 (Game Pillars)
 
-Before you go further, lock in your **game pillars** -- the 3-5 non-negotiable
-design values that guide every decision. Use the template:
+在继续之前，锁定你的 **游戏支柱** -- 这是指导每一个决定的 3-5 个不可谈判的设计价值观。使用模板：
 
 ```
-Ask Claude to create a game pillars document using the template at
-.claude/docs/templates/game-pillars.md
+要求 Claude 使用位于 .claude/docs/templates/game-pillars.md 的模板创建一个游戏支柱文档
 ```
 
-Example pillars:
-- **Meaningful Choices**: Every decision changes something permanently
-- **Emergent Storytelling**: Systems create unique narratives, not scripts
-- **Accessible Depth**: Easy to start, deep to master
+示例支柱：
+- **有意义的选择**：每一个决定都会永久地改变某些东西
+- **涌现式叙事**：系统创造独特的故事，而不是预设脚本
+- **易于上手，难于精通**：低门槛，高深度
 
-Also define **anti-pillars** -- things your game intentionally avoids:
-- We do NOT pursue: photorealism, competitive balance, linear narrative
+同时定义 **反支柱 (anti-pillars)** -- 你的游戏有意避免的事情：
+- 我们不追求：照片级真实感、竞技平衡、线性叙事
 
-> **When you're happy with your concept and pillars, you're ready for
-> Pre-Production.**
+> **当你对自己的概念和支柱感到满意时，你就可以进入前期制作阶段了。**
 
 ---
 
-## Phase 2: Pre-Production & Design
+## 第 2 阶段：前期制作与设计
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-You create all the design documents that define how your game works. Nothing
-gets coded yet -- this is pure design and architecture.
+你创建了定义你的游戏如何运作的所有设计文档。还没有编写任何代码 -- 这是纯粹的设计和架构。
 
-### Step 2.1: Decompose Your Concept Into Systems
+### 步骤 2.1：将你的概念分解为系统
 
-Before writing individual GDDs, enumerate all the systems your game needs:
+在编写单独的 GDD 之前，列举出你的游戏需要的所有系统：
 
 ```
 /map-systems
 ```
 
-This creates `design/gdd/systems-index.md` — a master tracking document that:
+这将创建 `design/gdd/systems-index.md` — 一个主跟踪文档，它：
 
-- Lists every system your game needs (combat, movement, UI, etc.)
-- Maps dependencies between systems
-- Assigns priority tiers (MVP, Vertical Slice, Alpha, Full Vision)
-- Determines design order (Foundation → Core → Feature → Presentation → Polish)
+- 列出你的游戏所需的每一个系统（战斗、移动、UI 等）
+- 映射系统之间的依赖关系
+- 分配优先级层级（MVP、垂直切片、Alpha、完整愿景）
+- 确定设计顺序（基础 → 核心 → 功能 → 表现 → 打磨）
 
-Then design each system in dependency order:
+然后按照依赖顺序设计每个系统：
 
 ```
 /map-systems next
 ```
 
-This picks the highest-priority undesigned system and hands off to `/design-system`,
-which guides you through creating its GDD section by section. Each completed GDD
-goes through `/design-review` before the next starts.
+这会选择优先级最高且未设计的系统，并将其交给 `/design-system`，后者会引导你逐节创建其 GDD。每个完成的 GDD 在开始下一个之前都会经过 `/design-review`。
 
-You can also write a specific system's GDD directly:
+你也可以直接编写特定系统的 GDD：
 
 ```
 /design-system combat-system
 ```
 
-### Step 2.2: Create the Game Design Document (GDD)
+### 步骤 2.2：创建游戏设计文档 (GDD)
 
-For each major system in your game, create a design document in `design/gdd/`.
-Use the template:
+为游戏中的每个主要系统在 `design/gdd/` 中创建一个设计文档。
+使用模板：
 
 ```
-Ask Claude to create a GDD using the template at
-.claude/docs/templates/game-design-document.md
+要求 Claude 使用位于 .claude/docs/templates/game-design-document.md 的模板创建一个 GDD
 ```
 
-**The `design-docs` rule** (`.claude/rules/design-docs.md`) requires every GDD
-to have these 8 sections:
+**`design-docs` 规则** (`.claude/rules/design-docs.md`) 要求每个 GDD 具有这 8 个部分：
 
-| # | Section | What Goes Here |
+| # | 部分 | 填写内容 |
 |---|---------|---------------|
-| 1 | **Overview** | One-paragraph summary of the system |
-| 2 | **Player Fantasy** | What the player imagines/feels when using this system |
-| 3 | **Detailed Rules** | Unambiguous mechanical rules -- if two designers read this, they'd build the same thing |
-| 4 | **Formulas** | Every calculation, with variable definitions and ranges |
-| 5 | **Edge Cases** | What happens in weird situations? Explicitly resolved. |
-| 6 | **Dependencies** | What other systems this connects to (bidirectional) |
-| 7 | **Tuning Knobs** | Which values designers can safely change, with safe ranges |
-| 8 | **Acceptance Criteria** | How do you test that this works? Specific, measurable. |
+| 1 | **概述 (Overview)** | 该系统的一段话摘要 |
+| 2 | **玩家幻想 (Player Fantasy)** | 玩家在使用此系统时想象/感受到什么 |
+| 3 | **详细规则 (Detailed Rules)** | 明确的机制规则 -- 如果两位设计师阅读此内容，他们会构建出相同的东西 |
+| 4 | **公式 (Formulas)** | 每次计算，包含变量定义和范围 |
+| 5 | **边缘情况 (Edge Cases)** | 在奇怪的情况下会发生什么？明确解决。 |
+| 6 | **依赖项 (Dependencies)** | 该系统连接到的其他系统（双向） |
+| 7 | **调整旋钮 (Tuning Knobs)** | 设计师可以安全更改哪些值，以及安全范围 |
+| 8 | **验收标准 (Acceptance Criteria)** | 你如何测试这是否有效？具体的，可衡量的。 |
 
-**Example GDD files you might create:**
-- `design/gdd/core-loop.md` -- The fundamental play loop
-- `design/gdd/combat-system.md` -- How combat works
-- `design/gdd/progression-system.md` -- How the player advances
-- `design/gdd/inventory-system.md` -- Item management
-- `design/gdd/ability-system.md` -- Player abilities and skills
+**你可能会创建的 GDD 文件示例：**
+- `design/gdd/core-loop.md` -- 基本游玩循环
+- `design/gdd/combat-system.md` -- 战斗如何运作
+- `design/gdd/progression-system.md` -- 玩家如何推进/升级
+- `design/gdd/inventory-system.md` -- 物品管理
+- `design/gdd/ability-system.md` -- 玩家能力和技能
 
-### Step 2.2: Use the Game Designer Agent for Complex Mechanics
+### 步骤 2.2：使用游戏设计师 (game-designer) 智能体设计复杂机制
 
-For systems that need deep mechanical thinking, delegate to `game-designer`:
+对于需要深度机制思考的系统，委派给 `game-designer`：
 
 ```
-Ask the game-designer agent to design a crafting system that supports
-emergent recipes (players discover combinations) with a skill progression
-tied to experimentation. The system should feel rewarding without being
-grindy. Target audience is Explorers and Achievers.
+要求 game-designer 智能体设计一个制作系统，该系统支持涌现式配方（玩家发现组合），并且技能进展与实验挂钩。该系统应该让人感到有回报而不会太肝。目标受众是探索者和成就者。
 ```
 
-**What happens:** The `game-designer` agent collaborates with you to create the design:
+**会发生什么：** `game-designer` 智能体会与你协作创建设计：
 
-Agent: "I'll help design the crafting system. First, some questions:
-       - Should recipes be discovered through experimentation or taught explicitly?
-       - How punishing should failed crafting attempts be?
-       - Target audience - primarily Explorers or Achievers?"
+智能体：“我将帮助设计制作系统。首先，问几个问题：
+       - 配方是通过实验发现还是明确教授？
+       - 制作失败的惩罚应该有多严重？
+       - 目标受众 - 主要是探索者还是成就者？”
 
-User: "Discovered through experimentation. Moderate punishment - waste ingredients
-      but gain partial skill XP. Target Explorers primarily."
+用户：“通过实验发现。中等惩罚 - 浪费成分但获得部分技能 XP。主要针对探索者。”
 
-Agent: "Based on that, here are three mechanical approaches:
+智能体：“基于此，这里有三种机制方法：
 
-       **Option A: Pure Discovery** - No hints, full freedom
-       Pros: Maximum exploration reward
-       Cons: High frustration risk, may need wiki
+       **选项 A：纯粹发现** - 没有提示，完全自由
+       优点：最大化探索奖励
+       缺点：高挫败风险，可能需要查 wiki
 
-       **Option B: Hint System** - Visual cues when ingredients are compatible
-       Pros: Guided exploration, less frustration
-       Cons: Less satisfying 'eureka' moments
+       **选项 B：提示系统** - 成分兼容时的视觉提示
+       优点：引导式探索，较少挫败感
+       缺点：较少令人满足的‘顿悟’时刻
 
-       **Option C: Hybrid** - Free experimentation + optional journal hints unlocked by skill
-       Pros: Supports both playstyles, progressive scaffolding
-       Cons: More complex to implement
+       **选项 C：混合型** - 自由实验 + 通过技能解锁的可选日志提示
+       优点：支持两种游戏风格，循序渐进的脚手架
+       缺点：实现起来更复杂
 
-       I recommend Option C because it respects Explorers while providing safety nets,
-       and the journal hints can be gated behind skill progression for Achievers.
-       Which approach fits your vision?"
+       我推荐选项 C，因为它尊重探索者同时提供安全网，并且日志提示可以作为成就者的技能进度奖励。
+       哪种方法符合你的愿景？”
 
-User: "Option C sounds perfect"
+用户：“选项 C 听起来很完美”
 
-Agent: [Drafts GDD sections iteratively - Overview, Player Fantasy, Detailed Rules,
-       Formulas, Edge Cases - showing each and incorporating feedback]
+智能体：[迭代起草 GDD 各部分 - 概述，玩家幻想，详细规则，公式，边缘情况 - 展示每个部分并结合反馈]
 
-       "I need detailed formula work for success rates and skill progression curves.
-       Let me consult the systems-designer for the math."
+       “我需要计算成功率和技能进度曲线的详细公式。
+       让我咨询 systems-designer 来处理数学问题。”
 
-Agent: [After consultation] "Complete draft ready with formulas validated by
-       systems-designer. The economy-designer flagged that ingredient costs
-       need balancing - I've incorporated their recommendations.
+智能体：[咨询后] “完整的草稿已准备就绪，公式已由 systems-designer 验证。economy-designer 标记出成分成本需要平衡 - 我已经纳入了他们的建议。
 
-       May I write this to design/gdd/crafting-system.md?"
+       我可以将其写入 design/gdd/crafting-system.md 吗？”
 
-User: "Yes"
+用户：“可以”
 
-Agent: [Writes file]
+智能体：[写入文件]
 
-### Step 2.3: Design Review
+### 步骤 2.3：设计评审
 
-Before any design doc goes to programmers, run a review:
+在任何设计文档交给程序员之前，运行一次评审：
 
 ```
 /design-review design/gdd/crafting-system.md
 ```
 
-**What happens:** The skill checks the document against the 8-section
-standard, verifying:
-- Are all sections present and complete?
-- Are formulas unambiguous with defined variables?
-- Are edge cases explicitly resolved (not "TBD")?
-- Do dependencies list both directions?
-- Are acceptance criteria testable?
+**会发生什么：** 技能对照 8 部分标准检查文档，验证：
+- 所有部分都存在且完整吗？
+- 公式是否明确并带有定义的变量？
+- 边缘情况是否被明确解决（而不是写“待定 TBD”）？
+- 依赖关系是否列出了双向联系？
+- 验收标准是否可测试？
 
-Fix any issues flagged before proceeding.
+在继续之前修复标记的任何问题。
 
-### Step 2.4: Create Narrative Design (if applicable)
+### 步骤 2.4：创建叙事设计（如果适用）
 
-If your game has story, lore, or dialogue, this is when you build it:
+如果你的游戏有故事、背景传说或对话，这是你构建它的阶段：
 
-1. **World-building** -- Use `world-builder` to define factions, history,
-   geography, and rules of your world
-2. **Story structure** -- Use `narrative-director` to design story arcs,
-   character arcs, and narrative beats
-3. **Character sheets** -- Use the `narrative-character-sheet.md` template
-   for each major character
+1. **世界构建** -- 使用 `world-builder` 定义世界的派系、历史、地理和规则
+2. **故事结构** -- 使用 `narrative-director` 设计故事弧、角色弧和叙事节拍
+3. **角色卡** -- 为每个主要角色使用 `narrative-character-sheet.md` 模板
 
-The `narrative` rule (`.claude/rules/narrative.md`) enforces:
-- Lore consistency across documents
-- Canon levels (Core Canon vs Flavor vs Apocrypha)
-- Character voice profiles
-- World rule documentation
+`narrative` 规则 (`.claude/rules/narrative.md`) 强制执行：
+- 跨文档的背景传说一致性
+- 经典等级（核心正典 vs 风味设定 vs 伪典）
+- 角色声音档案
+- 世界规则文档
 
-### Step 2.5: Technical Architecture
+### 步骤 2.5：技术架构
 
-Before coding starts, make key technical decisions:
+在开始编码之前，做出关键的技术决策：
 
 ```
-/architecture-decision "State Machine vs Behavior Tree for NPC AI"
+/architecture-decision "NPC AI 使用状态机还是行为树 (State Machine vs Behavior Tree)"
 ```
 
-**What happens:** The skill guides you through creating an Architecture Decision Record:
+**会发生什么：** 技能引导你创建一个架构决策记录 (ADR)：
 
-Agent: "I'll help document this architectural decision. First, let me understand
-       the context. What's driving this decision right now?"
+智能体：“我将帮助记录这个架构决策。首先，让我了解一下上下文。现在是什么在推动这个决策？”
 
-User: "We need to choose between state machine and behavior tree for NPC AI.
-      We have 50+ enemy types planned."
+用户：“我们需要在 NPC AI 的状态机和行为树之间做出选择。我们计划有 50 多种敌人类型。”
 
-Agent: "Given 50+ enemy types, here's my analysis:
+智能体：“考虑到有 50 多种敌人类型，这是我的分析：
 
-       **Option A: Finite State Machine**
-       Pros: Simple, debuggable, less overhead
-       Cons: Becomes unwieldy with complex behaviors, hard to reuse logic
+       **选项 A：有限状态机 (Finite State Machine)**
+       优点：简单，易于调试，开销较小
+       缺点：在行为复杂时变得笨重，难以重用逻辑
 
-       **Option B: Behavior Tree**
-       Pros: Highly reusable, scales well, visual debugging
-       Cons: Steeper learning curve, slightly more overhead
+       **选项 B：行为树 (Behavior Tree)**
+       优点：高度可重用，扩展性好，可视化调试
+       缺点：学习曲线较陡，开销略大
 
-       **Option C: Utility AI**
-       Pros: Emergent behaviors, dynamic decision-making
-       Cons: Harder to debug, needs careful tuning
+       **选项 C：效用 AI (Utility AI)**
+       优点：涌现式行为，动态决策
+       缺点：难以调试，需要仔细调整
 
-       For 50+ types, I recommend Behavior Trees - the reusability and
-       scalability outweigh the learning curve.
+       对于 50 多种类型，我推荐行为树 - 其可重用性和扩展性带来的好处超过了学习曲线。
 
-       Should I create an ADR documenting this decision?"
+       我应该创建一个记录此决策的 ADR 吗？”
 
-User: "Yes, go with Behavior Trees"
+用户：“是的，就用行为树吧”
 
-Agent: [Creates ADR in docs/architecture/ with context, decision drivers,
-       all options with pros/cons, chosen option with rationale, and consequences]
+智能体：[在 docs/architecture/ 中创建 ADR，包含上下文、决策驱动因素、所有选项的优缺点、所选选项及其基本原理和后果]
 
-**For complex architectural decisions, use the `technical-director` agent:**
+**对于复杂的架构决策，请使用 `technical-director` 智能体：**
 
 ```
-Ask the technical-director agent to evaluate whether we should use an
-ECS architecture or a traditional component system for our gameplay
-entities, considering our team size (solo) and engine choice (Godot 4).
+要求 technical-director 智能体评估我们是否应该为我们的玩法实体使用 ECS 架构或传统的组件系统，考虑到我们的团队规模（单人）和引擎选择 (Godot 4)。
 ```
 
-Agent: "Let me analyze the ECS vs traditional component decision for your context:
+智能体：“让我针对你的上下文分析 ECS vs 传统组件的决定：
 
-       [Performs detailed analysis considering Godot 4's scene system, solo dev
-       workflow, learning curve, debugging tools, performance needs]
+       [进行详细分析，考虑到 Godot 4 的场景系统、单人开发工作流、学习曲线、调试工具、性能需求]
 
-       **Recommendation: Traditional Godot node-based components**
+       **建议：传统的 Godot 基于节点的组件**
 
-       Reasoning: [Detailed rationale]
+       推理：[详细理由]
 
-       Shall I create an ADR documenting this decision with full analysis?"
+       我应该创建一个包含完整分析的 ADR 来记录此决定吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Creates comprehensive ADR]
+智能体：[创建全面的 ADR]
 
-### Step 2.6: Milestone Planning
+### 步骤 2.6：里程碑规划
 
-Define your project milestones using the template:
+使用模板定义你的项目里程碑：
 
 ```
-Ask Claude to create a milestone definition using the template at
-.claude/docs/templates/milestone-definition.md
+要求 Claude 使用位于 .claude/docs/templates/milestone-definition.md 的模板创建一个里程碑定义
 ```
 
-Typical indie milestones:
-1. **Vertical Slice** -- One level, fully playable, representative quality
-2. **Alpha** -- All core systems functional, placeholder art OK
-3. **Beta** -- Content complete, all features in, polishing begins
-4. **Release Candidate** -- Bug fixes only, ready for launch
-5. **Gold** -- Ship it
+典型的独立游戏里程碑：
+1. **垂直切片 (Vertical Slice)** -- 一个关卡，完全可玩，代表最终质量
+2. **Alpha** -- 所有核心系统均可运作，可以使用占位美术资产
+3. **Beta** -- 内容完成，所有功能都在里面，开始打磨
+4. **Release Candidate (RC / 候选发布)** -- 仅修复 Bug，准备发布
+5. **Gold (进厂压盘/正式版)** -- 发布它
 
-> **When all your design documents are reviewed and your architecture is
-> decided, you're ready to start building.**
+> **当你的所有设计文档都经过审查并且确定了架构后，你就可以准备开始构建了。**
 
 ---
 
-## Phase 3: Prototyping & Validation
+## 第 3 阶段：原型制作与验证
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-Before committing to full production, you validate risky or uncertain
-mechanics with throwaway prototypes. This saves weeks of wasted production
-effort.
+在投入全面生产之前，你可以通过废弃的原型来验证有风险或不确定的机制。这可以节省数周的无效生产工作。
 
-### Step 3.1: Identify What Needs Prototyping
+### 步骤 3.1：确定需要制作原型的内容
 
-Not everything needs a prototype. Prototype when:
-- A mechanic is novel and you're not sure it's fun
-- A technical approach is risky and you're not sure it's feasible
-- Two design options both seem viable and you need to feel the difference
+并非所有东西都需要原型。在以下情况下制作原型：
+- 一个机制很新颖，你不确定它是否好玩
+- 一种技术方法有风险，你不确定它是否可行
+- 两个设计选项看起来都可行，你需要感受它们之间的差异
 
-### Step 3.2: Run the Prototype Skill
+### 步骤 3.2：运行 Prototype 技能
 
 ```
-/prototype "grappling hook movement with momentum"
+/prototype "带有动量的抓钩移动"
 ```
 
-**What happens:** The skill collaborates with you to set up the prototype:
+**会发生什么：** 技能与你协作设置原型：
 
-Agent: "Let's prototype the grappling hook movement. First, let me clarify the
-       hypothesis we're testing:
+智能体：“让我们制作抓钩移动的原型。首先，让我澄清我们要测试的假设：
 
-       - Are we testing if momentum-based grappling feels good?
-       - Or testing technical feasibility of the physics?
-       - Or comparing different control schemes?
+       - 我们是在测试基于动量的抓取是否感觉良好？
+       - 还是在测试物理特性的技术可行性？
+       - 或者比较不同的控制方案？
 
-       What's the core question this prototype needs to answer?"
+       这个原型需要回答的核心问题是什么？”
 
-User: "Testing if momentum transfer feels satisfying and creates skill expression"
+用户：“测试动量传递是否令人满意，以及是否能创造技巧表达”
 
-Agent: "Got it. Here's my proposed setup:
+智能体：“明白了。这是我建议的设置：
 
-       **Hypothesis**: Grappling hook with momentum transfer will feel satisfying
-       and create emergent movement options through skill-based physics manipulation
+       **假设**：带有动量传递的抓钩会让人感到满足，并通过基于技巧的物理操作创造涌现式的移动选项。
 
-       **Success Criteria**:
-       - Player can chain 3+ grapple points fluidly without losing momentum
-       - Momentum feels predictable enough to plan, expressive enough to surprise
-       - Players discover unintended movement tricks within 5 minutes
+       **成功标准**：
+       - 玩家可以流畅地连接 3 个以上的抓取点而不失去动量
+       - 动量感觉足够可预测以便进行计划，也足够有表现力以带来惊喜
+       - 玩家在 5 分钟内发现意想不到的移动技巧
 
-       **Prototype Scope** (1-2 hours max):
-       - Basic grapple point attachment
-       - Momentum calculation and transfer
-       - Simple test level with various grapple configurations
-       - No art, UI, or sounds - pure mechanics
+       **原型范围**（最多 1-2 小时）：
+       - 基本抓取点附着
+       - 动量计算和传递
+       - 包含各种抓取配置的简单测试关卡
+       - 没有美术、UI 或声音 - 纯粹的机制
 
-       Does this match what you want to validate?"
+       这符合你想要验证的内容吗？”
 
-User: "Perfect, but add one more criteria: can we swing around corners"
+用户：“完美，但再加一个标准：我们能绕过角落荡过去吗”
 
-Agent: "Updated success criteria to include corner swinging. Should I create
-       prototypes/grappling-hook/ and implement this?"
+智能体：“已更新成功标准以包含角落摆荡。我应该创建 prototypes/grappling-hook/ 并实现它吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Creates directory structure, README with hypothesis/criteria/status,
-       delegates to prototyper agent for minimal implementation]
+智能体：[创建目录结构、包含假设/标准/状态的 README，委派给 prototyper 智能体进行最小化实现]
 
-**Key rule:** The `prototype-code` rule (`.claude/rules/prototype-code.md`)
-intentionally relaxes coding standards for prototypes - hardcoded values OK,
-no tests required, but README with hypothesis and findings is mandatory.
+**关键规则：** `prototype-code` 规则 (`.claude/rules/prototype-code.md`) 故意放宽了原型的编码标准 - 允许硬编码值，不需要测试，但包含假设和发现的 README 是强制性的。
 
-### Step 3.3: Evaluate the Prototype
+### 步骤 3.3：评估原型
 
-Play/test the prototype and answer:
-- Does the hypothesis hold? Is it fun / feasible / better?
-- What surprised you?
-- What would change for production?
+试玩/测试原型并回答：
+- 假设成立吗？好玩/可行/更好吗？
+- 什么让你感到惊讶？
+- 为了正式生产，什么会被改变？
 
-Update the prototype README with findings and a **verdict**: Ship It, Rework,
-or Kill It.
+用你的发现和一个**裁决**更新原型 README：Ship It（采用）、Rework（重做）或 Kill It（砍掉）。
 
-### Step 3.4: Run a Playtest Report
+### 步骤 3.4：运行试玩报告 (Playtest Report)
 
-If you had others test the prototype:
+如果你让其他人测试了原型：
 
 ```
 /playtest-report
 ```
 
-This generates a structured report template covering:
-- Tester demographics and context
-- Task completion rates
-- Confusion points and friction
-- Moments of delight
-- Quantitative ratings
-- Prioritized takeaways
+这将生成一个结构化的报告模板，涵盖：
+- 测试者的人口统计和上下文
+- 任务完成率
+- 困惑点和摩擦
+- 令人愉悦的时刻
+- 定量评分
+- 优先的总结/行动项
 
-> **When your prototypes have validated (or invalidated) your riskiest
-> assumptions, you're ready for production.**
+> **当你的原型已经验证（或证伪）了你最冒险的假设时，你就可以准备进行正式生产了。**
 
 ---
 
-## Phase 4: Production Sprint Workflow
+## 第 4 阶段：生产冲刺工作流
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-This is the core production loop. You work in sprints (typically 1-2 weeks),
-implementing features, fixing bugs, and tracking progress. This phase repeats
-until your game is content-complete.
+这是核心的生产循环。你在冲刺（通常 1-2 周）中工作，实现功能，修复错误并跟踪进度。这个阶段会不断重复，直到你的游戏内容完成。
 
-### Step 4.1: Create Your First Sprint
+### 步骤 4.1：创建你的第一个冲刺
 
 ```
 /sprint-plan new
 ```
 
-**What happens:** The skill delegates to `producer` to collaborate on sprint planning:
+**会发生什么：** 技能委派给 `producer` 来协作进行冲刺规划：
 
-Agent: "Let's plan your sprint. First, what's your primary goal for this sprint?
-       (One sentence that defines success)"
+智能体：“让我们计划你的冲刺。首先，你这个冲刺的首要目标是什么？
+       （用一句话定义成功）”
 
-User: "Implement core combat system with basic attacks and health"
+用户：“实现包含基本攻击和生命值的核心战斗系统”
 
-Agent: "How much time do you have available this sprint? (hours or days)"
+智能体：“你在这个冲刺中有多少可用时间？（小时或天）”
 
-User: "20 hours over 2 weeks"
+用户：“2周内 20 小时”
 
-Agent: "Based on 'core combat system' I'm breaking this into tasks. Here's my
-       proposed structure:
+智能体：“基于‘核心战斗系统’，我将其分解为任务。这是我建议的结构：
 
-       **Must Have** (sprint fails without these):
-       - Damage calculation system (design/gdd/combat-system.md formulas)
-       - Health component with damage handling
-       - Basic attack input and execution
-       - Unit tests for damage calculation
+       **必须拥有 (Must Have)**（没有这些冲刺就会失败）：
+       - 伤害计算系统（参考 design/gdd/combat-system.md 的公式）
+       - 包含伤害处理的健康(Health)组件
+       - 基本攻击输入和执行
+       - 伤害计算的单元测试
 
-       **Should Have** (important but can slip):
-       - Hit reactions and feedback VFX
-       - Death state handling
-       - Combat stat data files
+       **应该拥有 (Should Have)**（重要但可以推迟）：
+       - 击中反应和反馈 VFX
+       - 死亡状态处理
+       - 战斗属性数据文件
 
-       **Nice to Have** (if time permits):
-       - Attack combo system
-       - Damage numbers UI
+       **最好拥有 (Nice to Have)**（如果时间允许）：
+       - 攻击连击系统
+       - 伤害数字 UI
 
-       **Risks I see**:
-       - No combat design doc exists yet (blocker - need to create first)
-       - VFX requires technical-artist involvement
+       **我看到的风险**：
+       - 目前还没有战斗设计文档（阻塞项 - 需要先创建）
+       - VFX 需要 technical-artist 参与
 
-       Does this task breakdown match your vision? Any tasks to add/remove/reprioritize?"
+       这个任务分解符合你的愿景吗？有什么任务需要添加/删除/重新排定优先级的吗？”
 
-User: "Move combo system to Should Have - it's important for feel"
+用户：“将连击系统移到‘应该拥有’ - 它对游戏手感很重要”
 
-Agent: "Updated. Should I create production/sprints/sprint-01.md with this plan?"
+智能体：“已更新。我应该创建包含此计划的 production/sprints/sprint-01.md 吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Creates sprint plan with goal, categorized tasks, 20hr capacity estimate,
-       risk register, and dependencies]
+智能体：[创建冲刺计划，包含目标、分类任务、20小时容量预估、风险登记册和依赖项]
 
-### Step 4.2: The Daily Work Loop
+### 步骤 4.2：每日工作循环
 
-Each session follows this pattern:
+每个会话都遵循此模式：
 
 ```
-1. Start a Claude Code session
-   (session-start hook shows branch, sprint status, recent commits)
+1. 启动一个 Claude Code 会话
+   (session-start 钩子会显示分支、冲刺状态、最近的提交)
 
-2. Pick a task from the sprint plan
-   ("I'm working on the combat damage calculation system")
+2. 从冲刺计划中挑选一个任务
+   ("我正在处理战斗伤害计算系统")
 
-3. Claude identifies the right agent(s) to help
-   - game-designer if the design needs work
-   - gameplay-programmer for implementation
-   - systems-designer for formula details
+3. Claude 识别出正确的智能体来提供帮助
+   - game-designer (如果设计需要调整)
+   - gameplay-programmer (进行实现)
+   - systems-designer (处理公式细节)
 
-4. Implement the feature (see Phase 5 for details)
+4. 实现功能（详见第 5 阶段）
 
-5. Write tests (verification-driven development)
+5. 编写测试（验证驱动开发）
 
-6. Commit your work
-   (validate-commit hook checks for design doc references,
-    valid JSON data, no hardcoded values)
+6. 提交你的工作
+   (validate-commit 钩子检查设计文档引用、有效的 JSON 数据、无硬编码值)
 
-7. Repeat until the session's context is getting full (~65-70%)
+7. 重复，直到会话的上下文变得拥挤（~65-70%）
 
-8. /clear to start fresh, or compact to continue
+8. 运行 /clear 重新开始，或者 compact(压缩) 继续
 ```
 
-### Step 4.3: Sprint Tracking
+### 步骤 4.3：冲刺跟踪
 
-Check on sprint progress anytime:
+随时检查冲刺进度：
 
 ```
 /sprint-plan status
 ```
 
-If scope is growing:
+如果范围在扩大：
 
 ```
 /scope-check production/sprints/sprint-03.md
 ```
 
-This compares current scope against the original plan and flags:
-- Tasks added since sprint start
-- Scope increase percentage
-- Recommendations for what to cut
+这将当前范围与原始计划进行比较，并标记：
+- 自冲刺开始以来添加的任务
+- 范围增加的百分比
+- 关于应该削减什么的建议
 
-### Step 4.4: Sprint Review & Retrospective
+### 步骤 4.4：冲刺回顾与复盘
 
-At the end of a sprint:
+在冲刺结束时：
 
 ```
 /retrospective
 ```
 
-This analyzes:
-- What was planned vs. what was completed
-- Velocity (tasks/points completed)
-- What went well
-- What went poorly
-- Blockers encountered
-- Actionable improvements for next sprint
+这将分析：
+- 计划了什么 vs 完成了什么
+- 速率（完成的任务/点数）
+- 哪些方面做得好
+- 哪些方面做得不好
+- 遇到的障碍
+- 下个冲刺的可执行改进项
 
-Then plan the next sprint:
+然后计划下一个冲刺：
 
 ```
 /sprint-plan new
 ```
 
-The new sprint incorporates carry-over tasks, retrospective learnings, and
-updated priorities.
+新的冲刺包含了结转的任务、复盘学习到的内容和更新的优先级。
 
-### Step 4.5: Milestone Reviews
+### 步骤 4.5：里程碑审查
 
-At milestone checkpoints:
+在里程碑检查点：
 
 ```
 /milestone-review "alpha"
 ```
 
-This produces a comprehensive report:
-- Feature completeness percentage
-- Quality metrics (bug counts, test coverage)
-- Risk assessment
-- Go/no-go recommendation
-- Action items to reach the milestone
+这会生成一份综合报告：
+- 功能完成度百分比
+- 质量指标（Bug 数量、测试覆盖率）
+- 风险评估
+- 继续/不继续 (Go/no-go) 的建议
+- 达成里程碑的行动项
 
 ---
 
-## Phase 5: Implementation Deep-Dive
+## 第 5 阶段：实现深潜
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-This is where code gets written. The agent system ensures code quality through
-path-specific rules, automated hooks, and structured delegation.
+这是编写代码的地方。智能体系统通过特定路径的规则、自动钩子和结构化委派来确保代码质量。
 
-### Step 5.1: Single-System Implementation
+### 步骤 5.1：单系统实现
 
-For a single gameplay system (e.g., "implement the damage calculation"):
+对于单一的玩法系统（例如，“实现伤害计算”）：
 
 ```
-Ask the gameplay-programmer agent to implement the damage calculation
-system as specified in design/gdd/combat-system.md. The formulas are in
-section 4. Use the project's data-driven approach with config files in
-assets/data/.
+要求 gameplay-programmer 智能体实现 design/gdd/combat-system.md 中指定的伤害计算系统。公式在第 4 节。使用项目的数据驱动方法，配置文件在 assets/data/ 中。
 ```
 
-**What happens:** The `gameplay-programmer` agent collaborates on implementation:
+**会发生什么：** `gameplay-programmer` 智能体会就实现进行协作：
 
-Agent: "I've read design/gdd/combat-system.md. Before implementing, I need to
-       clarify a few details:
+智能体：“我已经阅读了 design/gdd/combat-system.md。在实现之前，我需要澄清几个细节：
 
-       Section 4 shows the damage formula: `base_damage * (1 + attack_stat * 0.1) * type_modifier`
+       第 4 节显示了伤害公式：`base_damage * (1 + attack_stat * 0.1) * type_modifier`
 
-       Questions:
-       - Should attack_stat be clamped to a max value?
-       - Where should type_modifiers live - per weapon or per damage type?
-       - Do you want damage rounding (floor/ceil/round)?
+       问题：
+       - attack_stat 应该被限制在一个最大值吗？
+       - type_modifiers 应该存放在哪里 - 按武器还是按伤害类型？
+       - 你希望如何处理伤害的舍入（向下取整/向上取整/四舍五入）？
 
-       Also, I don't see a design doc for the health component yet. Should I
-       create a minimal one or do you want to design that separately?"
+       另外，我还没有看到健康 (health) 组件的设计文档。我应该创建一个极简的文档，还是你想单独设计它？”
 
-User: "Clamp attack_stat to 0-100. Type modifiers per damage type. Round down.
-      Create minimal health doc - just current/max HP and damage handling."
+用户：“将 attack_stat 限制在 0-100。修饰符按伤害类型存放。向下取整。创建极简的 health 文档 - 只有当前/最大 HP 和伤害处理。”
 
-Agent: "Got it. Here's my implementation approach:
+智能体：“明白了。这是我的实现方法：
 
-       **Files to create**:
-       - src/gameplay/combat/damage_calculator.gd (core formula logic)
-       - src/gameplay/combat/health_component.gd (HP tracking)
-       - assets/data/combat_damage.json (base damage values, type modifiers)
-       - design/gdd/health-system.md (minimal doc)
+       **要创建的文件**：
+       - src/gameplay/combat/damage_calculator.gd（核心公式逻辑）
+       - src/gameplay/combat/health_component.gd（HP 跟踪）
+       - assets/data/combat_damage.json（基础伤害值，类型修饰符）
+       - design/gdd/health-system.md（极简文档）
 
-       **Architecture**:
-       - DamageCalculator as stateless utility (testable)
-       - HealthComponent as node component (signals for damage/death)
-       - All values from config file (gameplay-code rule)
+       **架构**：
+       - DamageCalculator 作为无状态工具类（可测试）
+       - HealthComponent 作为节点组件（用于伤害/死亡的信号）
+       - 所有值来自配置文件（gameplay-code 规则）
 
-       May I proceed with implementation?"
+       我可以继续进行实现吗？”
 
-User: "Yes"
+用户：“可以”
 
-Agent: [Implements with automatic rule enforcement - data-driven values, delta time
-       independence, signal-based communication, dependency injection for testing]
+智能体：[在自动规则强制执行下进行实现 - 数据驱动的值，独立于 delta time，基于信号的通信，用于测试的依赖注入]
 
-       "Implementation complete. Files created:
+       “实现完成。已创建文件：
        - src/gameplay/combat/damage_calculator.gd
        - src/gameplay/combat/health_component.gd
-       - assets/data/combat_damage.json (validated JSON structure)
+       - assets/data/combat_damage.json（已验证 JSON 结构）
        - design/gdd/health-system.md
 
-       Ready for testing. Should I draft unit tests?"
+       准备好测试了。我应该起草单元测试吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Writes tests]
+智能体：[编写测试]
 
-### Step 5.2: Multi-System Feature (Team Orchestration)
+### 步骤 5.2：多系统功能（团队编排）
 
-For features that span multiple domains, use a team skill:
-
-```
-/team-combat "healing ability with HoT (heal-over-time) and cleanse"
-```
-
-**What happens:** The team skill orchestrates collaborative 6-phase development:
-
-**Phase 1 - Design**:
-Agent (game-designer): "I'll design the healing ability. Questions:
-       - Should HoT stack or refresh duration?
-       - What debuffs should cleanse remove - all, or specific categories?
-       - Mana cost scaling with heal amount?"
-
-User: [Answers questions]
-
-Agent: [Creates design doc, shows draft] "Design ready. Approve to proceed to architecture?"
-
-User: "Approved"
-
-**Phase 2 - Architecture**:
-Agent (gameplay-programmer): "Here's my proposed code structure:
-       - HealAbility class extending BaseAbility
-       - HoT as separate buff component (reusable)
-       - Cleanse as utility function (may be used elsewhere)
-
-       This work or want changes?"
-
-User: "Approved"
-
-**Phase 3 - Parallel Implementation**:
-Agent (coordinator): "Starting parallel implementation:
-       - gameplay-programmer: HealAbility + HoT buff code
-       - ai-programmer: AI logic for when NPCs should use heal
-       - technical-artist: HoT VFX particle spec
-       - sound-designer: Heal cast and HoT tick SFX spec
-
-       I'll check back when all are complete."
-
-[Each specialist asks clarifying questions and shows their work before finalizing]
-
-**Phase 4 - Integration**:
-Agent (gameplay-programmer): "All components ready. Integrating now..."
-       [Shows integrated result] "Working in test scene. Ready for validation?"
-
-**Phase 5 - Validation**:
-Agent (qa-tester): "Testing against acceptance criteria from design doc..."
-       [Reports results] "2 edge cases found: [details]. Should we fix or defer?"
-
-User: "Fix the critical one, defer the other"
-
-**Phase 6 - Report**:
-Agent (coordinator): "Feature complete. Status:
-       ✓ Design, architecture, implementation, integration done
-       ✓ Critical bugs fixed
-       - 1 minor edge case deferred to backlog
-       Ready to merge."
-
-Other team skills work similarly:
-- `/team-narrative` -- Story content from structure to written dialogue
-- `/team-ui` -- UI feature from wireframe to polished implementation
-- `/team-level` -- Level from layout to fully dressed with encounters
-- `/team-audio` -- Audio from direction to implemented events
-
-### Step 5.3: AI Systems
-
-For NPC behavior, pathfinding, or decision-making:
+对于跨越多个领域的功能，请使用团队技能：
 
 ```
-Ask the ai-programmer agent to implement a patrol/investigate/chase
-behavior tree for enemy NPCs as specified in design/gdd/enemy-ai.md.
+/team-combat "带有 HoT (持续治疗) 和净化的治疗能力"
 ```
 
-**What happens:** The `ai-programmer` agent asks clarifying questions before implementing:
+**会发生什么：** 团队技能编排协作式的 6 阶段开发：
 
-Agent: "I've read design/gdd/enemy-ai.md. Before building the behavior tree, I need
-       to clarify some behaviors:
+**第 1 阶段 - 设计**：
+智能体 (game-designer)：“我将设计这个治疗能力。问题：
+       - HoT 是叠加还是刷新持续时间？
+       - 净化应该移除哪些减益效果 - 全部，还是特定类别？
+       - 法力消耗是否随治疗量缩放？”
 
-       - During patrol, should NPCs stop at waypoints or continuous loop?
-       - For investigate state: how long should they search before returning to patrol?
-       - Chase transition: should they chase immediately on sight or require 'confirmation time'?
-       - What happens if player breaks line-of-sight during chase?
+用户：[回答问题]
 
-       Also, I see performance budget is 2ms/frame for all AI. How many NPCs will
-       be active simultaneously (worst case)?"
+智能体：[创建设计文档，展示草稿] “设计准备就绪。批准进入架构阶段吗？”
 
-User: "Stop at waypoints for 2 seconds. Search for 8 seconds. Immediate chase on sight.
-      Break LOS = return to last known position, search there, then investigate.
-      Max 15 NPCs active."
+用户：“批准”
 
-Agent: "Got it. That gives me ~0.13ms per NPC. I'll use a hierarchical behavior tree
-       with shared pathfinding queries to stay under budget.
+**第 2 阶段 - 架构**：
+智能体 (gameplay-programmer)：“这是我建议的代码结构：
+       - 继承自 BaseAbility 的 HealAbility 类
+       - HoT 作为一个单独的 buff 组件（可重用）
+       - 净化作为工具函数（可能在其他地方使用）
 
-       My approach:
-       - Root selector: Chase > Investigate > Patrol
-       - All timing/ranges from assets/data/enemy_ai.json (data-driven per ai-code rule)
-       - Debug visualization showing current state + detection radius
-       - Telegraph attacks with 0.5s windup (visible to player)
+       这个可以吗，还是需要修改？”
 
-       Approve this approach?"
+用户：“批准”
 
-User: "Yes"
+**第 3 阶段 - 并行实现**：
+智能体 (coordinator)：“开始并行实现：
+       - gameplay-programmer: HealAbility + HoT buff 代码
+       - ai-programmer: NPC 何时应该使用治疗的 AI 逻辑
+       - technical-artist: HoT VFX 粒子规格
+       - sound-designer: 治疗施放和 HoT 跳字的 SFX 规格
 
-Agent: [Implements with rule enforcement: 2ms budget, data-driven params, debug viz,
-       telegraphed intentions]
+       等所有人都完成后我会回来检查。”
 
-       "Implementation complete. Tested with 20 NPCs - running at 1.8ms/frame.
-       Debug visualization shows state colors (green=patrol, yellow=investigate,
-       red=chase). Ready for review?"
+[每个专家提出澄清性问题，并在最终确定前展示他们的工作]
 
-The `ai-code` rule automatically enforces performance budgets, data-driven parameters,
-debug visualization, and player-fair behavior.
+**第 4 阶段 - 集成**：
+智能体 (gameplay-programmer)：“所有组件准备就绪。现在进行集成...”
+       [展示集成结果] “在测试场景中运行。准备好验证了吗？”
 
-### Step 5.4: Engine-Specific Work
+**第 5 阶段 - 验证**：
+智能体 (qa-tester)：“正在根据设计文档的验收标准进行测试...”
+       [报告结果] “发现了 2 个边缘情况：[细节]。我们应该修复还是推迟？”
 
-When you need engine-specific expertise:
+用户：“修复关键的那个，推迟另一个”
 
-```
-# For Godot:
-Ask the godot-specialist agent to review our scene tree architecture
-and suggest improvements for performance and maintainability.
+**第 6 阶段 - 报告**：
+智能体 (coordinator)：“功能完成。状态：
+       ✓ 设计，架构，实现，集成已完成
+       ✓ 关键 Bug 已修复
+       - 1 个次要边缘情况推迟到待办事项中
+       准备合并。”
 
-# For a specific subsystem:
-Ask the godot-gdscript-specialist to refactor our signal architecture
-to reduce coupling between the combat and UI systems.
-```
+其他团队技能的运作方式类似：
+- `/team-narrative` -- 从结构到编写对话的故事内容
+- `/team-ui` -- 从线框图到完善实现的 UI 功能
+- `/team-level` -- 从布局到带有遭遇战的完整装饰关卡
+- `/team-audio` -- 从方向到已实现事件的音频
 
-Engine specialists know:
-- Engine-specific patterns and anti-patterns
-- Performance optimization techniques for that engine
-- Proper use of engine subsystems (Godot signals, Unity Addressables, UE GAS)
-- When to use native extensions vs scripting
+### 步骤 5.3：AI 系统
 
-### Step 5.5: Architecture Decision Records
-
-When you face a significant technical choice during implementation:
+对于 NPC 行为、寻路或决策制定：
 
 ```
-/architecture-decision "Event Bus vs Direct Signals for System Communication"
+要求 ai-programmer 智能体按照 design/gdd/enemy-ai.md 中的指定，为敌方 NPC 实现一个巡逻/调查/追逐行为树。
 ```
 
-This documents the decision so future-you (or future contributors) understand
-*why* things were built this way.
+**会发生什么：** `ai-programmer` 智能体在实现之前会提出澄清性问题：
 
-### Step 5.6: Code Review
+智能体：“我已经阅读了 design/gdd/enemy-ai.md。在构建行为树之前，我需要澄清一些行为：
 
-After implementing a feature:
+       - 在巡逻期间，NPC 应该在路点停止还是连续循环？
+       - 对于调查状态：在返回巡逻之前他们应该搜索多久？
+       - 追逐转换：他们是一看到就立即追逐，还是需要‘确认时间’？
+       - 如果玩家在追逐期间打破视线会发生什么？
+
+       另外，我看到所有 AI 的性能预算是 2ms/帧。最多会有多少个 NPC 同时处于活动状态（最坏情况）？”
+
+用户：“在路点停止 2 秒。搜索 8 秒。一看到就立即追逐。打破视线 = 返回最后已知位置，在那里搜索，然后调查。最多 15 个 NPC 活跃。”
+
+智能体：“明白了。这给了我每个 NPC 约 0.13ms 的预算。我将使用带有共享寻路查询的分层行为树，以保持在预算内。
+
+       我的方法：
+       - 根选择器 (Root selector)：追逐 > 调查 > 巡逻
+       - 所有时间/范围来自 assets/data/enemy_ai.json（根据 ai-code 规则数据驱动）
+       - 显示当前状态 + 侦测半径的调试可视化
+       - 攻击预警有 0.5s 前摇（玩家可见）
+
+       批准这个方法吗？”
+
+用户：“是的”
+
+智能体：[在强制执行规则下进行实现：2ms 预算，数据驱动的参数，调试可视化，带有预警的意图]
+
+       “实现完成。用 20 个 NPC 进行了测试 - 以 1.8ms/帧运行。
+       调试可视化显示了状态颜色（绿色=巡逻，黄色=调查，红色=追逐）。
+       准备好审查了吗？”
+
+`ai-code` 规则自动强制执行性能预算、数据驱动参数、调试可视化和对玩家公平的行为。
+
+### 步骤 5.4：引擎特定的工作
+
+当你需要引擎特定的专业知识时：
+
+```
+# 对于 Godot：
+要求 godot-specialist 智能体审查我们的场景树架构，并提出改进性能和可维护性的建议。
+
+# 对于特定子系统：
+要求 godot-gdscript-specialist 重构我们的信号架构，以减少战斗和 UI 系统之间的耦合。
+```
+
+引擎专家知道：
+- 引擎特定的模式和反模式
+- 针对该引擎的性能优化技术
+- 引擎子系统的正确使用（Godot signals, Unity Addressables, UE GAS）
+- 何时使用原生扩展 vs 脚本
+
+### 步骤 5.5：架构决策记录 (ADR)
+
+当你在实现过程中面临重大的技术选择时：
+
+```
+/architecture-decision "系统通信使用事件总线 (Event Bus) 还是直接信号 (Direct Signals)"
+```
+
+这会记录下该决策，以便未来的你（或未来的贡献者）理解*为什么*事情是这样构建的。
+
+### 步骤 5.6：代码审查
+
+在实现功能之后：
 
 ```
 /code-review src/gameplay/combat/damage_calculator.gd
 ```
 
-**What happens:** The skill performs collaborative architectural review:
+**会发生什么：** 该技能执行协作式的架构审查：
 
-Agent: "Reviewing src/gameplay/combat/damage_calculator.gd...
+智能体：“正在审查 src/gameplay/combat/damage_calculator.gd...
 
-       **Architectural Compliance**:
-       ✓ Matches ADR-003 (stateless utility pattern)
-       ✓ Data-driven values (gameplay-code rule)
-       ✗ Issue: Direct reference to HealthComponent - breaks dependency injection
+       **架构合规性**：
+       ✓ 符合 ADR-003（无状态工具模式）
+       ✓ 数据驱动的值（gameplay-code 规则）
+       ✗ 问题：直接引用了 HealthComponent - 破坏了依赖注入
 
-       **SOLID Principles**:
-       ✓ Single Responsibility - only calculates damage
-       ✗ Dependency Inversion - tightly coupled to HealthComponent type
+       **SOLID 原则**：
+       ✓ 单一职责 - 只计算伤害
+       ✗ 依赖反转 - 与 HealthComponent 类型紧密耦合
 
-       **Testability**:
-       ✗ Hard to mock HealthComponent dependency
+       **可测试性**：
+       ✗ 很难 mock HealthComponent 依赖
 
-       **Performance**:
-       ✓ No allocations in hot path
-       ⚠ Warning: Type lookup in dictionary every call - consider caching
+       **性能**：
+       ✓ 热路径中无内存分配
+       ⚠ 警告：每次调用都在字典中查找类型 - 考虑缓存
 
-       **Recommendations**:
-       1. HIGH: Add interface for HealthComponent to enable mocking
-       2. MEDIUM: Cache type modifier lookups
-       3. LOW: Add null checks for edge cases
+       **建议**：
+       1. 高优先级：为 HealthComponent 添加接口以启用 mock
+       2. 中优先级：缓存类型修饰符的查找
+       3. 低优先级：为边缘情况添加空值检查
 
-       Should I show you how to fix issue #1 (dependency injection)?"
+       我应该向你展示如何修复问题 #1（依赖注入）吗？”
 
-User: "Yes, show me"
+用户：“是的，展示给我看”
 
-Agent: [Shows refactored code with interface]
+智能体：[展示带有接口的重构代码]
 
-       "This change lets you pass any object with take_damage(), making it testable.
-       Approve this refactor?"
+       “这个改变让你可以传递任何具有 take_damage() 的对象，使其变得可测试。
+       批准这个重构吗？”
 
-User: "Approved"
+用户：“批准”
 
-Agent: [Applies changes] "Code review complete. All high-priority issues resolved."
+智能体：[应用更改] “代码审查完成。所有高优先级问题已解决。”
 
 ---
 
-## Phase 6: Testing & Quality Assurance
+## 第 6 阶段：测试与质量保证
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-Testing runs throughout production, not just at the end. The system supports
-test-driven development with automated enforcement.
+测试贯穿于整个生产过程，而不仅仅是在最后。系统支持带有自动化强制执行的测试驱动开发。
 
-### Step 6.1: Write Tests First (Verification-Driven Development)
+### 步骤 6.1：测试先行（验证驱动开发）
 
-The project enforces **verification-driven development**: write tests before
-or alongside implementation, not after.
+本项目强制执行 **验证驱动开发**：在实现之前或与实现同时编写测试，而不是在实现之后。
 
-The `test-standards` rule (`.claude/rules/test-standards.md`) enforces:
-- Test naming: `test_[system]_[scenario]_[expected_result]`
-- Structure: Arrange / Act / Assert
-- No external state dependencies
-- Tests clean up after themselves
-- Each test file mirrors the source file it tests
+`test-standards` 规则 (`.claude/rules/test-standards.md`) 强制执行：
+- 测试命名：`test_[系统]_[场景]_[预期结果]`
+- 结构：准备 (Arrange) / 执行 (Act) / 断言 (Assert)
+- 没有外部状态依赖
+- 测试自己清理现场
+- 每个测试文件都镜像它测试的源文件
 
 ```
-Ask the qa-tester agent to write test cases for the damage calculation
-system based on the acceptance criteria in design/gdd/combat-system.md.
+要求 qa-tester 智能体基于 design/gdd/combat-system.md 中的验收标准，为伤害计算系统编写测试用例。
 ```
 
-**What happens:** The `qa-tester` agent collaborates on test case creation:
+**会发生什么：** `qa-tester` 智能体协作创建测试用例：
 
-Agent: "I've read the acceptance criteria from design/gdd/combat-system.md. Before
-       writing tests, let me confirm the test scope:
+智能体：“我已经阅读了 design/gdd/combat-system.md 中的验收标准。在编写测试之前，让我确认一下测试范围：
 
-       From the acceptance criteria, I see:
-       - Base damage formula must produce expected values
-       - Type modifiers apply correctly
-       - Edge case: attack_stat clamped at 0-100
-       - Edge case: negative damage becomes 0
+       从验收标准中，我看到：
+       - 基础伤害公式必须产生预期值
+       - 类型修饰符正确应用
+       - 边缘情况：attack_stat 限制在 0-100
+       - 边缘情况：负伤害变为 0
 
-       Questions:
-       - Should I include integration tests with HealthComponent or just unit tests?
-       - Do you want performance tests (e.g., 1000 calculations < Xms)?
-       - Any specific edge cases beyond those in the doc?"
+       问题：
+       - 我应该包含与 HealthComponent 的集成测试还是仅进行单元测试？
+       - 你需要性能测试吗（例如，1000 次计算 < Xms）？
+       - 除了文档中提到的之外，还有什么具体的边缘情况吗？”
 
-User: "Unit tests only for now. Add performance test - target 10,000 calcs < 1ms.
-      Also test what happens with invalid damage types."
+用户：“目前只有单元测试。添加性能测试 - 目标 10,000 次计算 < 1ms。还要测试遇到无效伤害类型时会发生什么。”
 
-Agent: "Got it. Here's my test plan:
+智能体：“明白了。这是我的测试计划：
 
-       **Unit Tests**:
-       - test_damage_basic_calculation (base formula, known values)
-       - test_damage_type_modifiers (each modifier from config)
-       - test_damage_attack_stat_clamping (below 0, above 100)
+       **单元测试**：
+       - test_damage_basic_calculation (基础公式，已知值)
+       - test_damage_type_modifiers (来自 config 的每个修饰符)
+       - test_damage_attack_stat_clamping (低于 0，高于 100)
        - test_damage_negative_becomes_zero
-       - test_damage_invalid_type (undefined type in config)
-       - test_damage_rounding (verify floor behavior)
+       - test_damage_invalid_type (config 中未定义的类型)
+       - test_damage_rounding (验证向下取整行为)
 
-       **Performance Test**:
+       **性能测试**：
        - test_damage_performance_10k_calculations
 
-       Approve this test suite?"
+       批准这个测试套件吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Writes tests following test-standards rule: proper naming, Arrange/Act/Assert
-       structure, no external dependencies, cleanup]
+智能体：[遵循 test-standards 规则编写测试：正确的命名、Arrange/Act/Assert 结构、无外部依赖、清理]
 
-       "Test suite complete. All 7 tests written. Ready to run?"
+       “测试套件完成。7 个测试全部编写完毕。准备好运行了吗？”
 
-### Step 6.2: Bug Reporting
+### 步骤 6.2：错误报告
 
-When you find a bug:
-
-```
-/bug-report "Healing spell applies damage instead of healing when
-target has a shield buff active"
-```
-
-This creates a structured bug report with:
-- Severity (Critical / Major / Minor / Cosmetic)
-- Priority (P0-P4)
-- Steps to reproduce
-- Expected vs actual behavior
-- System/component affected
-- Related design doc
-
-### Step 6.3: Test Planning
-
-For milestone validation:
+当你发现 Bug 时：
 
 ```
-Ask the qa-lead agent to create a test plan for the Alpha milestone,
-covering combat, progression, and UI systems.
+/bug-report "当目标带有护盾 buff 处于激活状态时，治疗法术会造成伤害而不是治疗"
 ```
 
-**What happens:** The `qa-lead` agent collaborates on comprehensive test planning:
+这将创建一个结构化的 Bug 报告，包含：
+- 严重程度 (Critical / Major / Minor / Cosmetic)
+- 优先级 (P0-P4)
+- 重现步骤
+- 预期行为与实际行为对比
+- 受影响的系统/组件
+- 相关的设计文档
 
-Agent: "I'll create a test plan for the Alpha milestone. First, let me understand
-       the scope:
+### 步骤 6.3：测试计划
 
-       From the milestone definition, I see these systems are in scope:
-       - Combat system
-       - Progression system
-       - UI systems
+对于里程碑验证：
 
-       Questions:
-       - What platforms are we testing? (Windows, Linux, Mac, mobile?)
-       - What's our target performance? (60fps? 30fps?)
-       - Any known risky areas that need extra test coverage?
-       - Timeline - when does testing need to complete?"
+```
+要求 qa-lead 智能体为 Alpha 里程碑创建一个测试计划，涵盖战斗、进度和 UI 系统。
+```
 
-User: "Windows and Linux. Target 60fps. Combat AI is risky - lots of edge cases.
-      Testing deadline is end of next week."
+**会发生什么：** `qa-lead` 智能体协作进行全面的测试计划：
 
-Agent: "Got it. Here's my proposed test plan structure:
+智能体：“我将为 Alpha 里程碑创建一个测试计划。首先，让我了解一下范围：
 
-       **Functional Tests** (3 days):
-       - Combat: Damage calculation, status effects, death states, AI behavior
-       - Progression: XP gain, level-up, skill unlocks, stat increases
-       - UI: Menus, HUD, inventory, settings
+       从里程碑定义中，我看到这些系统在范围内：
+       - 战斗系统
+       - 进度系统
+       - UI 系统
 
-       **Edge Case Tests** (1 day):
-       - Combat AI: Line-of-sight breaks, pathfinding failures, stuck states
-       - Boundary conditions: Max level, inventory full, negative damage
+       问题：
+       - 我们测试哪些平台？（Windows, Linux, Mac, 移动端？）
+       - 我们的目标性能是什么？（60fps？30fps？）
+       - 有没有已知的高风险区域需要额外的测试覆盖？
+       - 时间线 - 测试需要在什么时候完成？”
 
-       **Regression Suite** (1 day):
-       - Re-run all previous milestone tests
+用户：“Windows 和 Linux。目标 60fps。战斗 AI 风险很高 - 有很多边缘情况。测试截止日期是下周结束。”
 
-       **Performance Benchmarks** (1 day):
-       - 60fps with 15 enemies, complex VFX
-       - Memory under 2GB
-       - Load times under 5s
+智能体：“明白了。这是我建议的测试计划结构：
 
-       **Platform Tests** (1 day):
+       **功能测试**（3天）：
+       - 战斗：伤害计算，状态效果，死亡状态，AI 行为
+       - 进度：XP 获取，升级，技能解锁，属性提升
+       - UI：菜单，HUD，物品栏，设置
+
+       **边缘情况测试**（1天）：
+       - 战斗 AI：视线中断，寻路失败，卡住状态
+       - 边界条件：最高等级，物品栏满，负伤害
+
+       **回归套件**（1天）：
+       - 重新运行所有以前里程碑的测试
+
+       **性能基准测试**（1天）：
+       - 15 个敌人，复杂 VFX 下达到 60fps
+       - 内存低于 2GB
+       - 加载时间低于 5s
+
+       **平台测试**（1天）：
        - Windows 10/11
        - Ubuntu 22.04 LTS
 
-       This fits the timeline. Approve or adjust?"
+       这符合时间线。批准还是调整？”
 
-User: "Approved"
+用户：“批准”
 
-Agent: [Creates detailed test plan using test-plan.md template]
+智能体：[使用 test-plan.md 模板创建详细的测试计划]
 
-### Step 6.4: Balance Testing
+### 步骤 6.4：平衡性测试
 
-After implementing economy or progression systems:
+在实现经济或进度系统之后：
 
 ```
 /balance-check assets/data/combat_damage.json
 ```
 
-This analyzes your balance data for:
-- Statistical outliers
-- Broken progression curves
-- Degenerate strategies (one option dominates all others)
-- Economy imbalances (inflation, deflation, exploits)
+这会分析你的平衡数据以寻找：
+- 统计异常值
+- 损坏的进度曲线
+- 退化策略（一个选项支配所有其他选项）
+- 经济失衡（通货膨胀，通货紧缩，漏洞）
 
 ---
 
-## Phase 7: Polish & Optimization
+## 第 7 阶段：打磨与优化
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-Your game is feature-complete. Now you make it *good*. This phase focuses on
-performance, visual polish, audio, and feel.
+你的游戏功能已经完成了。现在你要让它变得*优秀*。这个阶段专注于性能、视觉打磨、音频和手感。
 
-### Step 7.1: Performance Profiling
+### 步骤 7.1：性能分析
 
 ```
 /perf-profile
 ```
 
-**What happens:** The skill guides you through structured performance profiling:
+**会发生什么：** 技能引导你完成结构化的性能分析：
 
-Agent: "Starting performance profiling. First, let's establish your targets:
-       - Target FPS?
-       - Target memory limit?
-       - Target platform(s)?"
+智能体：“开始性能分析。首先，让我们建立你的目标：
+       - 目标 FPS？
+       - 目标内存限制？
+       - 目标平台？”
 
-User: "60fps on mid-range PC. Under 2GB RAM. Windows/Linux."
+用户：“中端 PC 上 60fps。低于 2GB RAM。Windows/Linux。”
 
-Agent: "Running profiler on current build...
+智能体：“在当前构建上运行分析器...
 
-       **Current Performance**:
-       - Average FPS: 48
-       - Frame time: 20.8ms (target: 16.6ms for 60fps)
-       - Memory: 2.4GB (400MB over target)
+       **当前性能**：
+       - 平均 FPS: 48
+       - 帧时间: 20.8ms（目标: 60fps 需要 16.6ms）
+       - 内存: 2.4GB（超出目标 400MB）
 
-       **Bottlenecks Identified** (ranked by impact):
-       1. Combat AI: 8.2ms/frame (49% of frame time) - HIGH PRIORITY
-       2. Particle VFX: 3.1ms/frame (18% of frame time) - MEDIUM
-       3. UI rendering: 2.8ms/frame (17% of frame time) - MEDIUM
-       4. Physics: 1.9ms/frame (11% of frame time) - LOW
+       **识别出的瓶颈**（按影响排序）：
+       1. 战斗 AI: 8.2ms/帧（占帧时间的 49%）- 高优先级
+       2. 粒子 VFX: 3.1ms/帧（占帧时间的 18%）- 中优先级
+       3. UI 渲染: 2.8ms/帧（占帧时间的 17%）- 中优先级
+       4. 物理: 1.9ms/帧（占帧时间的 11%）- 低优先级
 
-       **Memory Issues**:
-       1. Texture atlas not compressed: +280MB - HIGH PRIORITY
-       2. Audio buffers not streaming: +120MB - HIGH PRIORITY
+       **内存问题**：
+       1. 纹理图集未压缩: +280MB - 高优先级
+       2. 音频缓冲未流式传输: +120MB - 高优先级
 
-       **Recommendations**:
-       1. Combat AI: Implement hierarchical behavior tree, reduce per-frame checks
-       2. Textures: Enable GPU compression
-       3. Audio: Stream longer sounds instead of loading all
+       **建议**：
+       1. 战斗 AI: 实现分层行为树，减少每帧检查
+       2. 纹理: 启用 GPU 压缩
+       3. 音频: 对较长的声音进行流式传输，而不是全部加载
 
-       Should I generate detailed optimization tasks for the top 3 issues?"
+       我应该为排名前 3 的问题生成详细的优化任务吗？”
 
-User: "Yes"
+用户：“是的”
 
-Agent: [Generates actionable optimization tasks with code locations and expected gains]
+智能体：[生成可执行的优化任务，包含代码位置和预期收益]
 
-**For deeper analysis, use the `performance-analyst` agent:**
-
-```
-Ask the performance-analyst agent to analyze our combat system for
-frame time spikes. We're seeing hitches when 10+ enemies are active.
-```
-
-Agent: "I'll analyze the combat system performance. Let me profile with varying
-       enemy counts...
-
-       **Analysis Results**:
-       - 5 enemies: 58fps stable
-       - 10 enemies: 52fps with occasional drops to 45fps
-       - 15 enemies: 38fps with spikes down to 22fps
-
-       **Root Cause**: Behavior tree re-evaluates entire tree every frame for
-       every NPC. With 15 NPCs, that's 15 full tree traversals = 8.2ms.
-
-       **Solution Options**:
-       1. Stagger updates: Only update 5 NPCs per frame (rotation)
-       2. Cache tree results: Re-evaluate only on state change
-       3. Simplify tree: Reduce node count from 12 to 6
-
-       I recommend Option 2 + 3: Cache results AND simplify the tree.
-       Expected gain: 8.2ms -> 1.5ms (6.7ms saved = +40fps)
-
-       Should I show you the refactored behavior tree?"
-
-User: "Yes"
-
-Agent: [Shows optimized implementation]
-
-### Step 7.2: Visual Polish
-
-Use the team polish skill for comprehensive polishing:
+**如需更深入的分析，请使用 `performance-analyst` 智能体：**
 
 ```
-/team-polish "combat system"
+要求 performance-analyst 智能体分析我们战斗系统中的帧时间峰值 (spikes)。当有 10+ 敌人处于活动状态时，我们看到了卡顿。
 ```
 
-**What happens:** The team polish skill coordinates collaborative polish passes:
+智能体：“我将分析战斗系统性能。让我用不同的敌人数量进行分析...
 
-Agent (coordinator): "Starting polish pass for combat system. Let me assess
-       current state and identify polish priorities...
+       **分析结果**：
+       - 5 个敌人：稳定 58fps
+       - 10 个敌人：52fps，偶尔掉到 45fps
+       - 15 个敌人：38fps，峰值掉到 22fps
 
-       **Current State Analysis**:
-       - Performance: 48fps (needs optimization)
-       - Visual feedback: Hit effects present but underwhelming
-       - Audio: SFX in place but mixing needs work
-       - Feel: Input response good, but impacts lack weight
+       **根本原因**：行为树在每一帧为每个 NPC 重新评估整个树。对于 15 个 NPC，那就是 15 次完整的树遍历 = 8.2ms。
 
-       I'll coordinate 4 specialists in parallel. First, let me get your polish
-       priorities - rank these:
-       - Performance (hitting 60fps)
-       - Visual impact (VFX, shaders, feedback)
-       - Audio polish (mixing, spatial, punch)
-       - Feel/juice (screen shake, hitstop, particles)"
+       **解决方案选项**：
+       1. 错开更新：每帧只更新 5 个 NPC（轮换）
+       2. 缓存树结果：仅在状态改变时重新评估
+       3. 简化树：将节点数从 12 减少到 6
 
-User: "Performance #1, then visual impact, then feel, then audio"
+       我推荐选项 2 + 3：缓存结果并且简化树。
+       预期收益：8.2ms -> 1.5ms（节省 6.7ms = +40fps）
 
-**Phase 1 - Performance** (performance-analyst):
-Agent: "Running combat performance optimization..."
-       [Implements optimizations from previous profiling]
-       "Now at 62fps stable. Performance target met."
+       我应该向你展示重构后的行为树吗？”
 
-**Phase 2 - Visual Impact** (technical-artist):
-Agent: "Analyzing visual feedback. I see hit VFX but they're generic. Questions:
-       - Should different damage types have distinct visual feedback?
-       - Do you want critical hits to be visually distinct?
-       - Screen shake on hits - subtle or pronounced?"
+用户：“是的”
 
-User: "Distinct per damage type. Crits should pop. Subtle screen shake."
+智能体：[展示优化后的实现]
 
-Agent: [Creates polished VFX specifications and shader improvements]
-       "VFX polish complete. Want to see a comparison video?"
+### 步骤 7.2：视觉打磨
 
-**Phase 3 - Feel** (technical-artist + gameplay-programmer):
-Agent: "Adding hitstop (frame freeze) on impacts, particle bursts on crits,
-       subtle camera shake. Testing feel..."
-       "Hitstop feels good at 100ms for normal hits, 200ms for crits. Approve?"
-
-User: "Approved"
-
-**Phase 4 - Validation** (qa-tester):
-Agent: "Running regression tests on all combat polish changes..."
-       "All tests pass. No bugs introduced."
-
-Agent (coordinator): "Polish pass complete:
-       ✓ Performance: 48fps -> 62fps
-       ✓ Visual: Enhanced VFX, type-specific effects, crit feedback
-       ✓ Feel: Hitstop, particles, camera shake
-       ✓ Tests: All passing
-       Ready to merge."
-
-### Step 7.3: Audio Implementation
+使用团队打磨技能进行全面的打磨：
 
 ```
-/team-audio "combat audio"
+/team-polish "战斗系统"
 ```
 
-**What happens:** The team audio skill coordinates the full collaborative audio pipeline:
+**会发生什么：** 团队打磨技能协调协作式打磨过程：
 
-**Phase 1 - Audio Direction** (audio-director):
-Agent: "Let's define the audio direction for combat. What's the emotional goal?
-       - Brutal and visceral?
-       - Tactical and precise?
-       - Magical and fantastical?
-       - Fast and arcade-like?"
+智能体 (coordinator)：“开始战斗系统的打磨阶段。让我评估当前状态并确定打磨的优先级...
 
-User: "Tactical and precise with some weight to impacts"
+       **当前状态分析**：
+       - 性能: 48fps（需要优化）
+       - 视觉反馈: 命中效果存在但不够震撼
+       - 音频: SFX 就位但混音需要工作
+       - 手感: 输入响应良好，但冲击缺乏重量感
 
-Agent: "Got it. Here's my audio direction for combat:
+       我将并行协调 4 个专家。首先，让我了解你的打磨优先级 - 对这些进行排名：
+       - 性能（达到 60fps）
+       - 视觉冲击（VFX，着色器，反馈）
+       - 音频打磨（混音，空间感，冲击力）
+       - 手感/果汁感 (Juice)（屏幕震动，卡肉，粒子）”
 
-       **Audio Pillars**:
-       - Clarity: Every action has distinct, recognizable sound
-       - Spatial awareness: Enemy positions clear from audio alone
-       - Feedback: Successful actions feel satisfying
-       - Atmosphere: Tension maintained without fatigue
+用户：“性能 #1，然后是视觉冲击，然后是手感，然后是音频”
 
-       **Priorities**:
-       1. Weapon sounds must be punchy but not fatiguing
-       2. Footsteps critical for spatial awareness
-       3. Enemy attack telegraphs via audio cues
-       4. Hit confirmation with satisfying impact sounds
+**第 1 阶段 - 性能** (performance-analyst)：
+智能体：“运行战斗性能优化...”
+       [实现来自之前分析的优化]
+       “现在稳定在 62fps。达到性能目标。”
 
-       Approve this direction?"
+**第 2 阶段 - 视觉冲击** (technical-artist)：
+智能体：“分析视觉反馈。我看到了命中 VFX，但它们很普通。问题：
+       - 不同的伤害类型应该有不同的视觉反馈吗？
+       - 你希望暴击在视觉上截然不同吗？
+       - 命中时的屏幕震动 - 微妙的还是明显的？”
 
-User: "Approved"
+用户：“按伤害类型区分。暴击应该很显眼。微妙的屏幕震动。”
 
-**Phase 2 - SFX Specification** (sound-designer):
-Agent: "Based on the audio direction, here's my SFX event list:
+智能体：[创建打磨过的 VFX 规范和着色器改进]
+       “VFX 打磨完成。想看对比视频吗？”
 
-       **Player Actions**:
-       - weapon_swing_light, weapon_swing_heavy (distinct whoosh)
-       - footstep_walk, footstep_run (material-aware)
+**第 3 阶段 - 手感** (technical-artist + gameplay-programmer)：
+智能体：“在冲击时添加卡肉（冻结帧），暴击时添加粒子爆发，微妙的摄像机震动。测试手感...”
+       “正常命中 100ms 的卡肉感觉不错，暴击 200ms。批准吗？”
+
+用户：“批准”
+
+**第 4 阶段 - 验证** (qa-tester)：
+智能体：“对所有战斗打磨变更运行回归测试...”
+       “所有测试通过。没有引入错误。”
+
+智能体 (coordinator)：“打磨阶段完成：
+       ✓ 性能: 48fps -> 62fps
+       ✓ 视觉: 增强的 VFX，特定类型的效果，暴击反馈
+       ✓ 手感: 卡肉，粒子，摄像机震动
+       ✓ 测试: 全部通过
+       准备合并。”
+
+### 步骤 7.3：音频实现
+
+```
+/team-audio "战斗音频"
+```
+
+**会发生什么：** 团队音频技能协调完整的协作式音频管线：
+
+**第 1 阶段 - 音频方向** (audio-director)：
+智能体：“让我们定义战斗的音频方向。情感目标是什么？
+       - 残酷且本能？
+       - 战术且精确？
+       - 魔法且奇幻？
+       - 快速且街机感？”
+
+用户：“战术且精确，带有一些冲击重量感”
+
+智能体：“明白了。这是我的战斗音频方向：
+
+       **音频支柱**：
+       - 清晰度：每一个动作都有独特、可识别的声音
+       - 空间感知：仅通过音频就能清楚敌人的位置
+       - 反馈：成功的动作感觉令人满意
+       - 氛围：保持紧张感而不会引起疲劳
+
+       **优先级**：
+       1. 武器声音必须有冲击力但不令人疲劳
+       2. 脚步声对空间感知至关重要
+       3. 敌人攻击通过音频提示预警
+       4. 带有令人满意的冲击声的命中确认
+
+       批准这个方向吗？”
+
+用户：“批准”
+
+**第 2 阶段 - SFX 规格** (sound-designer)：
+智能体：“基于音频方向，这是我的 SFX 事件列表：
+
+       **玩家动作**：
+       - weapon_swing_light, weapon_swing_heavy（独特的嗖嗖声）
+       - footstep_walk, footstep_run（感知材质）
        - ability_cast_start, ability_cast_release
 
-       **Impacts**:
-       - hit_flesh_light, hit_flesh_heavy (with pitch variation)
-       - hit_armor_deflect (metallic ping)
-       - critical_hit (special layered impact)
+       **冲击**：
+       - hit_flesh_light, hit_flesh_heavy（带有音高变化）
+       - hit_armor_deflect（金属叮当声）
+       - critical_hit（特殊的分层冲击声）
 
-       **Enemy Audio**:
-       - enemy_attack_windup (0.5s telegraph)
-       - enemy_footstep (louder than player for spatial awareness)
+       **敌人音频**：
+       - enemy_attack_windup（0.5s 预警）
+       - enemy_footstep（比玩家声音大以增强空间感知）
 
-       Each sound has variation pool (3-5 variants) to avoid repetition.
-       Missing anything critical?"
+       每个声音都有变化池（3-5个变体）以避免重复。
+       遗漏了什么关键的吗？”
 
-User: "Add dodge/roll sound"
+用户：“添加闪避/翻滚的声音”
 
-Agent: "Added dodge_roll event. Complete SFX spec ready."
+智能体：“添加了 dodge_roll 事件。完整的 SFX 规格就绪。”
 
-**Phase 3 - Audio Implementation** (technical-artist):
-Agent: "Implementing audio system with:
-       - Event-based triggers (no hardcoded audio calls)
-       - 3D spatial audio with distance attenuation
-       - Priority system (critical sounds never cut off)
-       - Dynamic mixing (combat music layer + SFX balance)
+**第 3 阶段 - 音频实现** (technical-artist)：
+智能体：“使用以下方式实现音频系统：
+       - 基于事件的触发器（没有硬编码的音频调用）
+       - 带有距离衰减的 3D 空间音频
+       - 优先级系统（关键声音永远不会被切断）
+       - 动态混音（战斗音乐层 + SFX 平衡）
 
-       Questions:
-       - Max simultaneous sounds limit? (recommend 32)
-       - Distance attenuation curve - linear or logarithmic?"
+       问题：
+       - 最大同时声音限制？（推荐 32）
+       - 距离衰减曲线 - 线性的还是对数的？”
 
-User: "32 sounds max. Logarithmic attenuation."
+用户：“最大 32 个声音。对数衰减。”
 
-Agent: [Implements audio middleware integration]
+智能体：[实现音频中间件集成]
 
-**Phase 4 - Integration** (gameplay-programmer):
-Agent: "Wiring audio events to gameplay code...
-       - Weapon swings: Connected to animation events
-       - Footsteps: Tied to movement speed and surface type
-       - Impacts: Hooked to damage events
-       - Enemy telegraphs: 0.5s before attack execution
+**第 4 阶段 - 集成** (gameplay-programmer)：
+智能体：“将音频事件连接到游戏代码...
+       - 武器挥动：连接到动画事件
+       - 脚步声：与移动速度和表面类型绑定
+       - 冲击：挂钩到伤害事件
+       - 敌人预警：攻击执行前 0.5s
 
-       Ready for audio playtest."
+       准备好进行音频试玩了。”
 
-Agent (coordinator): "Combat audio pipeline complete. Test in-game and provide feedback
-       on balance, clarity, and feel."
+智能体 (coordinator)：“战斗音频管线完成。在游戏中测试并提供关于平衡、清晰度和手感的反馈。”
 
-### Step 7.4: Technical Debt
+### 步骤 7.4：技术债务
 
-Before release, assess your tech debt:
+在发布之前，评估你的技术债务：
 
 ```
 /tech-debt
 ```
 
-This scans the codebase for:
-- TODO/FIXME/HACK comments
-- Code duplication
-- Overly complex functions
-- Missing tests
-- Outdated dependencies
+这会扫描代码库以寻找：
+- TODO/FIXME/HACK 注释
+- 代码重复
+- 过于复杂的函数
+- 缺失的测试
+- 过时的依赖
 
-Each debt item gets categorized and prioritized. You decide what to fix
-before release vs. what to defer.
+每个债务项目都会被分类并确定优先级。你决定在发布前修复什么 vs 推迟什么。
 
 ---
 
-## Phase 8: Localization & Accessibility
+## 第 8 阶段：本地化与无障碍
 
-### Step 8.1: Localization Scan
+### 步骤 8.1：本地化扫描
 
 ```
 /localize src/
 ```
 
-This scans for:
-- Hardcoded strings that should be externalized
-- String concatenation that breaks translation
-- Text that doesn't account for expansion (German text is ~30% longer)
-- Missing locale files
+这会扫描：
+- 应该被外部化的硬编码字符串
+- 会破坏翻译的字符串拼接
+- 没有考虑文本膨胀的文本（德语文本大约长 30%）
+- 缺失的本地化 (locale) 文件
 
-### Step 8.2: Accessibility Review
+### 步骤 8.2：无障碍审查
 
 ```
-Ask the accessibility-specialist agent to audit our UI system for
-WCAG compliance, colorblind support, and input remapping.
+要求 accessibility-specialist 智能体审计我们的 UI 系统的 WCAG 合规性、色盲支持和输入重映射。
 ```
 
-The `ui-code` rule already enforces some accessibility:
-- Localization-ready strings (no hardcoded text)
-- Keyboard and gamepad input support
-- Text scaling support
-- Colorblind-friendly design
+`ui-code` 规则已经强制执行了一些无障碍特性：
+- 准备好本地化的字符串（没有硬编码文本）
+- 键盘和手柄输入支持
+- 文本缩放支持
+- 色盲友好的设计
 
-The `accessibility-specialist` goes deeper:
-- Screen reader compatibility
-- Key remapping completeness
-- Subtitle and caption support
-- Motion sensitivity options
-- Difficulty/assist options
+`accessibility-specialist` 会走得更深：
+- 屏幕阅读器兼容性
+- 按键重映射的完整性
+- 字幕和隐藏式字幕支持
+- 运动敏感性选项
+- 难度/辅助选项
 
 ---
 
-## Phase 9: Release & Launch
+## 第 9 阶段：发布与上线
 
-### What Happens in This Phase
+### 在此阶段会发生什么
 
-Your game is polished, tested, and ready. Now you ship it.
+你的游戏已经打磨好、经过测试并且准备就绪。现在你要发布它。
 
-### Step 9.1: Release Checklist
+### 步骤 9.1：发布检查清单
 
 ```
 /release-checklist v1.0.0
 ```
 
-This generates a comprehensive pre-release checklist covering:
-- Build verification (all platforms compile and run)
-- Certification requirements (platform-specific)
-- Store metadata (descriptions, screenshots, trailers)
-- Legal compliance (EULA, privacy policy, ratings)
-- Save game compatibility
-- Analytics and telemetry verification
+这会生成一个全面的发布前检查清单，涵盖：
+- 构建验证（所有平台编译和运行正常）
+- 认证要求（特定平台）
+- 商店元数据（描述，截图，预告片）
+- 法律合规（EULA，隐私政策，评级）
+- 存档兼容性
+- 数据分析和遥测验证
 
-### Step 9.2: Launch Readiness (Full Validation)
+### 步骤 9.2：上线准备度（全面验证）
 
 ```
 /launch-checklist
 ```
 
-This is the nuclear option -- a complete cross-department validation:
+这是最终核武器 -- 跨部门的全面验证：
 
-| Department | What's Checked |
+| 部门 | 检查内容 |
 |-----------|---------------|
-| **Engineering** | Build stability, crash rates, memory leaks, load times |
-| **Design** | Feature completeness, tutorial flow, difficulty curve |
-| **Art** | Asset quality, missing textures, LOD levels |
-| **Audio** | Missing sounds, mixing levels, spatial audio |
-| **QA** | Open bug count by severity, regression suite pass rate |
-| **Narrative** | Dialogue completeness, lore consistency, typos |
-| **Localization** | All strings translated, no truncation, locale testing |
-| **Accessibility** | Compliance checklist, assistive feature testing |
-| **Store** | Metadata complete, screenshots approved, pricing set |
-| **Marketing** | Press kit ready, launch trailer, social media scheduled |
-| **Community** | Patch notes draft, FAQ prepared, support channels ready |
-| **Infrastructure** | Servers scaled, CDN configured, monitoring active |
-| **Legal** | EULA finalized, privacy policy, COPPA/GDPR compliance |
+| **工程 (Engineering)** | 构建稳定性，崩溃率，内存泄漏，加载时间 |
+| **设计 (Design)** | 功能完整性，教程流程，难度曲线 |
+| **美术 (Art)** | 资产质量，缺失纹理，LOD 层级 |
+| **音频 (Audio)** | 缺失声音，混音电平，空间音频 |
+| **QA** | 按严重程度划分的开放 Bug 数量，回归套件通过率 |
+| **叙事 (Narrative)** | 对话完整性，背景传说一致性，错别字 |
+| **本地化 (Localization)** | 所有字符串已翻译，无截断，语言环境测试 |
+| **无障碍 (Accessibility)** | 合规检查清单，辅助功能测试 |
+| **商店 (Store)** | 元数据完整，截图获批，定价设定 |
+| **营销 (Marketing)** | 媒体宣传包准备就绪，上线预告片，社交媒体已排期 |
+| **社区 (Community)** | 补丁说明草稿，准备 FAQ，支持渠道就绪 |
+| **基础设施 (Infrastructure)** | 服务器扩展，CDN 配置，监控处于活动状态 |
+| **法律 (Legal)** | EULA 最终确定，隐私政策，COPPA/GDPR 合规 |
 
-Each item gets a **Go / No-Go** status. All must be Go to ship.
+每个项目都有一个 **Go / No-Go (继续/不继续)** 状态。必须全部是 Go 才能发布。
 
-### Step 9.3: Generate Player-Facing Content
+### 步骤 9.3：生成面向玩家的内容
 
 ```
 /patch-notes v1.0.0
 ```
 
-Generates player-friendly patch notes from git history and internal data.
-Translates developer language ("refactored state machine") into player
-language ("improved enemy behavior responsiveness").
+根据 Git 历史和内部数据生成对玩家友好的补丁说明。
+将开发者语言（“重构了状态机”）转化为玩家语言（“改善了敌人行为的响应性”）。
 
 ```
 /changelog v1.0.0
 ```
 
-Generates an internal changelog (more technical, for the team).
+生成内部变更日志（更具技术性，供团队内部使用）。
 
-### Step 9.4: Coordinate the Release
+### 步骤 9.4：协调发布
 
 ```
 /team-release
 ```
 
-**What happens:** The team release skill coordinates all departments for launch:
+**会发生什么：** 团队发布技能协调所有部门进行上线：
 
-**Phase 1 - Pre-Release Validation** (release-manager):
-Agent: "Starting release coordination for v1.0.0. First, status check across
-       all departments...
+**第 1 阶段 - 发布前验证** (release-manager)：
+智能体：“开始 v1.0.0 的发布协调。首先，跨所有部门进行状态检查...
 
-       Reviewing launch checklist results:
-       ✓ Engineering: All green
-       ✓ QA: 2 minor bugs open (non-blocking)
-       ✓ Art/Audio: Complete
-       ✓ Localization: Complete
-       ⚠ Store: Screenshots pending approval
-       ✗ Marketing: Launch trailer not finalized
+       审查上线检查清单结果：
+       ✓ 工程: 全部通过 (绿灯)
+       ✓ QA: 有 2 个轻微 Bug 未解决（非阻塞项）
+       ✓ 美术/音频: 完成
+       ✓ 本地化: 完成
+       ⚠ 商店: 截图等待批准
+       ✗ 营销: 上线预告片尚未最终确定
 
-       Two blockers identified. Timeline impact?"
+       识别出两个阻塞项。对时间线的影响？”
 
-User: "Screenshots approved this morning. Trailer done by end of day."
+用户：“截图今早获批。预告片今天下班前完成。”
 
-Agent: "Got it. Updated timeline: Release tomorrow pending trailer completion.
-       Should I proceed with build preparation?"
+智能体：“明白了。更新的时间线：明天发布，等待预告片完成。我应该继续准备构建吗？”
 
-User: "Yes"
+用户：“是的”
 
-**Phase 2 - Build Management** (release-manager):
-Agent: "Creating release build v1.0.0...
-       - Windows build: ✓ Complete, tested, 2.1GB
-       - Linux build: ✓ Complete, tested, 2.3GB
-       - Checksums generated
-       - Version manifest created
-       - Update server configured
+**第 2 阶段 - 构建管理** (release-manager)：
+智能体：“正在创建发布构建 v1.0.0...
+       - Windows 构建: ✓ 完成，已测试，2.1GB
+       - Linux 构建: ✓ 完成，已测试，2.3GB
+       - 生成校验和
+       - 创建版本清单
+       - 配置更新服务器
 
-       All builds ready for deployment."
+       所有构建已准备好进行部署。”
 
-**Phase 3 - Final QA Sign-Off** (qa-lead):
-Agent: "Running final regression suite on release builds...
-       - All critical tests: ✓ Pass
-       - All high-priority tests: ✓ Pass
-       - Platform-specific tests: ✓ Pass
+**第 3 阶段 - 最终 QA 签字** (qa-lead)：
+智能体：“在发布构建上运行最终回归套件...
+       - 所有关键测试: ✓ 通过
+       - 所有高优先级测试: ✓ 通过
+       - 平台特定测试: ✓ 通过
 
-       QA signs off for release. No blocking issues."
+       QA 签字同意发布。没有阻塞问题。”
 
-**Phase 4 - Deployment Preparation** (devops-engineer):
-Agent: "CI/CD pipeline ready. Deployment plan:
-       1. Upload builds to CDN (12:00 UTC)
-       2. Update store listings (12:30 UTC)
-       3. Enable download access (13:00 UTC - launch time)
-       4. Monitor server load and error rates
+**第 4 阶段 - 部署准备** (devops-engineer)：
+智能体：“CI/CD 管线就绪。部署计划：
+       1. 将构建上传到 CDN (12:00 UTC)
+       2. 更新商店列表 (12:30 UTC)
+       3. 开启下载访问 (13:00 UTC - 上线时间)
+       4. 监控服务器负载和错误率
 
-       Rollback plan ready if critical issues detected.
-       Approve deployment schedule?"
+       如果检测到关键问题，回滚计划已就绪。
+       批准部署时间表吗？”
 
-User: "Approved"
+用户：“批准”
 
-**Phase 5 - Go/No-Go Decision** (producer):
-Agent: "Final go/no-go check:
-       ✓ All builds validated
-       ✓ QA sign-off complete
-       ✓ Store metadata approved
-       ✓ Launch trailer complete (confirmed)
-       ✓ Marketing materials ready
-       ✓ Support team briefed
-       ✓ Deployment plan approved
+**第 5 阶段 - Go/No-Go 决定** (producer)：
+智能体：“最终 Go/No-Go 检查：
+       ✓ 所有构建已验证
+       ✓ QA 签字完成
+       ✓ 商店元数据获批
+       ✓ 上线预告片完成（已确认）
+       ✓ 营销材料就绪
+       ✓ 支持团队已通报
+       ✓ 部署计划获批
 
-       All systems GO. Recommend proceeding with launch at 13:00 UTC tomorrow.
-       Final approval?"
+       所有系统就绪 (GO)。建议明天 13:00 UTC 进行上线。
+       最终批准？”
 
-User: "GO for launch"
+用户：“GO，同意发布”
 
-Agent: "Launch approved. Deployment begins 12:00 UTC tomorrow. I'll monitor and
-       report status updates."
+智能体：“上线已批准。部署将于明天 12:00 UTC 开始。我将监控并报告状态更新。”
 
-### Step 9.5: Ship
+### 步骤 9.5：发布 (Ship)
 
-The `validate-push` hook will warn you when pushing to `main` or `develop`.
-This is intentional -- release pushes should be deliberate:
+`validate-push` 钩子会在推送到 `main` 或 `develop` 分支时向你发出警告。
+这是有意为之的 -- 发布推送应该是深思熟虑的：
 
 ```
 git tag v1.0.0
@@ -1589,274 +1472,252 @@ git push origin main --tags
 
 ---
 
-## Phase 10: Post-Launch & Live Ops
+## 第 10 阶段：上线后与在线运营
 
-### Step 10.1: Hotfix Workflow
+### 步骤 10.1：热修复 (Hotfix) 工作流
 
-When a critical bug appears in production:
-
-```
-/hotfix "Players losing save data when inventory exceeds 99 items"
-```
-
-This bypasses normal sprint processes with a full audit trail:
-1. Creates a hotfix branch
-2. Tracks approvals
-3. Implements the fix
-4. Ensures the fix is backported to the development branch
-5. Documents the incident
-
-### Step 10.2: Post-Mortem
-
-After launch dust settles:
+当生产环境中出现严重 Bug 时：
 
 ```
-Ask Claude to create a post-mortem using the template at
-.claude/docs/templates/post-mortem.md
+/hotfix "当物品栏超过 99 个物品时，玩家丢失存档数据"
 ```
 
-This covers:
-- What went well
-- What went poorly
-- What was surprising
-- Key metrics (sales, reviews, crash rates)
-- Lessons for the next project
+这绕过了正常的冲刺流程，并带有完整的审计跟踪：
+1. 创建一个 hotfix 分支
+2. 跟踪批准情况
+3. 实现修复
+4. 确保修复被反向移植 (backport) 到开发分支
+5. 记录该事件
 
-### Step 10.3: Live Operations (if applicable)
+### 步骤 10.2：事后分析 (Post-Mortem)
 
-For games with ongoing content:
-
-```
-Ask the live-ops-designer agent to design a seasonal content cadence
-with battle pass, weekly events, and monthly content drops. Target
-retention for the 30-60-90 day cohorts.
-```
-
-The `live-ops-designer` handles:
-- Season/event calendar
-- Battle pass design
-- Content cadence planning
-- Retention mechanics
-- Live economy tuning
-- Engagement analytics
-
-### Step 10.4: Community Management
+在上线尘埃落定之后：
 
 ```
-Ask the community-manager agent to draft patch notes for v1.0.1,
-respond to the top 5 community complaints from the feedback channel,
-and prepare a "known issues" post.
+要求 Claude 使用位于 .claude/docs/templates/post-mortem.md 的模板创建一个事后分析
+```
+
+这涵盖了：
+- 哪些方面做得好
+- 哪些方面做得不好
+- 哪些事情令人惊讶
+- 关键指标（销售额，评价，崩溃率）
+- 给下一个项目的经验教训
+
+### 步骤 10.3：在线运营（如果适用）
+
+对于有持续内容更新的游戏：
+
+```
+要求 live-ops-designer 智能体设计一个包含战斗通行证 (battle pass)、每周事件和每月内容掉落的季节性内容节奏。目标是 30-60-90 天的用户群留存。
+```
+
+`live-ops-designer` 处理：
+- 赛季/事件日历
+- 战斗通行证设计
+- 内容节奏规划
+- 留存机制
+- 实时经济调整
+- 参与度数据分析
+
+### 步骤 10.4：社区管理
+
+```
+要求 community-manager 智能体起草 v1.0.1 的补丁说明，回应反馈频道中前 5 大社区投诉，并准备一篇“已知问题”的帖子。
 ```
 
 ---
 
-## Appendix A: Agent Quick-Reference
+## 附录 A：智能体快速参考
 
-### "I need to do X -- which agent do I use?"
+### "我需要做 X -- 我应该用哪个智能体？"
 
-| I need to... | Agent | Tier |
+| 我需要... | 智能体 (Agent) | 层级 (Tier) |
 |-------------|-------|------|
-| Come up with a game idea | `/brainstorm` skill | -- |
-| Design a game mechanic | `game-designer` | 2 |
-| Design specific formulas/numbers | `systems-designer` | 3 |
-| Design a game level | `level-designer` | 3 |
-| Design loot tables / economy | `economy-designer` | 3 |
-| Build world lore | `world-builder` | 3 |
-| Write dialogue | `writer` | 3 |
-| Plan the story | `narrative-director` | 2 |
-| Plan a sprint | `producer` | 1 |
-| Make a creative decision | `creative-director` | 1 |
-| Make a technical decision | `technical-director` | 1 |
-| Implement gameplay code | `gameplay-programmer` | 3 |
-| Implement core engine systems | `engine-programmer` | 3 |
-| Implement AI behavior | `ai-programmer` | 3 |
-| Implement multiplayer | `network-programmer` | 3 |
-| Implement UI | `ui-programmer` | 3 |
-| Build dev tools | `tools-programmer` | 3 |
-| Review code architecture | `lead-programmer` | 2 |
-| Create shaders / VFX | `technical-artist` | 3 |
-| Define visual style | `art-director` | 2 |
-| Define audio style | `audio-director` | 2 |
-| Design sound effects | `sound-designer` | 3 |
-| Design UX flows | `ux-designer` | 3 |
-| Write test cases | `qa-tester` | 3 |
-| Plan test strategy | `qa-lead` | 2 |
-| Profile performance | `performance-analyst` | 3 |
-| Set up CI/CD | `devops-engineer` | 3 |
-| Design analytics | `analytics-engineer` | 3 |
-| Check accessibility | `accessibility-specialist` | 3 |
-| Plan live operations | `live-ops-designer` | 3 |
-| Manage a release | `release-manager` | 2 |
-| Manage localization | `localization-lead` | 2 |
-| Prototype quickly | `prototyper` | 3 |
-| Audit security | `security-engineer` | 3 |
-| Communicate with players | `community-manager` | 3 |
-| Godot-specific help | `godot-specialist` | 3 |
-| Unity-specific help | `unity-specialist` | 3 |
-| Unreal-specific help | `unreal-specialist` | 3 |
+| 想出一个游戏点子 | `/brainstorm` 技能 | -- |
+| 设计游戏机制 | `game-designer` | 2 |
+| 设计具体公式/数值 | `systems-designer` | 3 |
+| 设计游戏关卡 | `level-designer` | 3 |
+| 设计战利品表/经济 | `economy-designer` | 3 |
+| 构建世界背景 | `world-builder` | 3 |
+| 编写对话 | `writer` | 3 |
+| 规划故事 | `narrative-director` | 2 |
+| 规划冲刺 (Sprint) | `producer` | 1 |
+| 做创意决定 | `creative-director` | 1 |
+| 做技术决定 | `technical-director` | 1 |
+| 实现玩法代码 | `gameplay-programmer` | 3 |
+| 实现核心引擎系统 | `engine-programmer` | 3 |
+| 实现 AI 行为 | `ai-programmer` | 3 |
+| 实现多人游戏 | `network-programmer` | 3 |
+| 实现 UI | `ui-programmer` | 3 |
+| 构建开发工具 | `tools-programmer` | 3 |
+| 审查代码架构 | `lead-programmer` | 2 |
+| 创建着色器/VFX | `technical-artist` | 3 |
+| 定义视觉风格 | `art-director` | 2 |
+| 定义音频风格 | `audio-director` | 2 |
+| 设计音效 | `sound-designer` | 3 |
+| 设计 UX 流程 | `ux-designer` | 3 |
+| 编写测试用例 | `qa-tester` | 3 |
+| 规划测试策略 | `qa-lead` | 2 |
+| 性能分析 | `performance-analyst` | 3 |
+| 设置 CI/CD | `devops-engineer` | 3 |
+| 设计数据分析 | `analytics-engineer` | 3 |
+| 检查无障碍性 | `accessibility-specialist` | 3 |
+| 规划在线运营 | `live-ops-designer` | 3 |
+| 管理发布 | `release-manager` | 2 |
+| 管理本地化 | `localization-lead` | 2 |
+| 快速制作原型 | `prototyper` | 3 |
+| 审计安全 | `security-engineer` | 3 |
+| 与玩家沟通 | `community-manager` | 3 |
+| Godot 特定帮助 | `godot-specialist` | 3 |
+| Unity 特定帮助 | `unity-specialist` | 3 |
+| Unreal 特定帮助 | `unreal-specialist` | 3 |
 
-### Agent Hierarchy
+### 智能体层级结构
 
 ```
-                    creative-director / technical-director / producer
+                    创意总监 / 技术总监 / 制作人 (Tier 1)
                                          |
           ---------------------------------------------------------------
           |            |           |           |          |        |
-    game-designer  lead-prog  art-dir  audio-dir  narr-dir  qa-lead  release-mgr
+    游戏设计师      主程序员     艺术总监    音频总监   叙事总监  QA主管  发布经理 (Tier 2)
           |            |           |           |          |        |
-     specialists  programmers  tech-art  snd-design  writer   qa-tester  devops
+    (各领域专家)    (各程序员)    技术美术    音效设计     编剧    QA测试  DevOps (Tier 3)
 ```
 
-**Escalation rule:** If two agents disagree, go up. Design conflicts go to
-`creative-director`. Technical conflicts go to `technical-director`. Scope
-conflicts go to `producer`.
+**升级规则：** 如果两个智能体意见不合，则向上升级。设计冲突交给 `creative-director`。技术冲突交给 `technical-director`。范围/进度冲突交给 `producer`。
 
 ---
 
-## Appendix B: Slash Command Quick-Reference
+## 附录 B：斜杠命令快速参考
 
-### By Workflow Stage
+### 按工作流阶段划分
 
-| Stage | Commands |
+| 阶段 | 命令 (Commands) |
 |-------|----------|
-| **Onboarding** | `/start` |
-| **Ideation** | `/brainstorm` |
-| **Design** | `/map-systems`, `/design-system`, `/design-review`, `/architecture-decision` |
-| **Sprint** | `/sprint-plan`, `/estimate`, `/scope-check`, `/retrospective` |
-| **Implementation** | `/code-review`, `/prototype`, `/tech-debt` |
-| **Testing** | `/balance-check`, `/playtest-report`, `/perf-profile` |
-| **Assets** | `/asset-audit`, `/localize` |
-| **Release** | `/release-checklist`, `/launch-checklist`, `/changelog`, `/patch-notes`, `/hotfix` |
-| **Production** | `/milestone-review`, `/onboard` |
-| **Teams** | `/team-combat`, `/team-narrative`, `/team-ui`, `/team-release`, `/team-polish`, `/team-audio`, `/team-level` |
+| **引导入门** | `/start` |
+| **构思** | `/brainstorm` |
+| **设计** | `/map-systems`, `/design-system`, `/design-review`, `/architecture-decision` |
+| **冲刺** | `/sprint-plan`, `/estimate`, `/scope-check`, `/retrospective` |
+| **实现** | `/code-review`, `/prototype`, `/tech-debt` |
+| **测试** | `/balance-check`, `/playtest-report`, `/perf-profile` |
+| **资产** | `/asset-audit`, `/localize` |
+| **发布** | `/release-checklist`, `/launch-checklist`, `/changelog`, `/patch-notes`, `/hotfix` |
+| **生产管理** | `/milestone-review`, `/onboard` |
+| **团队协作** | `/team-combat`, `/team-narrative`, `/team-ui`, `/team-release`, `/team-polish`, `/team-audio`, `/team-level` |
 
 ---
 
-## Appendix C: Common Workflows
+## 附录 C：常见工作流
 
-### Workflow 1: "I just started and have no game idea"
-
-```
-1. /start (asks where you are, routes you to the right workflow)
-   — or /brainstorm if you prefer to jump straight to ideation
-2. Pick the best concept from the brainstorm output
-3. Create a game concept doc (templates/game-concept.md)
-4. Define game pillars (templates/game-pillars.md)
-5. /design-review on your concept doc
-6. /map-systems to decompose concept into systems with dependencies and priorities
-7. /design-system to author per-system GDDs (guided, section-by-section)
-```
-
-### Workflow 2: "I have a design and want to start coding"
+### 工作流 1：“我刚开始，没有游戏点子”
 
 ```
-1. /design-review on each GDD to make sure they're solid
-2. /architecture-decision for your first major tech choice
-3. /sprint-plan new to plan your first sprint
-4. Start implementing with gameplay-programmer / engine-programmer
-5. /code-review after each major feature
-6. Write tests alongside code
-7. Commit frequently (hooks validate automatically)
+1. /start（询问你所处的阶段，将你路由到正确的工作流）
+   — 或者如果你更喜欢直接进入构思，运行 /brainstorm
+2. 从头脑风暴输出中选择最好的概念
+3. 创建游戏概念文档 (templates/game-concept.md)
+4. 定义游戏支柱 (templates/game-pillars.md)
+5. 在你的概念文档上运行 /design-review
+6. 运行 /map-systems 将概念分解为具有依赖和优先级的系统
+7. 运行 /design-system 编写各个系统的 GDD（引导式，逐节进行）
 ```
 
-### Workflow 3: "I need to add a complex feature"
+### 工作流 2：“我有了设计，想开始编码”
 
 ```
-1. Create/update the GDD for the feature in design/gdd/
-2. /design-review to validate the design
-3. /estimate to understand effort and risk
-4. Use the appropriate /team-* skill:
-   - /team-combat for combat features
-   - /team-narrative for story content
-   - /team-ui for UI features
-   - /team-level for new levels/areas
-   - /team-audio for audio work
-5. /code-review the implementation
-6. /balance-check if it affects game balance
+1. 对每个 GDD 运行 /design-review，确保它们可靠
+2. 运行 /architecture-decision 进行你的第一个主要技术选择
+3. 运行 /sprint-plan new 规划你的第一个冲刺
+4. 开始与 gameplay-programmer / engine-programmer 一起实现
+5. 在每个主要功能之后运行 /code-review
+6. 与代码一起编写测试
+7. 频繁提交（钩子会自动验证）
 ```
 
-### Workflow 4: "Something broke in production"
+### 工作流 3：“我需要添加一个复杂的功能”
 
 ```
-1. /hotfix "description of the issue"
-2. Fix is implemented on hotfix branch
-3. /code-review the fix
-4. Run tests
-5. /release-checklist for hotfix build
-6. Deploy and backport
+1. 在 design/gdd/ 中为该功能创建/更新 GDD
+2. 运行 /design-review 验证设计
+3. 运行 /estimate 了解工作量和风险
+4. 使用适当的 /team-* 技能：
+   - /team-combat 用于战斗功能
+   - /team-narrative 用于故事内容
+   - /team-ui 用于 UI 功能
+   - /team-level 用于新关卡/区域
+   - /team-audio 用于音频工作
+5. 运行 /code-review 审查代码实现
+6. 如果它影响游戏平衡，运行 /balance-check
 ```
 
-### Workflow 5: "I'm approaching a milestone"
+### 工作流 4：“生产环境中出了问题”
 
 ```
-1. /milestone-review to check progress
-2. /scope-check to see if scope has crept
-3. /tech-debt to assess debt before milestone
-4. /perf-profile to check performance targets
-5. /team-polish for final polish pass
-6. /release-checklist when ready to ship
+1. 运行 /hotfix "问题的描述"
+2. 在 hotfix 分支上实现修复
+3. 运行 /code-review 审查修复
+4. 运行测试
+5. 运行 /release-checklist 准备 hotfix 构建
+6. 部署并反向移植 (backport)
 ```
 
-### Workflow 6: "Starting a new sprint"
+### 工作流 5：“我正在接近一个里程碑”
 
 ```
-1. /retrospective to review the last sprint
-2. /sprint-plan new to create the next sprint
-3. /scope-check to ensure scope is manageable
-4. Start working through sprint tasks
-5. /sprint-plan status to check progress mid-sprint
+1. 运行 /milestone-review 检查进度
+2. 运行 /scope-check 查看范围是否发生蔓延
+3. 运行 /tech-debt 在里程碑前评估债务
+4. 运行 /perf-profile 检查性能目标
+5. 运行 /team-polish 进行最终打磨
+6. 准备好发布时运行 /release-checklist
 ```
 
-### Workflow 7: "Shipping the game"
+### 工作流 6：“开始新的冲刺”
 
 ```
-1. /milestone-review for final milestone
-2. /tech-debt to decide what's acceptable at launch
-3. /localize for final localization pass
-4. Accessibility audit via accessibility-specialist
-5. /launch-checklist for full cross-department validation
-6. /team-release to coordinate the release
-7. /patch-notes and /changelog for player communications
-8. Ship!
-9. /hotfix if anything breaks post-launch
-10. Post-mortem after launch stabilizes
+1. 运行 /retrospective 回顾上一个冲刺
+2. 运行 /sprint-plan new 创建下一个冲刺
+3. 运行 /scope-check 确保范围可控
+4. 开始处理冲刺任务
+5. 在冲刺中期运行 /sprint-plan status 检查进度
+```
+
+### 工作流 7：“发布游戏”
+
+```
+1. 运行 /milestone-review 进行最终里程碑检查
+2. 运行 /tech-debt 决定发布时可以接受什么债务
+3. 运行 /localize 进行最终的本地化遍历
+4. 通过 accessibility-specialist 进行无障碍审计
+5. 运行 /launch-checklist 进行跨部门的全面验证
+6. 运行 /team-release 协调发布
+7. 运行 /patch-notes 和 /changelog 以进行玩家沟通
+8. 发布 (Ship)!
+9. 如果发布后出现问题，运行 /hotfix
+10. 在上线稳定后进行事后分析 (Post-mortem)
 ```
 
 ---
 
-## Tips for Getting the Most Out of the System
+## 充分利用本系统的提示
 
-1. **Always start with design, then implement.** The agent system is built
-   around the assumption that a design document exists before code is written.
-   Agents reference GDDs constantly.
+1. **始终从设计开始，然后实现。** 智能体系统是建立在“编写代码之前就存在设计文档”的假设之上的。智能体会不断引用 GDD。
 
-2. **Use team skills for cross-cutting features.** Don't try to manually
-   coordinate 4 agents yourself -- let `/team-combat`, `/team-narrative`,
-   etc. handle the orchestration.
+2. **使用团队技能 (team skills) 处理跨领域功能。** 不要尝试自己手动协调 4 个智能体 -- 让 `/team-combat`、`/team-narrative` 等来处理编排。
 
-3. **Trust the rules system.** When a rule flags something in your code, fix
-   it. The rules encode hard-won game development wisdom (data-driven values,
-   delta time, accessibility, etc.).
+3. **信任规则系统。** 当规则在你的代码中标记了问题时，请修复它。规则编码了来之不易的游戏开发智慧（数据驱动的值、delta time、无障碍性等）。
 
-4. **Compact proactively.** At ~65-70% context usage, compact or `/clear`.
-   The pre-compact hook saves your progress. Don't wait until you're at the
-   limit.
+4. **主动进行压缩 (Compact)。** 在上下文使用率达到 ~65-70% 时，进行压缩或运行 `/clear`。pre-compact 钩子会保存你的进度。不要等到达到极限才做。
 
-5. **Use the right tier of agent.** Don't ask `creative-director` to write a
-   shader. Don't ask `qa-tester` to make design decisions. The hierarchy
-   exists for a reason.
+5. **使用正确层级的智能体。** 不要让 `creative-director` 写着色器。不要让 `qa-tester` 做设计决定。层级结构的存在是有原因的。
 
-6. **Run `/design-review` before handing designs to programmers.** This
-   catches incomplete specs early, saving rework.
+6. **在将设计交给程序员之前运行 `/design-review`。** 这能及早发现不完整的规范，从而减少返工。
 
-7. **Run `/code-review` after every major feature.** Catch architectural
-   issues before they propagate.
+7. **在每个主要功能之后运行 `/code-review`。** 在架构问题蔓延之前抓住它们。
 
-8. **Prototype risky mechanics first.** A day of prototyping can save a week
-   of production on a mechanic that doesn't work.
+8. **先为有风险的机制制作原型。** 一天的原型制作可能会为你省去在一项行不通的机制上浪费的一周生产时间。
 
-9. **Keep your sprint plans honest.** Use `/scope-check` regularly. Scope
-   creep is the #1 killer of indie games.
+9. **保持冲刺计划的诚实。** 定期使用 `/scope-check`。范围蔓延 (Scope creep) 是独立游戏的头号杀手。
 
-10. **Document decisions with ADRs.** Future-you will thank present-you for
-    recording *why* things were built the way they were.
+10. **使用 ADR 记录决策。** 未来的你会感谢现在的你记录下了*为什么*事情是这样构建的。

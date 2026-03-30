@@ -1,25 +1,25 @@
-# Godot Input — Quick Reference
+# Godot 输入 — 快速参考
 
-Last verified: 2026-02-12 | Engine: Godot 4.6
+最后验证日期: 2026-02-12 | 引擎版本: Godot 4.6
 
-## What Changed Since ~4.3 (LLM Cutoff)
+## 自 ~4.3 (LLM 知识截止日期) 以来的变化
 
-### 4.6 Changes
-- **Dual-focus system**: Mouse/touch focus is now separate from keyboard/gamepad focus
-  - Visual feedback differs by input method
-  - Custom focus implementations may need updating
-- **Select Mode keybind changed**: "Select Mode" is now `v` key; old mode renamed "Transform Mode" (`q` key)
+### 4.6 更改
+- **双焦点系统 (Dual-focus system)**: 鼠标/触摸焦点现在与键盘/手柄焦点分离
+  - 视觉反馈因输入方法而异
+  - 自定义焦点实现可能需要更新
+- **选择模式快捷键更改**: “选择模式 (Select Mode)”现在是 `v` 键；旧模式重命名为“变换模式 (Transform Mode)”（`q` 键）
 
-### 4.5 Changes
-- **SDL3 gamepad driver**: Gamepad handling delegated to SDL library for better cross-platform support
-- **Recursive Control disable**: Single property disables mouse/focus for entire node hierarchies
+### 4.5 更改
+- **SDL3 手柄驱动**: 将手柄处理委托给 SDL 库，以获得更好的跨平台支持
+- **递归禁用 Control**: 可以通过单一属性禁用整个节点层次结构的鼠标/焦点交互
 
-### 4.3 Changes (in training data)
-- **InputEventShortcut**: Dedicated event type for menu shortcuts (optional)
+### 4.3 更改（在训练数据中）
+- **InputEventShortcut**: 用于菜单快捷键的专用事件类型（可选）
 
-## Current API Patterns
+## 当前 API 模式
 
-### Input Actions (unchanged)
+### 输入动作 (Input Actions - 未更改)
 ```gdscript
 func _physics_process(delta: float) -> void:
     var input_dir: Vector2 = Input.get_vector(
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
         jump()
 ```
 
-### Input Events (unchanged)
+### 输入事件 (Input Events - 未更改)
 ```gdscript
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseButton:
@@ -40,25 +40,25 @@ func _unhandled_input(event: InputEvent) -> void:
             toggle_pause()
 ```
 
-### Focus Management (4.6 — CHANGED)
+### 焦点管理 (Focus Management - 4.6 已更改)
 ```gdscript
-# Mouse/touch and keyboard/gamepad focus are now SEPARATE
-# Visual styles may differ depending on which input method is active
-# If you have custom focus drawing, test with both input methods
+# 鼠标/触摸 和 键盘/手柄 的焦点现在是【分离】的
+# 视觉样式可能会根据当前处于活动状态的输入方法而有所不同
+# 如果你有自定义的焦点绘制逻辑，请测试这两种输入方法
 
-# Standard approach still works:
+# 标准方法仍然有效:
 func _ready() -> void:
-    %StartButton.grab_focus()  # Keyboard/gamepad focus
+    %StartButton.grab_focus()  # 键盘/手柄焦点
 
-# But be aware: mouse hover focus != keyboard focus in 4.6
+# 但请注意: 在 4.6 中，鼠标悬停焦点 != 键盘焦点
 ```
 
-### Gamepad (4.5+ — SDL3 backend)
+### 手柄 (Gamepad - 4.5+ 使用 SDL3 后端)
 ```gdscript
-# API unchanged, but SDL3 provides:
-# - Better device detection across platforms
-# - Improved rumble support
-# - More consistent button mapping
+# API 未变，但 SDL3 提供了:
+# - 跨平台更好的设备检测
+# - 改进的震动支持
+# - 更一致的按键映射
 
 func _input(event: InputEvent) -> void:
     if event is InputEventJoypadButton:
@@ -66,7 +66,7 @@ func _input(event: InputEvent) -> void:
             confirm_selection()
 ```
 
-## Common Mistakes
-- Not testing both mouse and keyboard focus paths (dual-focus in 4.6)
-- Assuming `grab_focus()` affects mouse focus (it only affects keyboard/gamepad in 4.6)
-- Using string literals instead of `StringName` (`&"action"`) for action names in hot paths
+## 常见错误
+- 未同时测试鼠标和键盘的焦点路径（4.6 中的双焦点系统）
+- 假设 `grab_focus()` 会影响鼠标焦点（在 4.6 中，它只影响键盘/手柄焦点）
+- 在热路径 (hot paths) 中，为动作名称使用字符串字面量而不是 `StringName` (`&"action"`)

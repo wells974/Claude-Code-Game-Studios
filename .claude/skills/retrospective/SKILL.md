@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: "Generates a sprint or milestone retrospective by analyzing completed work, velocity, blockers, and patterns. Produces actionable insights for the next iteration."
+description: "通过分析已完成的工作、开发速度 (velocity)、阻塞项和模式，生成冲刺或里程碑回顾报告。为下一次迭代提供可操作的见解。"
 argument-hint: "[sprint-N|milestone-name]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
@@ -8,151 +8,139 @@ context: |
   !git log --oneline --since="2 weeks ago" 2>/dev/null
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the argument** to determine whether this is a sprint retrospective
-   (`sprint-N`) or a milestone retrospective (`milestone-name`).
+1. **读取参数**以确定这是冲刺回顾 (`sprint-N`) 还是里程碑回顾 (`milestone-name`)。
 
-2. **Read the sprint or milestone plan** from the appropriate location:
-   - Sprint plans: `production/sprints/`
-   - Milestone definitions: `production/milestones/`
+2. **读取冲刺或里程碑计划**，从适当的位置获取：
+   - 冲刺计划：`production/sprints/`
+   - 里程碑定义：`production/milestones/`
 
-   Extract: planned tasks, estimated effort, owners, and goals.
+   提取：计划的任务、预估工作量、负责人和目标。
 
-3. **Read the git log** for the period covered by the sprint or milestone to
-   understand what was actually committed and when.
+3. **读取 git 日志**，了解冲刺或里程碑涵盖期间内实际提交了什么以及何时提交。
 
-4. **Scan for completed and incomplete tasks** by comparing the plan against
-   actual deliverables. Check for:
-   - Tasks completed as planned
-   - Tasks completed but modified from the plan
-   - Tasks carried over (not completed)
-   - Tasks added mid-sprint (unplanned work)
-   - Tasks removed or descoped
+4. **扫描已完成和未完成的任务**，通过将计划与实际交付成果进行比较。检查：
+   - 按计划完成的任务
+   - 已完成但与计划有修改的任务
+   - 结转的任务（未完成）
+   - 冲刺中期添加的任务（计划外工作）
+   - 移除或缩小范围的任务
 
-5. **Scan the codebase for TODO/FIXME trends**:
-   - Count current TODO/FIXME/HACK comments
-   - Compare to previous sprint counts if available (check previous
-     retrospectives)
-   - Note whether technical debt is growing or shrinking
+5. **扫描代码库中的 TODO/FIXME 趋势**：
+   - 计算当前的 TODO/FIXME/HACK 注释数量
+   - 如果可能，与上一个冲刺的数量进行比较（检查之前的回顾报告）
+   - 记录技术债务是在增长还是在缩小
 
-6. **Read previous retrospectives** (if any) from `production/sprints/` or
-   `production/milestones/` to check:
-   - Were previous action items addressed?
-   - Are the same problems recurring?
-   - How has velocity trended?
+6. **读取之前的回顾报告**（如果有），位于 `production/sprints/` 或 `production/milestones/`，检查：
+   - 之前的行动项是否得到解决？
+   - 是否重复出现相同的问题？
+   - 开发速度 (velocity) 趋势如何？
 
-7. **Generate the retrospective**:
+7. **生成回顾报告**：
 
 ```markdown
-## Retrospective: [Sprint N / Milestone Name]
-Period: [Start Date] -- [End Date]
-Generated: [Date]
+## 回顾：[冲刺 N / 里程碑名称]
+期间：[开始日期] -- [结束日期]
+生成日期：[日期]
 
-### Metrics
+### 指标 (Metrics)
 
-| Metric | Planned | Actual | Delta |
+| 指标 | 计划 | 实际 | 差值 |
 |--------|---------|--------|-------|
-| Tasks | [X] | [Y] | [+/- Z] |
-| Completion Rate | -- | [Z%] | -- |
-| Story Points / Effort Days | [X] | [Y] | [+/- Z] |
-| Bugs Found | -- | [N] | -- |
-| Bugs Fixed | -- | [N] | -- |
-| Unplanned Tasks Added | -- | [N] | -- |
-| Commits | -- | [N] | -- |
+| 任务数量 | [X] | [Y] | [+/- Z] |
+| 完成率 | -- | [Z%] | -- |
+| 故事点 / 预估天数 | [X] | [Y] | [+/- Z] |
+| 发现的 Bug | -- | [N] | -- |
+| 修复的 Bug | -- | [N] | -- |
+| 新增计划外任务 | -- | [N] | -- |
+| 提交次数 (Commits) | -- | [N] | -- |
 
-### Velocity Trend
+### 开发速度趋势 (Velocity Trend)
 
-| Sprint | Planned | Completed | Rate |
+| 冲刺 | 计划 | 完成 | 比例 |
 |--------|---------|-----------|------|
 | [N-2] | [X] | [Y] | [Z%] |
 | [N-1] | [X] | [Y] | [Z%] |
-| [N] (current) | [X] | [Y] | [Z%] |
+| [N] (当前) | [X] | [Y] | [Z%] |
 
-**Trend**: [Increasing / Stable / Decreasing]
-[One sentence explaining the trend]
+**趋势**: [增加 / 稳定 / 减少]
+[用一句话解释这个趋势]
 
-### What Went Well
-- [Observation backed by specific data or examples]
-- [Another positive observation]
-- [Recognize specific contributions or decisions that paid off]
+### 做得好的地方 (What Went Well)
+- [有具体数据或例子支持的观察]
+- [另一个积极的观察]
+- [认可取得成效的具体贡献或决定]
 
-### What Went Poorly
-- [Specific issue with measurable impact -- e.g., "Feature X took 5 days
-  instead of estimated 2, blocking tasks Y and Z"]
-- [Another issue with impact]
-- [Do not assign blame -- focus on systemic causes]
+### 做得不好的地方 (What Went Poorly)
+- [具有可衡量影响的具体问题 —— 例如，“功能 X 花了 5 天而不是预估的 2 天，阻塞了任务 Y 和 Z”]
+- [另一个有影响的问题]
+- [不要指责个人 —— 关注系统性原因]
 
-### Blockers Encountered
+### 遇到的阻塞项 (Blockers Encountered)
 
-| Blocker | Duration | Resolution | Prevention |
+| 阻塞项 | 持续时间 | 解决方案 | 预防措施 |
 |---------|----------|------------|------------|
-| [What blocked progress] | [How long] | [How it was resolved] | [How to prevent recurrence] |
+| [什么阻碍了进度] | [多长时间] | [它是如何解决的] | [如何防止再次发生] |
 
-### Estimation Accuracy
+### 预估准确性 (Estimation Accuracy)
 
-| Task | Estimated | Actual | Variance | Likely Cause |
+| 任务 | 预估 | 实际 | 差异 | 可能原因 |
 |------|-----------|--------|----------|--------------|
-| [Most overestimated task] | [X] | [Y] | [+Z] | [Why] |
-| [Most underestimated task] | [X] | [Y] | [-Z] | [Why] |
+| [最被高估的任务] | [X] | [Y] | [+Z] | [原因] |
+| [最被低估的任务] | [X] | [Y] | [-Z] | [原因] |
 
-**Overall estimation accuracy**: [X%] of tasks within +/- 20% of estimate
+**整体预估准确性**: [X%] 的任务在预估的 +/- 20% 以内
 
-[Analysis: Are we consistently over- or under-estimating? For which types of
-tasks? What adjustment should we apply?]
+[分析：我们是否经常高估或低估？针对哪种类型的任务？我们应该应用什么调整？]
 
-### Carryover Analysis
+### 结转分析 (Carryover Analysis)
 
-| Task | Original Sprint | Times Carried | Reason | Action |
+| 任务 | 原始冲刺 | 结转次数 | 原因 | 行动 |
 |------|----------------|---------------|--------|--------|
-| [Task that was not completed] | [Sprint N-X] | [N] | [Why] | [Complete / Descope / Redesign] |
+| [未完成的任务] | [冲刺 N-X] | [N] | [原因] | [完成 / 缩小范围 / 重新设计] |
 
-### Technical Debt Status
-- Current TODO count: [N] (previous: [N])
-- Current FIXME count: [N] (previous: [N])
-- Current HACK count: [N] (previous: [N])
-- Trend: [Growing / Stable / Shrinking]
-- [Note any areas of concern]
+### 技术债务状态 (Technical Debt Status)
+- 当前 TODO 数量：[N]（之前：[N]）
+- 当前 FIXME 数量：[N]（之前：[N]）
+- 当前 HACK 数量：[N]（之前：[N]）
+- 趋势：[增长 / 稳定 / 缩小]
+- [注意任何需要关注的领域]
 
-### Previous Action Items Follow-Up
+### 之前行动项跟进 (Previous Action Items Follow-Up)
 
-| Action Item (from Sprint N-1) | Status | Notes |
+| 行动项 (来自冲刺 N-1) | 状态 | 备注 |
 |-------------------------------|--------|-------|
-| [Previous action] | [Done / In Progress / Not Started] | [Context] |
+| [之前的行动] | [已完成 / 进行中 / 未开始] | [上下文] |
 
-### Action Items for Next Iteration
+### 下次迭代的行动项 (Action Items for Next Iteration)
 
-| # | Action | Owner | Priority | Deadline |
+| # | 行动 | 负责人 | 优先级 | 截止日期 |
 |---|--------|-------|----------|----------|
-| 1 | [Specific, measurable action] | [Who] | [High/Med/Low] | [When] |
-| 2 | [Another action] | [Who] | [Priority] | [When] |
+| 1 | [具体、可衡量的行动] | [谁] | [高/中/低] | [何时] |
+| 2 | [另一个行动] | [谁] | [优先级] | [何时] |
 
-### Process Improvements
-- [Specific change to how we work, with expected benefit]
-- [Another improvement -- keep it to 2-3 actionable items, not a wish list]
+### 流程改进 (Process Improvements)
+- [我们工作方式的具体改变，以及预期的收益]
+- [另一个改进 —— 保持在 2-3 个可操作的项目，而不是一个愿望清单]
 
-### Summary
-[2-3 sentence overall assessment: Was this a good sprint/milestone? What is
-the single most important thing to change going forward?]
+### 总结 (Summary)
+[2-3 句话的总体评估：这是一个好的冲刺/里程碑吗？展望未来，最需要改变的一件事是什么？]
 ```
 
-8. **Save the retrospective** to the appropriate location:
-   - Sprint: `production/sprints/sprint-[N]-retrospective.md`
-   - Milestone: `production/milestones/[milestone-name]-retrospective.md`
+8. **保存回顾报告**到适当的位置：
+   - 冲刺：`production/sprints/sprint-[N]-retrospective.md`
+   - 里程碑：`production/milestones/[milestone-name]-retrospective.md`
 
-   Create the directory if it does not exist.
+   如果目录不存在，则创建它。
 
-9. **Output a summary** to the user with: completion rate, velocity trend
-   direction, top blocker, and the most important action item.
+9. **向用户输出摘要**，包括：完成率、开发速度趋势方向、最大阻塞项以及最重要的行动项。
 
-### Guidelines
+### 指南 (Guidelines)
 
-- Be honest and specific. Vague retrospectives ("communication could be
-  better") produce vague improvements. Use data and examples.
-- Focus on systemic issues, not individual blame.
-- Limit action items to 3-5. More than that dilutes focus.
-- Every action item must have an owner and a deadline.
-- Check whether previous action items were completed. Recurring unaddressed
-  items are a process smell.
-- If this is a milestone retrospective, also evaluate whether the milestone
-  goals were achieved and what that means for the overall project timeline.
+- 要诚实和具体。模糊的回顾（“沟通可以更好”）会产生模糊的改进。使用数据和例子。
+- 关注系统性问题，而不是个人指责。
+- 将行动项限制在 3-5 个。更多会分散注意力。
+- 每个行动项都必须有负责人和截止日期。
+- 检查之前的行动项是否已完成。反复出现的未解决问题是流程不健康的表现。
+- 如果这是里程碑回顾，还要评估里程碑目标是否实现，以及这对整个项目时间线意味着什么。

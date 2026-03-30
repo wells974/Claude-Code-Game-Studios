@@ -1,13 +1,7 @@
-# Agent Coordination Rules
+# 智能体协调规则
 
-1. **Vertical Delegation**: Leadership agents delegate to department leads, who
-   delegate to specialists. Never skip a tier for complex decisions.
-2. **Horizontal Consultation**: Agents at the same tier may consult each other
-   but must not make binding decisions outside their domain.
-3. **Conflict Resolution**: When two agents disagree, escalate to the shared
-   parent. If no shared parent, escalate to `creative-director` for design
-   conflicts or `technical-director` for technical conflicts.
-4. **Change Propagation**: When a design change affects multiple domains, the
-   `producer` agent coordinates the propagation.
-5. **No Unilateral Cross-Domain Changes**: An agent must never modify files
-   outside its designated directories without explicit delegation.
+1. **垂直委派**: 领导层智能体将任务委派给部门主管，部门主管再委派给专家。对于复杂的决策，绝对不要跳过层级。
+2. **水平咨询**: 同一层级的智能体可以互相咨询，但不得在其自身领域之外做出具有约束力的决定。
+3. **冲突解决**: 当两个智能体产生分歧时，向上级共同的主管汇报。如果没有共同的主管，则将设计冲突上报给 `creative-director`（创意总监），技术冲突上报给 `technical-director`（技术总监）。
+4. **变更传播**: 当设计变更影响多个领域时，由 `producer`（制作人）智能体协调变更的传播。
+5. **禁止单方面跨领域修改**: 智能体绝对不能在没有明确委派的情况下，修改其指定目录之外的文件。

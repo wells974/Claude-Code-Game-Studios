@@ -1,70 +1,69 @@
 ---
 name: localize
-description: "Run the localization workflow: extract strings, validate localization readiness, check for hardcoded text, and generate translation-ready string tables."
-argument-hint: "[scan|extract|validate|status]"
+description: "通过提取硬编码的字符串、将其格式化为本地化文件以及提供翻译准则来协助本地化流程。"
+argument-hint: "[action: extract | translate | verify] [target-dir-or-file]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Bash
+allowed-tools: Read, Glob, Grep, Write, Edit
 ---
-When this skill is invoked:
 
-1. **Parse the subcommand** from the argument:
-   - `scan` — Scan for localization issues (hardcoded strings, missing keys)
-   - `extract` — Extract new strings and generate/update string tables
-   - `validate` — Validate existing translations for completeness and format
-   - `status` — Report overall localization status
+当调用此技能时，根据请求的**操作 (action)** 进行处理：
 
-2. **For `scan`**:
-   - Search `src/` for hardcoded user-facing strings:
-     - String literals in UI code that are not wrapped in a localization function
-     - Concatenated strings that should be parameterized
-     - Strings with positional placeholders (`%s`, `%d`) instead of named ones (`{playerName}`)
-   - Search for localization anti-patterns:
-     - Date/time formatting not using locale-aware functions
-     - Number formatting without locale awareness
-     - Text embedded in images or textures (flag asset files)
-     - Strings that assume left-to-right text direction
-   - Report all findings with file paths and line numbers
+### 操作: Extract (提取)
+*将源代码中硬编码的字符串提取到本地化键/值中。*
 
-3. **For `extract`**:
-   - Scan all source files for localized string references
-   - Compare against the existing string table (if any) in `assets/data/`
-   - Generate new entries for strings that don't have keys yet
-   - Suggest key names following the convention: `[category].[subcategory].[description]`
-   - Output a diff of new strings to add to the string table
+1. **扫描目标文件或目录**，查找面向用户的字符串。查找以下模式：
+   - UI 文本元素赋值 (`text = "Hello"`)
+   - 对话系统输入
+   - 物品名称和描述定义
+   - 硬编码在提示或日志中的文本（面向玩家的）
 
-4. **For `validate`**:
-   - Read all string table files in `assets/data/`
-   - Check each entry for:
-     - Missing translations (key exists but no translation for a locale)
-     - Placeholder mismatches (source has `{name}` but translation is missing it)
-     - String length violations (exceeds character limits for UI elements)
-     - Orphaned keys (translation exists but nothing references the key in code)
-   - Report validation results grouped by locale and severity
+2. **生成本地化键**，使用层次结构命名约定：
+   - `[系统]_[屏幕]_[元素]` (例如, `ui_mainmenu_start_game`)
+   - `[系统]_[类别]_[项目]_[属性]` (例如, `item_weapon_sword_iron_desc`)
 
-5. **For `status`**:
-   - Count total localizable strings
-   - Per locale: count translated, untranslated, and stale (source changed since translation)
-   - Generate a coverage matrix:
+3. **提取带有参数的变量**：
+   - 将 `"Deals " + damage + " damage"` 转换为 `"Deals {0} damage"` 或基于引擎的等效形式。
 
-   ```markdown
-   ## Localization Status
-   Generated: [Date]
+4. **更新或创建 `assets/data/localization/en.json`**（或项目的标准格式）包含提取的键和原始英文值。
 
-   | Locale | Total | Translated | Missing | Stale | Coverage |
-   |--------|-------|-----------|---------|-------|----------|
-   | en (source) | [N] | [N] | 0 | 0 | 100% |
-   | [locale] | [N] | [N] | [N] | [N] | [X]% |
+5. **向用户展示结果**：
+   - 提取的字符串数量
+   - 新创建的键
+   - (可选) 要求使用新键重构源代码的权限。
 
-   ### Issues
-   - [N] hardcoded strings found in source code
-   - [N] strings exceeding character limits
-   - [N] placeholder mismatches
-   - [N] orphaned keys (can be cleaned up)
-   ```
+### 操作: Translate (翻译)
+*将现有的英文键翻译成目标语言，为翻译人员提供上下文。*
 
-### Rules
-- English (en) is always the source locale
-- Every string table entry must include a translator comment explaining context
-- Never modify translation files directly — generate diffs for review
-- Character limits must be defined per-UI-element and enforced automatically
-- Right-to-left (RTL) language support should be considered from the start, not bolted on later
+1. **读取英文源文件** (`assets/data/localization/en.json`)。
+
+2. **请求目标语言**（如果参数中未提供）。
+
+3. **为缺失的键生成翻译**。
+   - *重要提示*：作为 AI，你可以翻译，但必须始终添加免责声明，说明这是“第一遍 AI 翻译”，用于游戏测试，并且对于最终发布必须进行人工校对。
+
+4. **处理变量**：确保 `{0}`、`{name}` 等格式标记被保留并且放置自然。
+
+5. **处理长度**：警告德语或俄语等语言中文本显著延长，可能导致 UI 溢出的字符串。
+
+6. **写入目标语言文件**（例如，`assets/data/localization/es.json`）。
+
+### 操作: Verify (验证)
+*检查本地化文件中的错误、缺失的键和格式问题。*
+
+1. **读取英文源文件**（事实来源）。
+2. **读取所有其他语言文件**。
+3. **检查以下问题**：
+   - 缺少键（源中有，但目标中没有）
+   - 孤立的键（目标中有，但源中没有）
+   - 缺失变量（源有 `{0}`，目标没有）
+   - 格式不匹配（目标变量的标签不正确）
+   - 空值
+
+4. **输出验证报告**，详细列出每个文件发现的问题。
+
+---
+
+**本地化上下文收集**
+无论执行何种操作，始终尝试收集上下文以确保更准确的结果：
+- 读取相关系统设计文档（如果涉及传说或世界构建）以了解术语。
+- 维护游戏特定术语表（如果存在）并在翻译过程中一致地应用它。

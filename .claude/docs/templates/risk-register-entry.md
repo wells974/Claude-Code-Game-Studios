@@ -1,58 +1,58 @@
-# Risk: [Short Title]
+# 风险：[简短标题]
 
-## Identification
+## 识别
 
 - **ID**: RISK-[NNNN]
-- **Identified By**: [Agent or person]
-- **Date Identified**: [Date]
-- **Category**: [Technical | Design | Schedule | Resource | External | Quality]
+- **识别者**: [智能体或人员]
+- **识别日期**: [日期]
+- **分类**: [技术 | 设计 | 进度 | 资源 | 外部 | 质量]
 
-## Assessment
+## 评估
 
-- **Probability**: [Very Low | Low | Medium | High | Very High]
-- **Impact**: [Minimal | Minor | Moderate | Major | Critical]
-- **Risk Score**: [Probability x Impact = Low / Medium / High / Critical]
+- **概率**: [极低 | 低 | 中 | 高 | 极高]
+- **影响**: [微小 | 较小 | 中等 | 重大 | 致命]
+- **风险评分**: [概率 x 影响 = 低 / 中 / 高 / 致命]
 
-## Description
+## 描述
 
-[Detailed description of the risk. What could go wrong? Under what conditions?]
+[风险的详细描述。可能会出什么问题？在什么条件下？]
 
-## Trigger Conditions
+## 触发条件
 
-[What observable conditions would indicate this risk is materializing?]
+[什么可观察的条件表明该风险正在成为现实？]
 
-- [Condition 1]
-- [Condition 2]
+- [条件 1]
+- [条件 2]
 
-## Impact Analysis
+## 影响分析
 
-### If This Risk Materializes
+### 如果此风险发生
 
-- **Schedule Impact**: [How many days/weeks of delay]
-- **Quality Impact**: [What quality degradation]
-- **Scope Impact**: [What features affected]
-- **Cost Impact**: [Resource cost of dealing with it]
+- **进度影响**: [延迟多少天/周]
+- **质量影响**: [什么样的质量下降]
+- **范围影响**: [影响哪些功能]
+- **成本影响**: [处理它所需的资源成本]
 
-### Affected Systems/Features
+### 受影响的系统/功能
 
-- [System 1]
-- [System 2]
+- [系统 1]
+- [系统 2]
 
-## Mitigation Strategy
+## 缓解策略
 
-### Prevention (reduce probability)
+### 预防（降低概率）
 
-- [Action to prevent this risk from occurring]
-- [Owner and deadline for prevention action]
+- [防止此风险发生的行动]
+- [预防行动的负责人和截止日期]
 
-### Contingency (reduce impact if it occurs)
+### 应急（发生时降低影响）
 
-- [Action to take if this risk materializes]
-- [Owner responsible for contingency execution]
+- [如果此风险发生时采取的行动]
+- [负责执行应急行动的负责人]
 
-## Current Status
+## 当前状态
 
-- **Status**: [Open | Mitigating | Occurred | Closed]
-- **Last Reviewed**: [Date]
-- **Trend**: [Increasing | Stable | Decreasing]
-- **Notes**: [Any updates]
+- **状态**: [开放 | 缓解中 | 已发生 | 已关闭]
+- **最后审查**: [日期]
+- **趋势**: [增加 | 稳定 | 减少]
+- **备注**: [任何更新]

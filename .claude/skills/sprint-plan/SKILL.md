@@ -1,6 +1,6 @@
 ---
 name: sprint-plan
-description: "Generates a new sprint plan or updates an existing one based on the current milestone, completed work, and available capacity. Pulls context from production documents and design backlogs."
+description: "根据当前的里程碑、已完成的工作和可用产能，生成新的冲刺计划或更新现有的冲刺计划。从生产文档和设计待办事项中提取上下文。"
 argument-hint: "[new|update|status]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit
@@ -8,101 +8,99 @@ context: |
   !ls production/sprints/ 2>/dev/null
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the current milestone** from `production/milestones/`.
+1. **读取当前里程碑** 从 `production/milestones/` 获取。
 
-2. **Read the previous sprint** (if any) from `production/sprints/` to
-   understand velocity and carryover.
+2. **读取上一个冲刺**（如果有）从 `production/sprints/` 获取，以了解开发速度和遗留工作。
 
-3. **Scan design documents** in `design/gdd/` for features tagged as ready
-   for implementation.
+3. **扫描设计文档** 在 `design/gdd/` 中查找标记为已准备好实现的特性。
 
-4. **Check the risk register** at `production/risk-register/`.
+4. **检查风险登记册** 位于 `production/risk-register/`。
 
-For `new`:
+对于 `new` (新建)：
 
-5. **Generate a sprint plan** following this format:
+5. **生成冲刺计划** 遵循以下格式：
 
 ```markdown
-# Sprint [N] -- [Start Date] to [End Date]
+# 冲刺 (Sprint) [N] -- [开始日期] 至 [结束日期]
 
-## Sprint Goal
-[One sentence describing what this sprint achieves toward the milestone]
+## 冲刺目标 (Sprint Goal)
+[用一句话描述此冲刺如何推进里程碑的实现]
 
-## Capacity
-- Total days: [X]
-- Buffer (20%): [Y days reserved for unplanned work]
-- Available: [Z days]
+## 产能 (Capacity)
+- 总天数: [X]
+- 缓冲时间 (20%): [保留 Y 天用于计划外工作]
+- 可用天数: [Z 天]
 
-## Tasks
+## 任务 (Tasks)
 
-### Must Have (Critical Path)
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+### 必须有 (Must Have - 关键路径)
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 |
 |----|------|-------------|-----------|-------------|-------------------|
 
-### Should Have
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+### 应该有 (Should Have)
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 |
 |----|------|-------------|-----------|-------------|-------------------|
 
-### Nice to Have
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+### 可以有 (Nice to Have)
+| ID | 任务 | 智能体/负责人 | 预估天数 | 依赖项 | 验收标准 |
 |----|------|-------------|-----------|-------------|-------------------|
 
-## Carryover from Previous Sprint
-| Task | Reason | New Estimate |
+## 上个冲刺的遗留工作 (Carryover)
+| 任务 | 原因 | 新预估 |
 |------|--------|-------------|
 
-## Risks
-| Risk | Probability | Impact | Mitigation |
+## 风险 (Risks)
+| 风险 | 可能性 | 影响 | 缓解措施 |
 |------|------------|--------|------------|
 
-## Dependencies on External Factors
-- [List any external dependencies]
+## 外部因素依赖 (Dependencies on External Factors)
+- [列出任何外部依赖项]
 
-## Definition of Done for this Sprint
-- [ ] All Must Have tasks completed
-- [ ] All tasks pass acceptance criteria
-- [ ] No S1 or S2 bugs in delivered features
-- [ ] Design documents updated for any deviations
-- [ ] Code reviewed and merged
+## 此冲刺的“完成”定义 (Definition of Done)
+- [ ] 所有“必须有”的任务已完成
+- [ ] 所有任务通过验收标准
+- [ ] 交付的特性中没有 S1 或 S2 级别的错误
+- [ ] 任何偏离原始设计的地方已更新到设计文档中
+- [ ] 代码已审查并合并
 ```
 
-For `status`:
+对于 `status` (状态)：
 
-5. **Generate a status report**:
+5. **生成状态报告**：
 
 ```markdown
-# Sprint [N] Status -- [Date]
+# 冲刺 [N] 状态 -- [日期]
 
-## Progress: [X/Y tasks complete] ([Z%])
+## 进度: [X/Y 任务完成] ([Z%])
 
-### Completed
-| Task | Completed By | Notes |
+### 已完成 (Completed)
+| 任务 | 完成者 | 备注 |
 |------|-------------|-------|
 
-### In Progress
-| Task | Owner | % Done | Blockers |
+### 进行中 (In Progress)
+| 任务 | 负责人 | 完成百分比 | 阻碍项 |
 |------|-------|--------|----------|
 
-### Not Started
-| Task | Owner | At Risk? | Notes |
+### 未开始 (Not Started)
+| 任务 | 负责人 | 有风险？ | 备注 |
 |------|-------|----------|-------|
 
-### Blocked
-| Task | Blocker | Owner of Blocker | ETA |
+### 被阻碍 (Blocked)
+| 任务 | 阻碍项 | 阻碍项负责人 | 预计解决时间 |
 |------|---------|-----------------|-----|
 
-## Burndown Assessment
-[On track / Behind / Ahead]
-[If behind: What is being cut or deferred]
+## 燃尽图评估 (Burndown Assessment)
+[按计划进行 (On track) / 落后 (Behind) / 提前 (Ahead)]
+[如果落后：正在削减或推迟什么]
 
-## Emerging Risks
-- [Any new risks identified this sprint]
+## 新出现的风险 (Emerging Risks)
+- [此冲刺中发现的任何新风险]
 ```
 
-### Agent Consultation
+### 智能体咨询
 
-For comprehensive sprint planning, consider consulting:
-- `producer` agent for capacity planning, risk assessment, and cross-department coordination
-- `game-designer` agent for feature prioritization and design readiness assessment
+为了进行全面的冲刺计划，考虑咨询：
+- `producer` (制作人) 智能体，用于产能规划、风险评估和跨部门协调
+- `game-designer` (游戏设计师) 智能体，用于特性优先级排序和设计准备情况评估

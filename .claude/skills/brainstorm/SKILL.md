@@ -1,210 +1,171 @@
 ---
 name: brainstorm
-description: "Guided game concept ideation — from zero idea to a structured game concept document. Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration."
+description: "引导式的游戏概念构思 —— 从零想法到结构化的游戏概念文档。使用专业工作室的构思技术、玩家心理学框架和结构化的创意探索。"
 argument-hint: "[genre or theme hint, or 'open' for fully open brainstorm]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, WebSearch, AskUserQuestion
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Parse the argument** for an optional genre/theme hint (e.g., `roguelike`,
-   `space survival`, `cozy farming`). If `open` or no argument, start from
-   scratch.
+1. **解析参数**以获取可选的类型/主题提示（例如，`roguelike`，`太空生存`，`舒适种田`）。如果是 `open` 或没有参数，则从头开始。
 
-2. **Check for existing concept work**:
-   - Read `design/gdd/game-concept.md` if it exists (resume, don't restart)
-   - Read `design/gdd/game-pillars.md` if it exists (build on established pillars)
+2. **检查现有的概念工作**：
+   - 如果存在 `design/gdd/game-concept.md`，则读取它（继续，而不是重新开始）
+   - 如果存在 `design/gdd/game-pillars.md`，则读取它（在已确立的支柱上构建）
 
-3. **Run through ideation phases** interactively, asking the user questions at
-   each phase. Do NOT generate everything silently — the goal is **collaborative
-   exploration** where the AI acts as a creative facilitator, not a replacement
-   for the human's vision.
+3. **交互式地经历各个构思阶段**，在每个阶段向用户提问。**不要**默默地生成所有内容 —— 目标是**协作探索**，AI 作为创意促进者，而不是取代人类的愿景。
 
-   **Use `AskUserQuestion`** at key decision points throughout brainstorming:
-   - Constrained taste questions (genre preferences, scope, team size)
-   - Concept selection ("Which 2-3 concepts resonate?") after presenting options
-   - Direction choices ("Develop further, explore more, or prototype?")
-   - Pillar ranking after concepts are refined
-   Write full creative analysis in conversation text first, then use
-   `AskUserQuestion` to capture the decision with concise labels.
+   在整个头脑风暴的关键决策点**使用 `AskUserQuestion`**：
+   - 受限的品味问题（类型偏好、范围、团队规模）
+   - 概念选择（在提出选项后，“哪 2-3 个概念引起了共鸣？”）
+   - 方向选择（“进一步开发、探索更多还是制作原型？”）
+   - 在概念细化后进行支柱排序
+   首先在对话文本中写出完整的创意分析，然后使用 `AskUserQuestion` 用简明的标签捕获决定。
 
-   Professional studio brainstorming principles to follow:
-   - Withhold judgment — no idea is bad during exploration
-   - Encourage unusual ideas — outside-the-box thinking sparks better concepts
-   - Build on each other — "yes, and..." responses, not "but..."
-   - Use constraints as creative fuel — limitations often produce the best ideas
-   - Time-box each phase — keep momentum, don't over-deliberate early
+   要遵循的专业工作室头脑风暴原则：
+   - 暂缓评判 —— 在探索阶段没有坏主意
+   - 鼓励不同寻常的想法 —— 跳出框框的思考能激发更好的概念
+   - 建立在彼此的基础上 —— 使用“是的，而且...”来回应，而不是“但是...”
+   - 将约束作为创意的燃料 —— 限制通常会产生最好的想法
+   - 为每个阶段设定时间限制 (Time-box) —— 保持势头，不要在早期过度深思熟虑
 
 ---
 
-### Phase 1: Creative Discovery
+### 第 1 阶段：创意发现
 
-Start by understanding the person, not the game. Ask these questions
-conversationally (not as a checklist):
+从了解这个人开始，而不是游戏。以对话的方式提出这些问题（不要像清单一样）：
 
-**Emotional anchors**:
-- What's a moment in a game that genuinely moved you, thrilled you, or made
-  you lose track of time? What specifically created that feeling?
-- Is there a fantasy or power trip you've always wanted in a game but never
-  quite found?
+**情感锚点 (Emotional anchors)**：
+- 游戏中有什么时刻让你真正感动、兴奋或让你忘记了时间？具体是什么创造了这种感觉？
+- 是否有一种你一直想在游戏中体验但从未完全找到的幻想或权力体验？
 
-**Taste profile**:
-- What 3 games have you spent the most time with? What kept you coming back?
-- Are there genres you love? Genres you avoid? Why?
-- Do you prefer games that challenge you, relax you, tell you stories,
-  or let you express yourself?
+**品味概况 (Taste profile)**：
+- 你在哪些 3 款游戏上花的时间最多？是什么让你不断回归？
+- 有你喜欢的类型吗？你避免的类型？为什么？
+- 你更喜欢挑战你、让你放松、给你讲故事，还是让你表达自己的游戏？
 
-**Practical constraints** (shape the sandbox before brainstorming):
-- Solo developer or team? What skills are available?
-- Timeline: weeks, months, or years?
-- Any platform constraints? (PC only? Mobile? Console?)
-- First game or experienced developer?
+**实际约束**（在头脑风暴之前塑造沙盒）：
+- 单人开发者还是团队？具备哪些技能？
+- 时间线：几周、几个月还是几年？
+- 有任何平台限制吗？（仅限 PC？移动端？主机？）
+- 是第一款游戏还是经验丰富的开发者？
 
-**Synthesize** the answers into a **Creative Brief** — a 3-5 sentence
-summary of the person's emotional goals, taste profile, and constraints.
-Read the brief back and confirm it captures their intent.
+**综合**这些答案，形成一份**创意简报 (Creative Brief)** —— 一份 3-5 句话的摘要，概括这个人的情感目标、品味概况和约束条件。
+把简报读给他们听，确认它是否捕捉到了他们的意图。
 
 ---
 
-### Phase 2: Concept Generation
+### 第 2 阶段：概念生成
 
-Using the creative brief as a foundation, generate **3 distinct concepts**
-that each take a different creative direction. Use these ideation techniques:
+以创意简报为基础，生成 **3 个截然不同的概念**，每个概念都采取不同的创意方向。使用这些构思技术：
 
-**Technique 1: Verb-First Design**
-Start with the core player verb (build, fight, explore, solve, survive,
-create, manage, discover) and build outward from there. The verb IS the game.
+**技术 1：动词优先设计 (Verb-First Design)**
+从核心玩家动词（建造、战斗、探索、解决、生存、创造、管理、发现）开始，并向外扩展。动词就是游戏。
 
-**Technique 2: Mashup Method**
-Combine two unexpected elements: [Genre A] + [Theme B]. The tension between
-the two creates the unique hook. (e.g., "farming sim + cosmic horror",
-"roguelike + dating sim", "city builder + real-time combat")
+**技术 2：混搭方法 (Mashup Method)**
+结合两个意想不到的元素：[类型 A] + [主题 B]。两者之间的张力创造了独特的吸引力。（例如，“种田模拟 + 宇宙恐怖”，“roguelike + 恋爱模拟”，“城市建设 + 实时战斗”）
 
-**Technique 3: Experience-First Design (MDA Backward)**
-Start from the desired player emotion (aesthetic goal from MDA framework:
-sensation, fantasy, narrative, challenge, fellowship, discovery, expression,
-submission) and work backward to the dynamics and mechanics that produce it.
+**技术 3：体验优先设计 (MDA 向后推导)**
+从期望的玩家情感（MDA 框架中的美学目标：感觉、幻想、叙事、挑战、伙伴关系、发现、表达、屈服）开始，向后推导产生该情感的动态和机制。
 
-For each concept, present:
-- **Working Title**
-- **Elevator Pitch** (1-2 sentences — must pass the "10-second test")
-- **Core Verb** (the single most common player action)
-- **Core Fantasy** (the emotional promise)
-- **Unique Hook** (passes the "and also" test: "Like X, AND ALSO Y")
-- **Primary MDA Aesthetic** (which emotion dominates?)
-- **Estimated Scope** (small / medium / large)
-- **Why It Could Work** (1 sentence on market/audience fit)
-- **Biggest Risk** (1 sentence on the hardest unanswered question)
+对于每个概念，提出：
+- **工作标题 (Working Title)**
+- **电梯演讲 (Elevator Pitch)**（1-2 句话 —— 必须通过“10 秒测试”）
+- **核心动词 (Core Verb)**（最常见的单一玩家动作）
+- **核心幻想 (Core Fantasy)**（情感承诺）
+- **独特卖点 (Unique Hook)**（通过“并且还有”测试：“像 X，并且还有 Y”）
+- **主要 MDA 美学**（哪种情感占主导地位？）
+- **预估范围 (Estimated Scope)**（小 / 中 / 大）
+- **为什么它能成功 (Why It Could Work)**（1 句话，关于市场/受众契合度）
+- **最大风险 (Biggest Risk)**（1 句话，关于最难回答的问题）
 
-Present all three. Ask the user to pick one, combine elements, or request
-new concepts. Never pressure toward a choice — let them sit with it.
+展示所有三个概念。要求用户选择一个、组合元素或请求新概念。永远不要施加选择的压力 —— 让他们自己思考。
 
 ---
 
-### Phase 3: Core Loop Design
+### 第 3 阶段：核心循环设计
 
-For the chosen concept, use structured questioning to build the core loop.
-The core loop is the beating heart of the game — if it isn't fun in
-isolation, no amount of content or polish will save the game.
+对于选定的概念，使用结构化提问来构建核心循环。
+核心循环是游戏跳动的心脏 —— 如果它孤立起来不好玩，再多的内容或打磨也救不了这个游戏。
 
-**30-Second Loop** (moment-to-moment):
-- What is the player physically doing most often?
-- Is this action intrinsically satisfying? (Would they do it with no
-  rewards, no progression, no story — just for the feel of it?)
-- What makes this action feel good? (Audio feedback, visual juice,
-  timing satisfaction, tactical depth?)
+**30 秒循环**（瞬间到瞬间，moment-to-moment）：
+- 玩家在物理上最常做什么？
+- 这个动作有内在的满足感吗？（如果没有任何奖励、没有进度、没有故事 —— 仅仅为了感觉，他们会做吗？）
+- 是什么让这个动作感觉良好？（音频反馈、视觉效果、时间满足感、战术深度？）
 
-**5-Minute Loop** (short-term goals):
-- What structures the moment-to-moment play into cycles?
-- Where does "one more turn" / "one more run" psychology kick in?
-- What choices does the player make at this level?
+**5 分钟循环**（短期目标）：
+- 是什么将瞬间到瞬间的游戏玩法组织成循环？
+- “再来一个回合”/“再跑一次”的心理在哪里产生作用？
+- 玩家在这个层面上做出什么选择？
 
-**Session Loop** (30-120 minutes):
-- What does a complete session look like?
-- Where are the natural stopping points?
-- What's the "hook" that makes them think about the game when not playing?
+**会话循环 (Session Loop)**（30-120 分钟）：
+- 一个完整的游戏会话是什么样的？
+- 哪里是自然的停止点？
+- 是什么“钩子”让他们在不玩的时候也能想到游戏？
 
-**Progression Loop** (days/weeks):
-- How does the player grow? (Power? Knowledge? Options? Story?)
-- What's the long-term goal? When is the game "done"?
+**进度循环 (Progression Loop)**（几天/几周）：
+- 玩家如何成长？（力量？知识？选项？故事？）
+- 长期目标是什么？游戏什么时候算“完成”？
 
-**Player Motivation Analysis** (based on Self-Determination Theory):
-- **Autonomy**: How much meaningful choice does the player have?
-- **Competence**: How does the player feel their skill growing?
-- **Relatedness**: How does the player feel connected (to characters,
-  other players, or the world)?
+**玩家动机分析**（基于自我决定理论 (Self-Determination Theory)）：
+- **自主性 (Autonomy)**：玩家有多少有意义的选择？
+- **胜任力 (Competence)**：玩家如何感受到自己技能的增长？
+- **关联性 (Relatedness)**：玩家如何感受到连接（与角色、其他玩家或世界）？
 
 ---
 
-### Phase 4: Pillars and Boundaries
+### 第 4 阶段：支柱与边界
 
-Game pillars are used by real AAA studios (God of War, Hades, The Last of
-Us) to keep hundreds of team members making decisions that all point the
-same direction. Even for solo developers, pillars prevent scope creep and
-keep the vision sharp.
+游戏支柱被真实的 AAA 工作室（《战神》、《哈迪斯》、《最后生还者》）使用，以保持数百名团队成员做出指向同一方向的决定。即使对于单人开发者，支柱也能防止范围蔓延并保持愿景的清晰。
 
-Collaboratively define **3-5 pillars**:
-- Each pillar has a **name** and **one-sentence definition**
-- Each pillar has a **design test**: "If we're debating between X and Y,
-  this pillar says we choose __"
-- Pillars should feel like they create tension with each other — if all
-  pillars point the same way, they're not doing enough work
+协作定义 **3-5 个支柱**：
+- 每个支柱都有一个**名称**和**一句话定义**
+- 每个支柱都有一个**设计测试**：“如果我们在 X 和 Y 之间争论，这个支柱说我们选择 __”
+- 支柱应该让人感觉它们彼此之间产生了张力 —— 如果所有支柱都指向同一个方向，它们就没有发挥足够的作用
 
-Then define **3+ anti-pillars** (what this game is NOT):
-- Anti-pillars prevent the most common form of scope creep: "wouldn't it
-  be cool if..." features that don't serve the core vision
-- Frame as: "We will NOT do [thing] because it would compromise [pillar]"
+然后定义 **3 个以上的反支柱 (anti-pillars)**（这个游戏不是什么）：
+- 反支柱防止最常见形式的范围蔓延：“如果...会很酷”但不服务于核心愿景的功能
+- 框架为：“我们**不会**做 [某事]，因为它会损害 [支柱]”
 
 ---
 
-### Phase 5: Player Type Validation
+### 第 5 阶段：玩家类型验证
 
-Using the Bartle taxonomy and Quantic Foundry motivation model, validate
-who this game is actually for:
+使用 Bartle 分类法和 Quantic Foundry 动机模型，验证这款游戏到底是为了谁：
 
-- **Primary player type**: Who will LOVE this game? (Achievers, Explorers,
-  Socializers, Competitors, Creators, Storytellers)
-- **Secondary appeal**: Who else might enjoy it?
-- **Who is this NOT for**: Being clear about who won't like this game is as
-  important as knowing who will
-- **Market validation**: Are there successful games that serve a similar
-  player type? What can we learn from their audience size?
+- **主要玩家类型**：谁会**爱上**这款游戏？（成就者、探索者、社交者、杀手/竞争者、创造者、故事讲述者）
+- **次要吸引力**：还有谁可能会喜欢它？
+- **这款游戏不适合谁**：清楚谁不会喜欢这款游戏与知道谁会喜欢它一样重要
+- **市场验证**：是否有成功的游戏服务于类似的玩家类型？我们可以从他们的受众规模中学到什么？
 
 ---
 
-### Phase 6: Scope and Feasibility
+### 第 6 阶段：范围与可行性
 
-Ground the concept in reality:
+将概念建立在现实基础之上：
 
-- **Engine recommendation** (Godot / Unity / Unreal) with reasoning based
-  on concept needs, team expertise, and platform targets
-- **Art pipeline**: What's the art style and how labor-intensive is it?
-- **Content scope**: Estimate level/area count, item count, gameplay hours
-- **MVP definition**: What's the absolute minimum build that tests "is the
-  core loop fun?"
-- **Biggest risks**: Technical risks, design risks, market risks
-- **Scope tiers**: What's the full vision vs. what ships if time runs out?
+- **引擎推荐**（Godot / Unity / Unreal）以及基于概念需求、团队专业知识和平台目标的理由
+- **美术管线**：美术风格是什么，劳动强度有多大？
+- **内容范围**：预估关卡/区域数量、物品数量、游戏时长
+- **MVP 定义**：测试“核心循环有趣吗？”的绝对最小构建是什么？
+- **最大风险**：技术风险、设计风险、市场风险
+- **范围层级**：完整愿景与如果时间耗尽时发布的版本有何区别？
 
 ---
 
-4. **Generate the game concept document** using the template at
-   `.claude/docs/templates/game-concept.md`. Fill in ALL sections from the
-   brainstorm conversation, including the MDA analysis, player motivation
-   profile, and flow state design sections.
+4. **生成游戏概念文档**，使用 `.claude/docs/templates/game-concept.md` 处的模板。填写头脑风暴对话中的所有部分，包括 MDA 分析、玩家动机概况和心流状态设计部分。
 
-5. **Save to** `design/gdd/game-concept.md`, creating directories as needed.
+5. **保存到** `design/gdd/game-concept.md`，根据需要创建目录。
 
-6. **Suggest next steps** (in this order — this is the professional studio
-   pre-production pipeline):
-   - "Run `/setup-engine [engine] [version]` to configure the engine and populate version-aware reference docs"
-   - "Use `/design-review design/gdd/game-concept.md` to validate completeness"
-   - "Discuss vision with the `creative-director` agent for pillar refinement"
-   - "Decompose the concept into individual systems with `/map-systems` — maps dependencies, assigns priorities, and creates the systems index"
-   - "Author per-system GDDs with `/design-system` — guided, section-by-section GDD writing"
-   - "Prototype the core loop with `/prototype [core-mechanic]`"
-   - "Playtest the prototype with `/playtest-report` to validate the hypothesis"
-   - "If validated, plan the first sprint with `/sprint-plan new`"
+6. **建议下一步**（按此顺序 —— 这是专业工作室的前期制作管线）：
+   - “运行 `/setup-engine [引擎] [版本]` 来配置引擎并填充具有版本感知能力的参考文档”
+   - “使用 `/design-review design/gdd/game-concept.md` 来验证完整性”
+   - “与 `creative-director` 智能体讨论愿景，以进行支柱细化”
+   - “使用 `/map-systems` 将概念分解为各个系统 —— 映射依赖关系、分配优先级并创建系统索引”
+   - “使用 `/design-system` 编写每个系统的 GDD —— 引导式的、逐节的 GDD 编写”
+   - “使用 `/prototype [核心机制]` 为核心循环制作原型”
+   - “使用 `/playtest-report` 对原型进行游戏测试，以验证假设”
+   - “如果验证通过，使用 `/sprint-plan new` 规划第一个冲刺”
 
-7. **Output a summary** with the chosen concept's elevator pitch, pillars,
-   primary player type, engine recommendation, biggest risk, and file path.
+7. **输出摘要**，包含所选概念的电梯演讲、支柱、主要玩家类型、引擎推荐、最大风险和文件路径。

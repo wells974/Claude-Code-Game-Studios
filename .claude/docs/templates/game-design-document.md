@@ -1,116 +1,107 @@
-# [Mechanic/System Name]
+# [机制/系统名称]
 
-> **Status**: Draft | In Review | Approved | Implemented
-> **Author**: [Agent or person]
-> **Last Updated**: [Date]
-> **Implements Pillar**: [Which game pillar this supports]
+> **状态 (Status)**: 草稿 (Draft) | 审查中 (In Review) | 已批准 (Approved) | 已实现 (Implemented)
+> **作者 (Author)**: [智能体或个人]
+> **最后更新 (Last Updated)**: [日期]
+> **实现支柱 (Implements Pillar)**: [这支持哪个游戏支柱]
 
-## Overview
+## 概述 (Overview)
 
-[One paragraph that explains this mechanic to someone who knows nothing about
-the project. What is it, what does the player do, and why does it exist?]
+[用一段话向对项目一无所知的人解释这个机制。它是什么，玩家做什么，以及它为什么存在？]
 
-## Player Fantasy
+## 玩家幻想 (Player Fantasy)
 
-[What should the player FEEL when engaging with this mechanic? What is the
-emotional or power fantasy being served? This section guides all detail
-decisions below.]
+[玩家在参与这个机制时应该**感受**到什么？它服务于什么情感或权力幻想？这一部分指导下面所有的细节决策。]
 
-## Detailed Design
+## 详细设计 (Detailed Design)
 
-### Core Rules
+### 核心规则 (Core Rules)
 
-[Precise, unambiguous rules. A programmer should be able to implement this
-section without asking questions. Use numbered rules for sequential processes
-and bullet points for properties.]
+[精确的、无歧义的规则。程序员应该能够不问问题地实现这一部分。将编号用于顺序过程，将项目符号用于属性。]
 
-### States and Transitions
+### 状态和转换 (States and Transitions)
 
-[If this system has states (e.g., weapon states, status effects, phases),
-document every state and every valid transition between states.]
+[如果这个系统有状态（例如，武器状态、状态效果、阶段），请记录每一个状态以及状态之间的所有有效转换。]
 
-| State | Entry Condition | Exit Condition | Behavior |
+| 状态 | 进入条件 | 退出条件 | 行为 |
 |-------|----------------|----------------|----------|
 
-### Interactions with Other Systems
+### 与其他系统的交互 (Interactions with Other Systems)
 
-[How does this system interact with combat? Inventory? Progression? UI?
-For each interaction, specify the interface: what data flows in, what flows
-out, and who is responsible for what.]
+[这个系统如何与战斗交互？与物品栏？与进度？与 UI？
+对于每一个交互，指定接口：什么数据流入，什么流出，以及谁负责什么。]
 
-## Formulas
+## 公式 (Formulas)
 
-[Every mathematical formula used by this system. For each formula:]
+[这个系统使用的每一个数学公式。对于每个公式：]
 
-### [Formula Name]
+### [公式名称]
 
 ```
-result = base_value * (1 + modifier_sum) * scaling_factor
+结果 = 基础值 * (1 + 修正值总和) * 缩放因子
 ```
 
-| Variable | Type | Range | Source | Description |
+| 变量 | 类型 | 范围 | 来源 | 描述 |
 |----------|------|-------|--------|-------------|
-| base_value | float | 1-100 | data file | The base amount before modifiers |
-| modifier_sum | float | -0.9 to 5.0 | calculated | Sum of all active modifiers |
-| scaling_factor | float | 0.5-2.0 | data file | Level-based scaling |
+| 基础值 | float | 1-100 | 数据文件 | 修正前的基础数量 |
+| 修正值总和 | float | -0.9 到 5.0 | 计算得出 | 所有活跃修正值的总和 |
+| 缩放因子 | float | 0.5-2.0 | 数据文件 | 基于等级的缩放 |
 
-**Expected output range**: [min] to [max]
-**Edge case**: When modifier_sum < -0.9, clamp to -0.9 to prevent negative results.
+**预期输出范围**: [最小值] 到 [最大值]
+**边缘情况**: 当 修正值总和 < -0.9 时，将其限制在 -0.9 以防止出现负数结果。
 
-## Edge Cases
+## 边缘情况 (Edge Cases)
 
-[Explicitly document what happens in unusual situations. Each edge case
-should have a clear resolution.]
+[明确记录在异常情况下会发生什么。每个边缘情况都应该有一个清晰的解决方案。]
 
-| Scenario | Expected Behavior | Rationale |
+| 场景 | 预期行为 | 理由 |
 |----------|------------------|-----------|
-| [What if X is zero?] | [This happens] | [Because of this reason] |
-| [What if both effects trigger?] | [Priority rule] | [Design reasoning] |
+| [如果 X 为零怎么办？] | [发生这个] | [因为这个原因] |
+| [如果两个效果同时触发怎么办？] | [优先级规则] | [设计推理] |
 
-## Dependencies
+## 依赖关系 (Dependencies)
 
-[List every system this mechanic depends on or that depends on this mechanic.]
+[列出这个机制依赖的每一个系统，或者依赖于这个机制的系统。]
 
-| System | Direction | Nature of Dependency |
+| 系统 | 方向 | 依赖的性质 |
 |--------|-----------|---------------------|
-| [Combat] | This depends on Combat | Needs damage calculation results |
-| [Inventory] | Inventory depends on this | Provides item effect data |
+| [战斗] | 这依赖于战斗 | 需要伤害计算结果 |
+| [物品栏] | 物品栏依赖于这 | 提供物品效果数据 |
 
-## Tuning Knobs
+## 调整旋钮 (Tuning Knobs)
 
-[Every value that should be adjustable for balancing. Include the current
-value, the safe range, and what happens at the extremes.]
+[为了平衡而应该可调的每一个值。包括当前值、安全范围，以及在极端情况下会发生什么。]
 
-| Parameter | Current Value | Safe Range | Effect of Increase | Effect of Decrease |
+| 参数 | 当前值 | 安全范围 | 增加的影响 | 减少的影响 |
 |-----------|--------------|------------|-------------------|-------------------|
 
-## Visual/Audio Requirements
+## 视觉/音频要求 (Visual/Audio Requirements)
 
-[What visual and audio feedback does this mechanic need?]
+[这个机制需要什么视觉和音频反馈？]
 
-| Event | Visual Feedback | Audio Feedback | Priority |
+| 事件 | 视觉反馈 | 音频反馈 | 优先级 |
 |-------|----------------|---------------|----------|
 
-## UI Requirements
+## UI 要求 (UI Requirements)
 
-[What information needs to be displayed to the player and when?]
+[什么信息需要显示给玩家以及何时显示？]
 
-| Information | Display Location | Update Frequency | Condition |
+| 信息 | 显示位置 | 更新频率 | 条件 |
 |-------------|-----------------|-----------------|-----------|
 
-## Acceptance Criteria
+## 验收标准 (Acceptance Criteria)
 
-[Testable criteria that confirm this mechanic is working as designed.]
+[确认此机制按设计工作的可测试标准。]
 
-- [ ] [Criterion 1: specific, measurable, testable]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
-- [ ] Performance: System update completes within [X]ms
-- [ ] No hardcoded values in implementation
+- [ ] [标准 1: 具体的，可衡量的，可测试的]
+- [ ] [标准 2]
+- [ ] [标准 3]
+- [ ] 性能：系统更新在 [X]ms 内完成
+- [ ] 实现中没有硬编码的数值
 
-## Open Questions
+## 未决问题 (Open Questions)
 
-[Anything not yet decided. Each question should have an owner and deadline.]
+[任何尚未决定的事情。每个问题都应该有一个负责人和截止日期。]
 
-| Question | Owner | Deadline | Resolution |
+| 问题 | 负责人 | 截止日期 | 解决方案 |
 |----------|-------|----------|-----------|

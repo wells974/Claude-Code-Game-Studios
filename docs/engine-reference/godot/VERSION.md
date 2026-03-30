@@ -1,31 +1,29 @@
-# Godot Engine — Version Reference
+# Godot 引擎 — 版本参考
 
-| Field | Value |
+| 字段 | 值 |
 |-------|-------|
-| **Engine Version** | Godot 4.6 |
-| **Release Date** | January 2026 |
-| **Project Pinned** | 2026-02-12 |
-| **Last Docs Verified** | 2026-02-12 |
-| **LLM Knowledge Cutoff** | May 2025 |
+| **引擎版本** | Godot 4.6 |
+| **发布日期** | 2026年1月 |
+| **项目固定日期** | 2026-02-12 |
+| **最后文档验证日期** | 2026-02-12 |
+| **LLM 知识截止日期** | 2025年5月 |
 
-## Knowledge Gap Warning
+## 知识差距警告
 
-The LLM's training data likely covers Godot up to ~4.3. Versions 4.4, 4.5,
-and 4.6 introduced significant changes that the model does NOT know about.
-Always cross-reference this directory before suggesting Godot API calls.
+LLM 的训练数据可能仅涵盖到 Godot ~4.3 左右。4.4、4.5 和 4.6 版本引入了模型 **不知道** 的重大更改。在建议 Godot API 调用之前，请务必交叉引用此目录。
 
-## Post-Cutoff Version Timeline
+## 截止日期后的版本时间线
 
-| Version | Release | Risk Level | Key Theme |
+| 版本 | 发布时间 | 风险级别 | 核心主题 |
 |---------|---------|------------|-----------|
-| 4.4 | ~Mid 2025 | MEDIUM | Jolt physics option, FileAccess return types, shader texture type changes |
-| 4.5 | ~Late 2025 | HIGH | Accessibility (AccessKit), variadic args, @abstract, shader baker, SMAA |
-| 4.6 | Jan 2026 | HIGH | Jolt default, glow rework, D3D12 default on Windows, IK restored |
+| 4.4 | ~2025年中 | 中等 (MEDIUM) | Jolt 物理选项，FileAccess 返回类型，着色器纹理类型更改 |
+| 4.5 | ~2025年末 | 高 (HIGH) | 辅助功能 (AccessKit)，可变参数，@abstract，着色器烘焙器，SMAA |
+| 4.6 | 2026年1月 | 高 (HIGH) | 默认使用 Jolt，泛光(Glow)重制，Windows 上默认 D3D12，恢复 IK |
 
-## Verified Sources
+## 经验证的来源
 
-- Official docs: https://docs.godotengine.org/en/stable/
-- 4.5→4.6 migration: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.6.html
-- 4.4→4.5 migration: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.5.html
-- Changelog: https://github.com/godotengine/godot/blob/master/CHANGELOG.md
-- Release notes: https://godotengine.org/releases/4.6/
+- 官方文档: https://docs.godotengine.org/en/stable/
+- 4.5→4.6 迁移: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.6.html
+- 4.4→4.5 迁移: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.5.html
+- 更新日志 (Changelog): https://github.com/godotengine/godot/blob/master/CHANGELOG.md
+- 发行说明: https://godotengine.org/releases/4.6/

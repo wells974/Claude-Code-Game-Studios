@@ -1,54 +1,25 @@
-# Unreal Engine — Version Reference
+# 虚幻引擎 5.7 — 版本上下文
 
-| Field | Value |
-|-------|-------|
-| **Engine Version** | Unreal Engine 5.7 |
-| **Release Date** | November 2025 |
-| **Project Pinned** | 2026-02-13 |
-| **Last Docs Verified** | 2026-02-13 |
-| **LLM Knowledge Cutoff** | May 2025 |
+该项目使用 **虚幻引擎 5.7** (Unreal Engine 5.7)。
 
-## Knowledge Gap Warning
+## 知识差距分析
 
-The LLM's training data likely covers Unreal Engine up to ~5.3. Versions 5.4, 5.5,
-5.6, and 5.7 introduced significant changes that the model does NOT know about.
-Always cross-reference this directory before suggesting Unreal API calls.
+Claude 目前的知识截止日期是 **2025 年 5 月**。
+虚幻引擎 5.7 在此日期之后发布。
 
-## Post-Cutoff Version Timeline
+LLM（大语言模型）**不知道**以下内容（或者认为它们是实验性的，而它们现在已经准备好投入生产）：
 
-| Version | Release | Risk Level | Key Theme |
-|---------|---------|------------|-----------|
-| 5.4 | ~Mid 2025 | HIGH | Motion Design tools, animation improvements, PCG enhancements |
-| 5.5 | ~Sep 2025 | HIGH | Megalights (millions of lights), animation authoring, MegaCity demo |
-| 5.6 | ~Oct 2025 | MEDIUM | Performance optimizations, bug fixes |
-| 5.7 | Nov 2025 | HIGH | PCG production-ready, Substrate production-ready, AI assistant |
+1. **Megalights (巨型光照)**（UE 5.5+ 中引入）- 支持数百万个动态光源。
+2. **Substrate (基础材质)** - 现在已准备好投入生产（取代了传统的材质管线）。
+3. **PCG (程序化内容生成)** - 在 5.7 中达到了完全成熟的生产就绪状态。
+4. **Gameplay Camera System (玩法摄像机系统)** - UE 5.5 中引入的新的基于节点的摄像机管线。
+5. **Animation (动画)** - Control Rig 2.0 和更高级的运动设计(Motion Design)工具。
 
-## Major Changes from UE 5.3 to UE 5.7
+## 智能体指令
 
-### Breaking Changes
-- **Substrate Material System**: New material framework (replaces legacy materials)
-- **PCG (Procedural Content Generation)**: Production-ready, major API changes
-- **Megalights**: New lighting system (millions of dynamic lights)
-- **Animation Authoring**: New rigging and animation tools
-- **AI Assistant**: In-editor AI guidance (experimental)
+当为这个虚幻项目编写代码或提供建议时：
 
-### New Features (Post-Cutoff)
-- **Megalights**: Dynamic lighting at massive scale (millions of lights)
-- **Substrate Materials**: Production-ready modular material system
-- **PCG Framework**: Procedural world generation (production-ready in 5.7)
-- **Enhanced Virtual Production**: MetaHuman integration, deeper VP workflows
-- **Animation Improvements**: Better rigging, blending, procedural animation
-- **AI Assistant**: In-editor AI help (experimental)
-
-### Deprecated Systems
-- **Legacy Material System**: Migrate to Substrate for new projects
-- **Old PCG API**: Use new production-ready PCG API (5.7+)
-
-## Verified Sources
-
-- Official docs: https://docs.unrealengine.com/5.7/
-- UE 5.7 release notes: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes
-- What's new in 5.7: https://dev.epicgames.com/documentation/en-us/unreal-engine/whats-new
-- UE 5.7 announcement: https://www.unrealengine.com/en-US/news/unreal-engine-5-7-is-now-available
-- UE 5.5 blog: https://www.unrealengine.com/en-US/blog/unreal-engine-5-5-is-now-available
-- Migration guides: https://docs.unrealengine.com/5.7/en-US/upgrading-projects/
+1. **查阅模块参考** (`modules/` 目录中) 获取关于 5.7 最佳实践的具体指导。
+2. **切勿使用弃用的 API**（在 `deprecated-apis.md` 中检查）。
+3. 如果被问及核心 C++ 模式，优先考虑 **Enhanced Input (增强输入)** 和 **TObjectPtr**。
+4. 始终假设这是一个 **Lumen/Nanite** 渲染环境，除非另有说明。

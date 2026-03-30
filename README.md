@@ -1,9 +1,9 @@
 <p align="center">
   <h1 align="center">Claude Code Game Studios</h1>
   <p align="center">
-    Turn a single Claude Code session into a full game development studio.
+    将单次的 Claude Code 会话转变为一个完整的游戏开发工作室。
     <br />
-    48 agents. 37 workflows. One coordinated AI team.
+    48 个智能体。37 个工作流。一个协同工作的 AI 团队。
   </p>
 </p>
 
@@ -19,252 +19,249 @@
 
 ---
 
-## Why This Exists
+## 存在意义
 
-Building a game solo with AI is powerful — but a single chat session has no structure. No one stops you from hardcoding magic numbers, skipping design docs, or writing spaghetti code. There's no QA pass, no design review, no one asking "does this actually fit the game's vision?"
+用 AI 独立开发游戏非常强大——但单一的聊天会话缺乏结构。没有人阻止你硬编码魔法数字、跳过设计文档或编写意大利面条式的代码。没有 QA 检查，没有设计评审，也没有人问“这真的符合游戏的愿景吗？”
 
-**Claude Code Game Studios** solves this by giving your AI session the structure of a real studio. Instead of one general-purpose assistant, you get 48 specialized agents organized into a studio hierarchy — directors who guard the vision, department leads who own their domains, and specialists who do the hands-on work. Each agent has defined responsibilities, escalation paths, and quality gates.
+**Claude Code Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 48 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
 
-The result: you still make every decision, but now you have a team that asks the right questions, catches mistakes early, and keeps your project organized from first brainstorm to launch.
-
----
-
-## Table of Contents
-
-- [What's Included](#whats-included)
-- [Studio Hierarchy](#studio-hierarchy)
-- [Slash Commands](#slash-commands)
-- [Getting Started](#getting-started)
-- [Upgrading](#upgrading)
-- [Project Structure](#project-structure)
-- [How It Works](#how-it-works)
-- [Design Philosophy](#design-philosophy)
-- [Customization](#customization)
-- [Platform Support](#platform-support)
-- [Community](#community)
-- [License](#license)
+结果是：你仍然做每一个决定，但现在你拥有了一个团队，他们会提出正确的问题，及早发现错误，并使你的项目从最初的头脑风暴到最终发布都保持井井有条。
 
 ---
 
-## What's Included
+## 目录
 
-| Category | Count | Description |
+- [包含内容](#包含内容)
+- [工作室层级](#工作室层级)
+- [斜杠命令](#斜杠命令)
+- [快速开始](#快速开始)
+- [升级指南](#升级指南)
+- [项目结构](#项目结构)
+- [工作原理](#工作原理)
+- [设计理念](#设计理念)
+- [自定义配置](#自定义配置)
+- [平台支持](#平台支持)
+- [社区](#社区)
+- [开源协议](#开源协议)
+
+---
+
+## 包含内容
+
+| 类别 | 数量 | 描述 |
 |----------|-------|-------------|
-| **Agents** | 48 | Specialized subagents across design, programming, art, audio, narrative, QA, and production |
-| **Skills** | 37 | Slash commands for common workflows (`/start`, `/sprint-plan`, `/code-review`, `/brainstorm`, etc.) |
-| **Hooks** | 8 | Automated validation on commits, pushes, asset changes, session lifecycle, agent audit, and gap detection |
-| **Rules** | 11 | Path-scoped coding standards enforced when editing gameplay, engine, AI, UI, network code, and more |
-| **Templates** | 29 | Document templates for GDDs, ADRs, sprint plans, economy models, faction design, and more |
+| **智能体 (Agents)** | 48 | 涵盖设计、编程、美术、音频、叙事、QA 和制作的专业子智能体 |
+| **技能 (Skills)** | 37 | 用于常见工作流的斜杠命令（`/start`、`/sprint-plan`、`/code-review`、`/brainstorm` 等） |
+| **钩子 (Hooks)** | 8 | 对提交、推送、资产变更、会话生命周期、智能体审计和缺口检测进行自动验证 |
+| **规则 (Rules)** | 11 | 基于路径的编码标准，在编辑游戏玩法、引擎、AI、UI、网络代码等时强制执行 |
+| **模板 (Templates)** | 29 | 用于 GDD、ADR、冲刺计划、经济模型、派系设计等的文档模板 |
 
-## Studio Hierarchy
+## 工作室层级
 
-Agents are organized into three tiers, matching how real studios operate:
+智能体被组织成三个层级，与真实工作室的运作方式相匹配：
 
 ```
-Tier 1 — Directors (Opus)
-  creative-director    technical-director    producer
+第一层级 — 总监 (Opus)
+  创意总监 (creative-director)    技术总监 (technical-director)    制作人 (producer)
 
-Tier 2 — Department Leads (Sonnet)
-  game-designer        lead-programmer       art-director
-  audio-director       narrative-director    qa-lead
-  release-manager      localization-lead
+第二层级 — 部门主管 (Sonnet)
+  游戏设计师 (game-designer)        主程序员 (lead-programmer)       艺术总监 (art-director)
+  音频总监 (audio-director)       叙事总监 (narrative-director)    QA主管 (qa-lead)
+  发布经理 (release-manager)      本地化主管 (localization-lead)
 
-Tier 3 — Specialists (Sonnet/Haiku)
-  gameplay-programmer  engine-programmer     ai-programmer
-  network-programmer   tools-programmer      ui-programmer
-  systems-designer     level-designer        economy-designer
-  technical-artist     sound-designer        writer
-  world-builder        ux-designer           prototyper
-  performance-analyst  devops-engineer       analytics-engineer
-  security-engineer    qa-tester             accessibility-specialist
-  live-ops-designer    community-manager
+第三层级 — 专家 (Sonnet/Haiku)
+  玩法程序员 (gameplay-programmer)  引擎程序员 (engine-programmer)     AI程序员 (ai-programmer)
+  网络程序员 (network-programmer)   工具程序员 (tools-programmer)      UI程序员 (ui-programmer)
+  系统设计师 (systems-designer)     关卡设计师 (level-designer)        经济设计师 (economy-designer)
+  技术美术 (technical-artist)     音效设计师 (sound-designer)        编剧 (writer)
+  世界构建师 (world-builder)        UX设计师 (ux-designer)           原型设计师 (prototyper)
+  性能分析师 (performance-analyst)  DevOps工程师 (devops-engineer)       分析工程师 (analytics-engineer)
+  安全工程师 (security-engineer)    QA测试员 (qa-tester)             无障碍专家 (accessibility-specialist)
+  在线运营设计师 (live-ops-designer)    社区经理 (community-manager)
 ```
 
-### Engine Specialists
+### 引擎专家
 
-The template includes agent sets for all three major engines. Use the set that matches your project:
+该模板包含适用于三大主流引擎的智能体集。请使用与你的项目相匹配的集合：
 
-| Engine | Lead Agent | Sub-Specialists |
+| 引擎 | 主管智能体 | 子领域专家 |
 |--------|-----------|-----------------|
 | **Godot 4** | `godot-specialist` | GDScript, Shaders, GDExtension |
 | **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
 | **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
 
-## Slash Commands
+## 斜杠命令
 
-Type `/` in Claude Code to access all 37 skills:
+在 Claude Code 中输入 `/` 即可访问所有 37 项技能：
 
-**Reviews & Analysis**
+**评审与分析**
 `/design-review` `/code-review` `/balance-check` `/asset-audit` `/scope-check` `/perf-profile` `/tech-debt`
 
-**Production**
+**制作**
 `/sprint-plan` `/milestone-review` `/estimate` `/retrospective` `/bug-report`
 
-**Project Management**
+**项目管理**
 `/start` `/project-stage-detect` `/reverse-document` `/gate-check` `/map-systems` `/design-system`
 
-**Release**
+**发布**
 `/release-checklist` `/launch-checklist` `/changelog` `/patch-notes` `/hotfix`
 
-**Creative**
+**创意**
 `/brainstorm` `/playtest-report` `/prototype` `/onboard` `/localize`
 
-**Team Orchestration** (coordinate multiple agents on a single feature)
+**团队协作**（协调多个智能体完成单一功能）
 `/team-combat` `/team-narrative` `/team-ui` `/team-release` `/team-polish` `/team-audio` `/team-level`
 
-## Getting Started
+## 快速开始
 
-### Prerequisites
+### 前置要求
 
 - [Git](https://git-scm.com/)
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`npm install -g @anthropic-ai/claude-code`)
-- **Recommended**: [jq](https://jqlang.github.io/jq/) (for hook validation) and Python 3 (for JSON validation)
+- **推荐**：[jq](https://jqlang.github.io/jq/)（用于钩子验证）和 Python 3（用于 JSON 验证）
 
-All hooks fail gracefully if optional tools are missing — nothing breaks, you just lose validation.
+所有钩子在缺少可选工具时都会优雅地降级——不会破坏任何东西，只是失去验证功能。
 
-### Setup
+### 安装设置
 
-1. **Clone or use as template**:
+1. **克隆或作为模板使用**：
    ```bash
    git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git my-game
    cd my-game
    ```
 
-2. **Open Claude Code** and start a session:
+2. **打开 Claude Code** 并启动会话：
    ```bash
    claude
    ```
 
-3. **Run `/start`** — the system asks where you are (no idea, vague concept,
-   clear design, existing work) and guides you to the right workflow. No assumptions.
+3. **运行 `/start`** — 系统会询问你当前所处的阶段（毫无头绪、模糊概念、清晰设计、已有工作成果）并引导你进入正确的工作流。不作任何预设假设。
 
-   Or jump directly to a specific skill if you already know what you need:
-   - `/brainstorm` — explore game ideas from scratch
-   - `/setup-engine godot 4.6` — configure your engine if you already know
-   - `/project-stage-detect` — analyze an existing project
+   或者，如果你已经知道需要什么，可以直接跳转到特定技能：
+   - `/brainstorm` — 从零开始探索游戏创意
+   - `/setup-engine godot 4.6` — 如果你已经确定，配置你的引擎
+   - `/project-stage-detect` — 分析现有项目
 
-## Upgrading
+## 升级指南
 
-Already using an older version of this template? See [UPGRADING.md](UPGRADING.md)
-for step-by-step migration instructions, a breakdown of what changed between
-versions, and which files are safe to overwrite vs. which need a manual merge.
+如果你已经在使用此模板的旧版本，请参阅 [UPGRADING.md](UPGRADING.md) 获取逐步迁移说明、版本变更详情，以及哪些文件可以安全覆盖，哪些需要手动合并的指导。
 
-## Project Structure
+## 项目结构
 
 ```
-CLAUDE.md                           # Master configuration
+CLAUDE.md                           # 主配置文件
 .claude/
-  settings.json                     # Hooks, permissions, safety rules
-  agents/                           # 48 agent definitions (markdown + YAML frontmatter)
-  skills/                           # 37 slash commands (subdirectory per skill)
-  hooks/                            # 8 hook scripts (bash, cross-platform)
-  rules/                            # 11 path-scoped coding standards
+  settings.json                     # 钩子、权限、安全规则
+  agents/                           # 48 个智能体定义（Markdown + YAML frontmatter）
+  skills/                           # 37 个斜杠命令（每个技能一个子目录）
+  hooks/                            # 8 个钩子脚本（Bash，跨平台）
+  rules/                            # 11 个基于路径的编码标准
   docs/
-    quick-start.md                  # Detailed usage guide
-    agent-roster.md                 # Full agent table with domains
-    agent-coordination-map.md       # Delegation and escalation paths
-    setup-requirements.md           # Prerequisites and platform notes
-    templates/                      # 28 document templates
-src/                                # Game source code
-assets/                             # Art, audio, VFX, shaders, data files
-design/                             # GDDs, narrative docs, level designs
-docs/                               # Technical documentation and ADRs
-tests/                              # Test suites
-tools/                              # Build and pipeline tools
-prototypes/                         # Throwaway prototypes (isolated from src/)
-production/                         # Sprint plans, milestones, release tracking
+    quick-start.md                  # 详细使用指南
+    agent-roster.md                 # 包含各自领域的完整智能体列表
+    agent-coordination-map.md       # 委派和升级路径
+    setup-requirements.md           # 前置要求和平台说明
+    templates/                      # 28 个文档模板
+src/                                # 游戏源代码
+assets/                             # 美术、音频、VFX、着色器、数据文件
+design/                             # GDD、叙事文档、关卡设计
+docs/                               # 技术文档和 ADR
+tests/                              # 测试套件
+tools/                              # 构建和流水线工具
+prototypes/                         # 废弃原型（与 src/ 隔离）
+production/                         # 冲刺计划、里程碑、发布跟踪
 ```
 
-## How It Works
+## 工作原理
 
-### Agent Coordination
+### 智能体协同
 
-Agents follow a structured delegation model:
+智能体遵循结构化的委派模型：
 
-1. **Vertical delegation** — directors delegate to leads, leads delegate to specialists
-2. **Horizontal consultation** — same-tier agents can consult each other but can't make binding cross-domain decisions
-3. **Conflict resolution** — disagreements escalate up to the shared parent (`creative-director` for design, `technical-director` for technical)
-4. **Change propagation** — cross-department changes are coordinated by `producer`
-5. **Domain boundaries** — agents don't modify files outside their domain without explicit delegation
+1. **垂直委派** — 总监委派给主管，主管委派给专家
+2. **水平咨询** — 同层级的智能体可以互相咨询，但不能做出具有约束力的跨领域决定
+3. **冲突解决** — 分歧向上升级给共同的上级（设计问题找 `creative-director`，技术问题找 `technical-director`）
+4. **变更传播** — 跨部门变更由 `producer`（制作人）协调
+5. **领域边界** — 未经明确委派，智能体不得修改其领域之外的文件
 
-### Collaborative, Not Autonomous
+### 协作而非自治
 
-This is **not** an auto-pilot system. Every agent follows a strict collaboration protocol:
+这**不是**一个自动驾驶系统。每个智能体都遵循严格的协作协议：
 
-1. **Ask** — agents ask questions before proposing solutions
-2. **Present options** — agents show 2-4 options with pros/cons
-3. **You decide** — the user always makes the call
-4. **Draft** — agents show work before finalizing
-5. **Approve** — nothing gets written without your sign-off
+1. **询问** — 智能体在提出解决方案之前会先提问
+2. **提供选项** — 智能体提供 2-4 个选项并列出优缺点
+3. **由你决定** — 始终由用户做最终决定
+4. **起草** — 智能体在定稿前会展示工作成果
+5. **批准** — 没有你的签字认可，任何内容都不会被写入
 
-You stay in control. The agents provide structure and expertise, not autonomy.
+你始终保持控制权。智能体提供的是结构和专业知识，而不是自主权。
 
-### Automated Safety
+### 自动化安全机制
 
-**Hooks** run automatically on every session:
+**钩子 (Hooks)** 在每次会话中自动运行：
 
-| Hook | Trigger | What It Does |
+| 钩子 | 触发条件 | 功能说明 |
 |------|---------|--------------|
-| `validate-commit.sh` | `git commit` | Checks for hardcoded values, TODO format, JSON validity, design doc sections |
-| `validate-push.sh` | `git push` | Warns on pushes to protected branches |
-| `validate-assets.sh` | File writes in `assets/` | Validates naming conventions and JSON structure |
-| `session-start.sh` | Session open | Loads sprint context and recent git activity |
-| `detect-gaps.sh` | Session open | Detects fresh projects (suggests `/start`) and missing documentation when code/prototypes exist |
-| `pre-compact.sh` | Context compression | Preserves session progress notes |
-| `session-stop.sh` | Session close | Logs accomplishments |
-| `log-agent.sh` | Agent spawned | Audit trail of all subagent invocations |
+| `validate-commit.sh` | `git commit` | 检查硬编码值、TODO 格式、JSON 有效性、设计文档结构 |
+| `validate-push.sh` | `git push` | 在推送到受保护分支时发出警告 |
+| `validate-assets.sh` | 写入 `assets/` 文件 | 验证命名规范和 JSON 结构 |
+| `session-start.sh` | 会话开启 | 加载冲刺上下文和最近的 Git 活动 |
+| `detect-gaps.sh` | 会话开启 | 检测新项目（建议运行 `/start`）并在有代码/原型时检测缺失的文档 |
+| `pre-compact.sh` | 上下文压缩 | 保留会话进度笔记 |
+| `session-stop.sh` | 会话关闭 | 记录已完成的成就 |
+| `log-agent.sh` | 智能体生成 | 所有子智能体调用的审计跟踪 |
 
-**Permission rules** in `settings.json` auto-allow safe operations (git status, test runs) and block dangerous ones (force push, `rm -rf`, reading `.env` files).
+`settings.json` 中的**权限规则**自动允许安全操作（git status、运行测试），并阻止危险操作（强制推送、`rm -rf`、读取 `.env` 文件）。
 
-### Path-Scoped Rules
+### 基于路径的规则
 
-Coding standards are automatically enforced based on file location:
+根据文件位置自动强制执行编码标准：
 
-| Path | Enforces |
+| 路径 | 强制要求 |
 |------|----------|
-| `src/gameplay/**` | Data-driven values, delta time usage, no UI references |
-| `src/core/**` | Zero allocations in hot paths, thread safety, API stability |
-| `src/ai/**` | Performance budgets, debuggability, data-driven parameters |
-| `src/networking/**` | Server-authoritative, versioned messages, security |
-| `src/ui/**` | No game state ownership, localization-ready, accessibility |
-| `design/gdd/**` | Required 8 sections, formula format, edge cases |
-| `tests/**` | Test naming, coverage requirements, fixture patterns |
-| `prototypes/**` | Relaxed standards, README required, hypothesis documented |
+| `src/gameplay/**` | 数据驱动的值，使用增量时间(delta time)，无 UI 引用 |
+| `src/core/**` | 热路径(hot paths)零分配，线程安全，API 稳定性 |
+| `src/ai/**` | 性能预算，可调试性，数据驱动参数 |
+| `src/networking/**` | 服务器权威，版本化消息，安全性 |
+| `src/ui/**` | 不拥有游戏状态，为本地化准备，无障碍访问 |
+| `design/gdd/**` | 必需的 8 个部分，公式格式，边缘情况 |
+| `tests/**` | 测试命名，覆盖率要求，夹具(fixture)模式 |
+| `prototypes/**` | 放宽的标准，需要 README，记录假设 |
 
-## Design Philosophy
+## 设计理念
 
-This template is grounded in professional game development practices:
+此模板植根于专业的游戏开发实践：
 
-- **MDA Framework** — Mechanics, Dynamics, Aesthetics analysis for game design
-- **Self-Determination Theory** — Autonomy, Competence, Relatedness for player motivation
-- **Flow State Design** — Challenge-skill balance for player engagement
-- **Bartle Player Types** — Audience targeting and validation
-- **Verification-Driven Development** — Tests first, then implementation
+- **MDA 框架** — 机制(Mechanics)、动态(Dynamics)、美学(Aesthetics)游戏设计分析
+- **自我决定理论** — 自主性、胜任力、关联性，用于激发玩家动机
+- **心流状态设计** — 挑战与技能的平衡，提高玩家参与度
+- **巴特尔玩家分类** — 目标受众定位与验证
+- **验证驱动开发** — 测试先行，然后实现
 
-## Customization
+## 自定义配置
 
-This is a **template**, not a locked framework. Everything is meant to be customized:
+这是一个**模板**，而不是封闭的框架。所有内容都旨在被自定义：
 
-- **Add/remove agents** — delete agent files you don't need, add new ones for your domains
-- **Edit agent prompts** — tune agent behavior, add project-specific knowledge
-- **Modify skills** — adjust workflows to match your team's process
-- **Add rules** — create new path-scoped rules for your project's directory structure
-- **Tune hooks** — adjust validation strictness, add new checks
-- **Pick your engine** — use the Godot, Unity, or Unreal agent set (or none)
+- **添加/移除智能体** — 删除你不需要的智能体文件，为你的领域添加新的智能体
+- **编辑智能体提示词** — 调整智能体行为，添加项目特定的知识
+- **修改技能** — 调整工作流以匹配你团队的流程
+- **添加规则** — 为你项目的目录结构创建新的基于路径的规则
+- **调整钩子** — 调整验证的严格程度，添加新的检查
+- **选择你的引擎** — 使用 Godot、Unity 或 Unreal 智能体集（或不使用）
 
-## Platform Support
+## 平台支持
 
-Tested on **Windows 10** with Git Bash. All hooks use POSIX-compatible patterns (`grep -E`, not `grep -P`) and include fallbacks for missing tools. Works on macOS and Linux without modification.
+在装有 Git Bash 的 **Windows 10** 上进行了测试。所有钩子均使用兼容 POSIX 的模式（使用 `grep -E`，而不是 `grep -P`）并包含缺少工具时的备用方案。无需修改即可在 macOS 和 Linux 上运行。
 
-## Community
+## 社区
 
-- **Discussions** — [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions) for questions, ideas, and showcasing what you've built
-- **Issues** — [Bug reports and feature requests](https://github.com/Donchitos/Claude-Code-Game-Studios/issues)
+- **讨论区** — [GitHub Discussions](https://github.com/Donchitos/Claude-Code-Game-Studios/discussions) 用于提问、交流想法以及展示你构建的作品
+- **Issues** — [Bug 报告和功能请求](https://github.com/Donchitos/Claude-Code-Game-Studios/issues)
 
 ---
 
-*This project is under active development. The agent architecture, skills, and coordination system are solid and usable today — but there's more coming.*
+*本项目正在积极开发中。智能体架构、技能和协调系统目前已经非常成熟可用——但未来还会推出更多功能。*
 
-## License
+## 开源协议
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License。详见 [LICENSE](LICENSE) 文件。

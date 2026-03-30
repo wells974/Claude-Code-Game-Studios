@@ -1,75 +1,70 @@
 ---
 name: asset-audit
-description: "Audits game assets for compliance with naming conventions, file size budgets, format standards, and pipeline requirements. Identifies orphaned assets, missing references, and standard violations."
+description: "审计游戏资产是否符合命名约定、文件大小预算、格式标准和管线要求。识别孤立的资产、缺失的引用和违反标准的情况。"
 argument-hint: "[category|all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-1. **Read the art bible or asset standards** from the relevant design docs and
-   the CLAUDE.md naming conventions.
+1. **阅读美术宝典 (art bible) 或资产标准**，这些标准通常在相关的设计文档和 CLAUDE.md 的命名约定中。
 
-2. **Scan the target asset directory** using Glob:
-   - `assets/art/**/*` for art assets
-   - `assets/audio/**/*` for audio assets
-   - `assets/vfx/**/*` for VFX assets
-   - `assets/shaders/**/*` for shaders
-   - `assets/data/**/*` for data files
+2. **扫描目标资产目录**，使用 Glob：
+   - `assets/art/**/*` 用于美术资产
+   - `assets/audio/**/*` 用于音频资产
+   - `assets/vfx/**/*` 用于 VFX 资产
+   - `assets/shaders/**/*` 用于着色器
+   - `assets/data/**/*` 用于数据文件
 
-3. **Check naming conventions**:
-   - Art: `[category]_[name]_[variant]_[size].[ext]`
-   - Audio: `[category]_[context]_[name]_[variant].[ext]`
-   - All files must be lowercase with underscores
+3. **检查命名约定**：
+   - 美术：`[category]_[name]_[variant]_[size].[ext]`
+   - 音频：`[category]_[context]_[name]_[variant].[ext]`
+   - 所有文件必须小写并使用下划线
 
-4. **Check file standards**:
-   - Textures: Power-of-two dimensions, correct format (PNG for UI, compressed
-     for 3D), within size budget
-   - Audio: Correct sample rate, format (OGG for SFX, OGG/MP3 for music),
-     within duration limits
-   - Data: Valid JSON/YAML, schema-compliant
+4. **检查文件标准**：
+   - 纹理：2的幂次方尺寸，正确的格式（UI 用 PNG，3D 用压缩格式），在大小预算内
+   - 音频：正确的采样率，格式（SFX 用 OGG，音乐 用 OGG/MP3），在时长限制内
+   - 数据：有效的 JSON/YAML，符合 schema 规范
 
-5. **Check for orphaned assets** by searching code for references to each
-   asset file.
+5. **检查孤立的资产**，通过在代码中搜索对每个资产文件的引用。
 
-6. **Check for missing assets** by searching code for asset references and
-   verifying the files exist.
+6. **检查缺失的资产**，通过在代码中搜索资产引用并验证文件是否存在。
 
-7. **Output the audit**:
+7. **输出审计结果**：
 
 ```markdown
-# Asset Audit Report -- [Category] -- [Date]
+# 资产审计报告 -- [类别] -- [日期]
 
-## Summary
-- **Total assets scanned**: [N]
-- **Naming violations**: [N]
-- **Size violations**: [N]
-- **Format violations**: [N]
-- **Orphaned assets**: [N]
-- **Missing assets**: [N]
-- **Overall health**: [CLEAN / MINOR ISSUES / NEEDS ATTENTION]
+## 摘要
+- **扫描的资产总数**: [N]
+- **命名违规**: [N]
+- **大小违规**: [N]
+- **格式违规**: [N]
+- **孤立资产**: [N]
+- **缺失资产**: [N]
+- **整体健康状况**: [良好 (CLEAN) / 轻微问题 (MINOR ISSUES) / 需要注意 (NEEDS ATTENTION)]
 
-## Naming Violations
-| File | Expected Pattern | Issue |
+## 命名违规
+| 文件 | 预期模式 | 问题 |
 |------|-----------------|-------|
 
-## Size Violations
-| File | Budget | Actual | Overage |
+## 大小违规
+| 文件 | 预算 | 实际 | 超出 |
 |------|--------|--------|---------|
 
-## Format Violations
-| File | Expected Format | Actual Format |
+## 格式违规
+| 文件 | 预期格式 | 实际格式 |
 |------|----------------|---------------|
 
-## Orphaned Assets (no code references found)
-| File | Last Modified | Size | Recommendation |
+## 孤立资产 (未找到代码引用)
+| 文件 | 最后修改时间 | 大小 | 建议 |
 |------|-------------|------|---------------|
 
-## Missing Assets (referenced but not found)
-| Reference Location | Expected Path |
+## 缺失资产 (有引用但未找到文件)
+| 引用位置 | 预期路径 |
 |-------------------|---------------|
 
-## Recommendations
-[Prioritized list of fixes]
+## 建议
+[按优先级排列的修复列表]
 ```

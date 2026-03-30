@@ -1,496 +1,441 @@
 ---
 name: design-system
-description: "Guided, section-by-section GDD authoring for a single game system. Gathers context from existing docs, walks through each required section collaboratively, cross-references dependencies, and writes incrementally to file."
+description: "引导式的、逐节地为一个游戏系统编写 GDD（游戏设计文档）。从现有文档收集上下文，协作完成每个必需的部分，交叉引用依赖关系，并增量地写入文件。"
 argument-hint: "<system-name> (e.g., 'combat-system', 'inventory', 'dialogue')"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite
 ---
 
-When this skill is invoked:
+当调用此技能时：
 
-## 1. Parse Arguments & Validate
+## 1. 解析参数和验证
 
-A system name argument is **required**. If missing, fail with:
-> "Usage: `/design-system <system-name>` — e.g., `/design-system combat-system`
-> Run `/map-systems` first to create the systems index, then use this skill
-> to write individual system GDDs."
+系统名称参数是**必需的**。如果缺失，则报错：
+> "用法: `/design-system <系统名称>` — 例如 `/design-system combat-system`
+> 先运行 `/map-systems` 创建系统索引，然后使用此技能编写各个系统的 GDD。"
 
-Normalize the system name to kebab-case for the filename (e.g., "combat system"
-becomes `combat-system`).
+将系统名称标准化为 kebab-case (短横线命名法) 用于文件名（例如，"combat system" 变为 `combat-system`）。
 
 ---
 
-## 2. Gather Context (Read Phase)
+## 2. 收集上下文（读取阶段）
 
-Read all relevant context **before** asking the user anything. This is the skill's
-primary advantage over ad-hoc design — it arrives informed.
+在向用户提问**之前**阅读所有相关上下文。这是该技能优于临时设计的首要优势 —— 它带着信息而来。
 
-### 2a: Required Reads
+### 2a: 必须读取的内容
 
-- **Game concept**: Read `design/gdd/game-concept.md` — fail if missing:
-  > "No game concept found. Run `/brainstorm` first."
-- **Systems index**: Read `design/gdd/systems-index.md` — fail if missing:
-  > "No systems index found. Run `/map-systems` first to map your systems."
-- **Target system**: Find the system in the index. If not listed, warn:
-  > "[system-name] is not in the systems index. Would you like to add it, or
-  > design it as an off-index system?"
+- **游戏概念 (Game concept)**: 读取 `design/gdd/game-concept.md` — 如果缺失则报错：
+  > "未找到游戏概念。请先运行 `/brainstorm`。"
+- **系统索引 (Systems index)**: 读取 `design/gdd/systems-index.md` — 如果缺失则报错：
+  > "未找到系统索引。请先运行 `/map-systems` 来映射你的系统。"
+- **目标系统 (Target system)**: 在索引中找到该系统。如果未列出，则警告：
+  > "[系统名称] 不在系统索引中。你想添加它，还是作为索引外的系统进行设计？"
 
-### 2b: Dependency Reads
+### 2b: 依赖项读取
 
-From the systems index, identify:
-- **Upstream dependencies**: Systems this one depends on. Read their GDDs if they
-  exist (these contain decisions this system must respect).
-- **Downstream dependents**: Systems that depend on this one. Read their GDDs if
-  they exist (these contain expectations this system must satisfy).
+从系统索引中，识别：
+- **上游依赖 (Upstream dependencies)**: 该系统依赖的系统。如果存在它们的 GDD，请阅读（这些包含了该系统必须遵守的决定）。
+- **下游依赖 (Downstream dependents)**: 依赖于该系统的系统。如果存在它们的 GDD，请阅读（这些包含了该系统必须满足的期望）。
 
-For each dependency GDD that exists, extract and hold in context:
-- Key interfaces (what data flows between the systems)
-- Formulas that reference this system's outputs
-- Edge cases that assume this system's behavior
-- Tuning knobs that feed into this system
+对于存在的每个依赖项 GDD，提取并保留在上下文中：
+- 关键接口（哪些数据在系统之间流动）
+- 引用了该系统输出的公式
+- 假定该系统行为的边缘情况
+- 输入到该系统的调整旋钮
 
-### 2c: Optional Reads
+### 2c: 可选读取的内容
 
-- **Game pillars**: Read `design/gdd/game-pillars.md` if it exists
-- **Existing GDD**: Read `design/gdd/[system-name].md` if it exists (resume, don't
-  restart from scratch)
-- **Related GDDs**: Glob `design/gdd/*.md` and read any that are thematically related
-  (e.g., if designing "status-effects", also read "combat-system" even if it's not
-  a direct dependency)
+- **游戏支柱 (Game pillars)**: 读取 `design/gdd/game-pillars.md`（如果存在）
+- **现有的 GDD**: 读取 `design/gdd/[系统名称].md`（如果存在）（继续编写，而不是从头开始）
+- **相关的 GDD**: 搜索 (Glob) `design/gdd/*.md` 并读取任何主题相关的文档（例如，如果设计 "status-effects" (状态效果)，也要读取 "combat-system" (战斗系统)，即使它不是直接依赖项）
 
-### 2d: Present Context Summary
+### 2d: 展示上下文摘要
 
-Before starting design work, present a brief summary to the user:
+在开始设计工作之前，向用户展示一个简短的摘要：
 
-> **Designing: [System Name]**
-> - Priority: [from index] | Layer: [from index]
-> - Depends on: [list, noting which have GDDs vs. undesigned]
-> - Depended on by: [list, noting which have GDDs vs. undesigned]
-> - Existing decisions to respect: [key constraints from dependency GDDs]
-> - Pillar alignment: [which pillar(s) this system primarily serves]
+> **正在设计: [系统名称]**
+> - 优先级: [来自索引] | 层级: [来自索引]
+> - 依赖于: [列表，指出哪些有 GDD，哪些尚未设计]
+> - 被谁依赖: [列表，指出哪些有 GDD，哪些尚未设计]
+> - 需遵守的现有决定: [来自依赖项 GDD 的关键约束]
+> - 支柱对齐: [此系统主要服务于哪个/哪些支柱]
 
-If any upstream dependencies are undesigned, warn:
-> "[dependency] doesn't have a GDD yet. We'll need to make assumptions about
-> its interface. Consider designing it first, or we can define the expected
-> contract and flag it as provisional."
+如果任何上游依赖项尚未设计，则警告：
+> "[依赖项] 还没有 GDD。我们需要对其接口做出假设。考虑先设计它，或者我们可以定义预期的契约并将其标记为暂定的。"
 
-Use `AskUserQuestion`:
-- "Ready to start designing [system-name]?"
-  - Options: "Yes, let's go", "Show me more context first", "Design a dependency first"
+使用 `AskUserQuestion`：
+- "准备好开始设计 [系统名称] 了吗？"
+  - 选项: "是的，开始吧", "先给我看更多上下文", "先设计一个依赖项"
 
 ---
 
-## 3. Create File Skeleton
+## 3. 创建文件骨架
 
-Once the user confirms, **immediately** create the GDD file with empty section
-headers. This ensures incremental writes have a target.
+一旦用户确认，**立即**创建带有空章节标题的 GDD 文件。这确保了增量写入有目标。
 
-Use the template structure from `.claude/docs/templates/game-design-document.md`:
+使用 `.claude/docs/templates/game-design-document.md` 中的模板结构：
 
 ```markdown
-# [System Name]
+# [系统名称]
 
-> **Status**: In Design
-> **Author**: [user + agents]
-> **Last Updated**: [today's date]
-> **Implements Pillar**: [from context]
+> **状态**: 设计中 (In Design)
+> **作者**: [用户 + 智能体]
+> **最后更新**: [今天的日期]
+> **实现支柱**: [来自上下文]
 
-## Overview
+## 概述 (Overview)
 
-[To be designed]
+[待设计]
 
-## Player Fantasy
+## 玩家幻想 (Player Fantasy)
 
-[To be designed]
+[待设计]
 
-## Detailed Design
+## 详细设计 (Detailed Design)
 
-### Core Rules
+### 核心规则 (Core Rules)
 
-[To be designed]
+[待设计]
 
-### States and Transitions
+### 状态和转换 (States and Transitions)
 
-[To be designed]
+[待设计]
 
-### Interactions with Other Systems
+### 与其他系统的交互 (Interactions with Other Systems)
 
-[To be designed]
+[待设计]
 
-## Formulas
+## 公式 (Formulas)
 
-[To be designed]
+[待设计]
 
-## Edge Cases
+## 边缘情况 (Edge Cases)
 
-[To be designed]
+[待设计]
 
-## Dependencies
+## 依赖关系 (Dependencies)
 
-[To be designed]
+[待设计]
 
-## Tuning Knobs
+## 调整旋钮 (Tuning Knobs)
 
-[To be designed]
+[待设计]
 
-## Visual/Audio Requirements
+## 视觉/音频要求 (Visual/Audio Requirements)
 
-[To be designed]
+[待设计]
 
-## UI Requirements
+## UI 要求 (UI Requirements)
 
-[To be designed]
+[待设计]
 
-## Acceptance Criteria
+## 验收标准 (Acceptance Criteria)
 
-[To be designed]
+[待设计]
 
-## Open Questions
+## 未决问题 (Open Questions)
 
-[To be designed]
+[待设计]
 ```
 
-Ask: "May I create the skeleton file at `design/gdd/[system-name].md`?"
+提问："我可以在 `design/gdd/[系统名称].md` 创建骨架文件吗？"
 
-After writing, update `production/session-state/active.md` with:
-- Task: Designing [system-name] GDD
-- Current section: Starting (skeleton created)
-- File: design/gdd/[system-name].md
+写入后，更新 `production/session-state/active.md`，包含：
+- 任务 (Task): 设计 [系统名称] GDD
+- 当前部分 (Current section): 开始（已创建骨架）
+- 文件 (File): design/gdd/[系统名称].md
 
 ---
 
-## 4. Section-by-Section Design
+## 4. 逐节设计
 
-Walk through each section in order. For **each section**, follow this cycle:
+按顺序遍历每个部分。对于**每个部分**，遵循以下循环：
 
-### The Section Cycle
+### 章节循环
 
 ```
-Context  ->  Questions  ->  Options  ->  Decision  ->  Draft  ->  Approval  ->  Write
+上下文  ->  提问  ->  选项  ->  决定  ->  草稿  ->  批准  ->  写入
 ```
 
-1. **Context**: State what this section needs to contain, and surface any relevant
-   decisions from dependency GDDs that constrain it.
+1. **上下文**: 说明本节需要包含什么内容，并提出依赖项 GDD 中限制本节的任何相关决定。
 
-2. **Questions**: Ask clarifying questions specific to this section. Use
-   `AskUserQuestion` for constrained questions, conversational text for open-ended
-   exploration.
+2. **提问**: 提出针对本节的澄清性问题。对于受限问题使用 `AskUserQuestion`，对于开放式探索使用对话文本。
 
-3. **Options**: Where the section involves design choices (not just documentation),
-   present 2-4 approaches with pros/cons. Explain reasoning in conversation text,
-   then use `AskUserQuestion` to capture the decision.
+3. **选项**: 如果该部分涉及设计选择（不仅仅是文档记录），请提供 2-4 种方法及其优缺点。在对话文本中解释原因，然后使用 `AskUserQuestion` 捕获决定。
 
-4. **Decision**: User picks an approach or provides custom direction.
+4. **决定**: 用户选择一种方法或提供自定义方向。
 
-5. **Draft**: Write the section content in conversation text for review. Flag any
-   provisional assumptions about undesigned dependencies.
+5. **草稿**: 在对话文本中编写本节内容以供审查。标记关于尚未设计的依赖项的任何暂定假设。
 
-6. **Approval**: Ask "Approve this section, or would you like changes?"
+6. **批准**: 提问 "批准这部分内容，还是希望修改？"
 
-7. **Write**: Use the Edit tool to replace the `[To be designed]` placeholder with
-   the approved content. Confirm the write.
+7. **写入**: 使用 Edit 工具将 `[待设计]` 占位符替换为批准的内容。确认写入。
 
-After writing each section, update `production/session-state/active.md` with the
-completed section name.
+写入每一节后，用已完成的节名称更新 `production/session-state/active.md`。
 
-### Section-Specific Guidance
+### 针对各节的指导
 
-Each section has unique design considerations and may benefit from specialist agents:
+每个部分都有独特的设计考虑，并且可能受益于专家智能体：
 
 ---
 
-### Section A: Overview
+### A 节：概述 (Overview)
 
-**Goal**: One paragraph a stranger could read and understand.
+**目标**: 一段陌生人也能读懂的话。
 
-**Questions to ask**:
-- What is this system in one sentence?
-- How does a player interact with it? (active/passive/automatic)
-- Why does this system exist — what would the game lose without it?
+**要问的问题**:
+- 用一句话说明这个系统是什么？
+- 玩家如何与之交互？（主动/被动/自动）
+- 这个系统为什么存在 —— 如果没有它，游戏会失去什么？
 
-**Cross-reference**: Check that the description aligns with how the systems index
-describes it. Flag discrepancies.
-
----
-
-### Section B: Player Fantasy
-
-**Goal**: The emotional target — what the player should *feel*.
-
-**Questions to ask**:
-- What emotion or power fantasy does this serve?
-- What reference games nail this feeling? What specifically creates it?
-- Is this a "system you love engaging with" or "infrastructure you don't notice"?
-
-**Cross-reference**: Must align with the game pillars. If the system serves a pillar,
-quote the relevant pillar text.
+**交叉引用**: 检查描述是否与系统索引中描述的方式一致。标记差异。
 
 ---
 
-### Section C: Detailed Design (Core Rules, States, Interactions)
+### B 节：玩家幻想 (Player Fantasy)
 
-**Goal**: Unambiguous specification a programmer could implement without questions.
+**目标**: 情感目标 —— 玩家应该*感受*到什么。
 
-This is usually the largest section. Break it into sub-sections:
+**要问的问题**:
+- 这服务于什么情感或权力幻想？
+- 哪些参考游戏完美实现了这种感觉？具体是什么创造了它？
+- 这是一个“你喜欢参与的系统”还是“你注意不到的基础设施”？
 
-1. **Core Rules**: The fundamental mechanics. Use numbered rules for sequential
-   processes, bullets for properties.
-2. **States and Transitions**: If the system has states, map every state and
-   every valid transition. Use a table.
-3. **Interactions with Other Systems**: For each dependency (upstream and downstream),
-   specify what data flows in, what flows out, and who owns the interface.
-
-**Questions to ask**:
-- Walk me through a typical use of this system, step by step
-- What are the decision points the player faces?
-- What can the player NOT do? (Constraints are as important as capabilities)
-
-**Agent delegation**: For complex mechanics, use the Task tool to delegate to
-`game-designer` for high-level design review, or `systems-designer` for detailed
-mechanical modeling. Provide the full context gathered in Phase 2.
-
-**Cross-reference**: For each interaction listed, verify it matches what the
-dependency GDD specifies. If the dependency says "damage is calculated as X" and
-this system expects something different, flag the conflict.
+**交叉引用**: 必须与游戏支柱保持一致。如果系统服务于某个支柱，请引用相关的支柱文本。
 
 ---
 
-### Section D: Formulas
+### C 节：详细设计（核心规则、状态、交互）
 
-**Goal**: Every mathematical formula, with variables defined, ranges specified,
-and edge cases noted.
+**目标**: 程序员可以毫无疑问地实现的明确规范。
 
-**Questions to ask**:
-- What are the core calculations this system performs?
-- Should scaling be linear, logarithmic, or stepped?
-- What should the output ranges be at early/mid/late game?
+这通常是最大的部分。将其分解为几个小节：
 
-**Agent delegation**: For formula-heavy systems (combat, economy, progression),
-delegate to `systems-designer` via the Task tool. Provide:
-- The Core Rules from Section C (already written to file)
-- Tuning goals from the user
-- Balance context from dependency GDDs
+1. **核心规则**: 基本机制。将编号用于顺序过程，将项目符号用于属性。
+2. **状态和转换**: 如果系统有状态，映射每个状态和每个有效的转换。使用表格。
+3. **与其他系统的交互**: 对于每个依赖项（上游和下游），明确说明流入什么数据、流出什么数据，以及谁拥有该接口。
 
-The agent should return proposed formulas with variable tables and expected output
-ranges. Present these to the user for review before approving.
+**要问的问题**:
+- 逐步向我演示这个系统的典型用法
+- 玩家面临哪些决策点？
+- 玩家**不能**做什么？（约束与能力同样重要）
 
-**Cross-reference**: If a dependency GDD defines a formula whose output feeds into
-this system, reference it explicitly. Don't reinvent — connect.
+**智能体委派**: 对于复杂的机制，使用 Task 工具委派给 `game-designer` 进行高层设计审查，或委派给 `systems-designer` 进行详细的力学建模。提供在阶段 2 中收集的完整上下文。
+
+**交叉引用**: 对于列出的每个交互，验证它是否与依赖项 GDD 指定的内容相匹配。如果依赖项说“伤害计算为 X”而此系统预期不同，请标记冲突。
 
 ---
 
-### Section E: Edge Cases
+### D 节：公式 (Formulas)
 
-**Goal**: Explicitly handle unusual situations so they don't become bugs.
+**目标**: 每个数学公式，定义了变量，指定了范围，并注明了边缘情况。
 
-**Questions to ask**:
-- What happens at zero? At maximum? At negative values?
-- What happens when two effects trigger simultaneously?
-- What happens if the player tries to exploit this? (Identify degenerate strategies)
+**要问的问题**:
+- 这个系统执行的核心计算是什么？
+- 缩放应该是线性的、对数的还是阶梯状的？
+- 在游戏早期/中期/后期的输出范围应该是多少？
 
-**Agent delegation**: For systems with complex interactions, delegate to
-`systems-designer` to identify edge cases from the formula space. For narrative
-systems, consult `narrative-director` for story-breaking edge cases.
+**智能体委派**: 对于公式繁重的系统（战斗、经济、进度），通过 Task 工具委派给 `systems-designer`。提供：
+- 来自 C 节的核心规则（已写入文件）
+- 来自用户的调整目标
+- 来自依赖项 GDD 的平衡上下文
 
-**Cross-reference**: Check edge cases against dependency GDDs. If combat says
-"damage cannot go below 1" but this system can reduce damage to 0, that's a
-conflict to resolve.
+智能体应返回包含变量表和预期输出范围的建议公式。将这些呈现给用户进行审查，然后再批准。
 
----
-
-### Section F: Dependencies
-
-**Goal**: Map every system connection with direction and nature.
-
-This section is partially pre-filled from the context gathering phase. Present the
-known dependencies from the systems index and ask:
-- Are there dependencies I'm missing?
-- For each dependency, what's the specific data interface?
-- Which dependencies are hard (system cannot function without it) vs. soft
-  (enhanced by it but works without it)?
-
-**Cross-reference**: This section must be bidirectionally consistent. If this system
-lists "depends on Combat", then the Combat GDD should list "depended on by [this
-system]". Flag any one-directional dependencies for correction.
+**交叉引用**: 如果依赖项 GDD 定义了一个输出馈入此系统的公式，请在此处显式引用它。不要重新发明 —— 去连接。
 
 ---
 
-### Section G: Tuning Knobs
+### E 节：边缘情况 (Edge Cases)
 
-**Goal**: Every designer-adjustable value, with safe ranges and extreme behaviors.
+**目标**: 明确处理异常情况，以免它们变成错误 (bugs)。
 
-**Questions to ask**:
-- What values should designers be able to tweak without code changes?
-- For each knob, what breaks if it's set too high? Too low?
-- Which knobs interact with each other? (Changing A makes B irrelevant)
+**要问的问题**:
+- 为零时会发生什么？达到最大值时呢？负值时呢？
+- 当两个效果同时触发时会发生什么？
+- 如果玩家试图利用这个系统会发生什么？（识别退化策略）
 
-**Agent delegation**: If formulas are complex, delegate to `systems-designer`
-to derive tuning knobs from the formula variables.
+**智能体委派**: 对于具有复杂交互的系统，委派给 `systems-designer` 从公式空间中识别边缘情况。对于叙事系统，咨询 `narrative-director` 以了解破坏故事的边缘情况。
 
-**Cross-reference**: If a dependency GDD lists tuning knobs that affect this system,
-reference them here. Don't create duplicate knobs — point to the source of truth.
+**交叉引用**: 针对依赖项 GDD 检查边缘情况。如果战斗系统说“伤害不能低于 1”但此系统可以将伤害降低到 0，那就是需要解决的冲突。
 
 ---
 
-### Section H: Acceptance Criteria
+### F 节：依赖关系 (Dependencies)
 
-**Goal**: Testable conditions that prove the system works as designed.
+**目标**: 映射每个系统连接及其方向和性质。
 
-**Questions to ask**:
-- What's the minimum set of tests that prove this works?
-- What performance budget does this system get? (frame time, memory)
-- What would a QA tester check first?
+本节从上下文收集阶段预先填充了部分内容。展示来自系统索引的已知依赖项并提问：
+- 有没有我遗漏的依赖项？
+- 对于每个依赖项，具体的数据接口是什么？
+- 哪些依赖项是硬依赖（没有它系统无法运行）vs. 软依赖（有它会增强，但没有它也能运行）？
 
-**Cross-reference**: Include criteria that verify cross-system interactions work,
-not just this system in isolation.
-
----
-
-### Optional Sections: Visual/Audio, UI Requirements, Open Questions
-
-These sections are included in the template but aren't part of the 8 required
-sections. Offer them after the required sections are done:
-
-Use `AskUserQuestion`:
-- "The 8 required sections are complete. Do you want to also define Visual/Audio
-  requirements, UI requirements, or capture open questions?"
-  - Options: "Yes, all three", "Just open questions", "Skip — I'll add these later"
-
-For **Visual/Audio**: Coordinate with `art-director` and `audio-director` if detail
-is needed. Often a brief note suffices at the GDD stage.
-
-For **UI Requirements**: Coordinate with `ux-designer` for complex UI systems.
-
-For **Open Questions**: Capture anything that came up during design that wasn't
-fully resolved. Each question should have an owner and target resolution date.
+**交叉引用**: 本节必须是双向一致的。如果此系统列出“依赖于战斗系统”，那么战斗系统 GDD 应该列出“被 [此系统] 依赖”。标记任何单向依赖项以进行更正。
 
 ---
 
-## 5. Post-Design Validation
+### G 节：调整旋钮 (Tuning Knobs)
 
-After all sections are written:
+**目标**: 每一个设计师可调整的值，包含安全范围和极端情况下的行为。
 
-### 5a: Self-Check
+**要问的问题**:
+- 设计师应该能够调整哪些值而无需更改代码？
+- 对于每个旋钮，如果设置得太高会破坏什么？太低呢？
+- 哪些旋钮相互影响？（改变 A 使得 B 变得无关紧要）
 
-Read back the complete GDD from file (not from conversation memory — the file is
-the source of truth). Verify:
-- All 8 required sections have real content (not placeholders)
-- Formulas reference defined variables
-- Edge cases have resolutions
-- Dependencies are listed with interfaces
-- Acceptance criteria are testable
+**智能体委派**: 如果公式很复杂，委派给 `systems-designer` 从公式变量中推导出调整旋钮。
 
-### 5b: Offer Design Review
-
-Present a completion summary:
-
-> **GDD Complete: [System Name]**
-> - Sections written: [list]
-> - Provisional assumptions: [list any assumptions about undesigned dependencies]
-> - Cross-system conflicts found: [list or "none"]
-
-Use `AskUserQuestion`:
-- "Run `/design-review` now to validate the GDD?"
-  - Options: "Yes, run review now", "I'll review it myself first", "Skip review"
-
-If yes, invoke the design-review skill on the completed file.
-
-### 5c: Update Systems Index
-
-After the GDD is complete (and optionally reviewed):
-
-- Read the systems index
-- Update the target system's row:
-  - If design-review was run and verdict is APPROVED: Status → "Approved"
-  - If design-review was run and verdict is NEEDS REVISION: Status → "In Review"
-  - If design-review was skipped: Status → "Designed" (pending review)
-  - If the user chose "I'll review it myself first": Status → "Designed"
-  - Design Doc: link to `design/gdd/[system-name].md`
-- Update the Progress Tracker counts
-
-Ask: "May I update the systems index at `design/gdd/systems-index.md`?"
-
-### 5d: Update Session State
-
-Update `production/session-state/active.md` with:
-- Task: [system-name] GDD
-- Status: Complete (or In Review if design-review was run)
-- File: design/gdd/[system-name].md
-- Sections: All 8 written
-- Next: [suggest next system from design order]
-
-### 5e: Suggest Next Steps
-
-Use `AskUserQuestion`:
-- "What's next?"
-  - Options:
-    - "Design next system ([next-in-order])" — if undesigned systems remain
-    - "Fix review findings" — if design-review flagged issues
-    - "Stop here for this session"
-    - "Run `/gate-check`" — if enough MVP systems are designed
+**交叉引用**: 如果依赖项 GDD 列出了影响此系统的调整旋钮，请在此处引用它们。不要创建重复的旋钮 —— 指向事实来源。
 
 ---
 
-## 6. Specialist Agent Routing
+### H 节：验收标准 (Acceptance Criteria)
 
-This skill delegates to specialist agents for domain expertise. The main session
-orchestrates the overall flow; agents provide expert content.
+**目标**: 证明系统按设计工作的可测试条件。
 
-| System Category | Primary Agent | Supporting Agent(s) |
+**要问的问题**:
+- 证明其工作正常的最小测试集是什么？
+- 这个系统获得了什么性能预算？（帧时间、内存）
+- QA 测试员首先会检查什么？
+
+**交叉引用**: 包含验证跨系统交互是否正常的标准，而不仅仅是孤立的此系统。
+
+---
+
+### 可选节：视觉/音频要求、UI 要求、未决问题
+
+这些节包含在模板中，但不属于 8 个必需的节。在必需的节完成后提供它们：
+
+使用 `AskUserQuestion`：
+- "8 个必需的节已完成。您是否还要定义视觉/音频要求、UI 要求，或者记录未决问题？"
+  - 选项："是的，都要", "只要未决问题", "跳过 — 我稍后添加"
+
+对于**视觉/音频**: 如果需要细节，与 `art-director` 和 `audio-director` 协调。通常在 GDD 阶段一个简短的说明就足够了。
+
+对于**UI 要求**: 对于复杂的 UI 系统，与 `ux-designer` 协调。
+
+对于**未决问题**: 记录设计过程中出现的任何未完全解决的问题。每个问题都应有一个所有者和目标解决日期。
+
+---
+
+## 5. 设计后验证
+
+在所有部分都写入后：
+
+### 5a: 自我检查
+
+从文件中回读完整的 GDD（不要从对话内存中回读 —— 文件才是事实来源）。验证：
+- 所有 8 个必需的部分都有真实内容（不仅仅是占位符）
+- 公式引用了已定义的变量
+- 边缘情况有解决方案
+- 依赖项列出了接口
+- 验收标准是可测试的
+
+### 5b: 提供设计审查
+
+呈现完成摘要：
+
+> **GDD 已完成: [系统名称]**
+> - 已写入的节: [列表]
+> - 暂定假设: [列出关于尚未设计的依赖项的任何假设]
+> - 发现的跨系统冲突: [列表 或 "无"]
+
+使用 `AskUserQuestion`：
+- "现在运行 `/design-review` 来验证 GDD 吗？"
+  - 选项："是的，现在运行审查", "我先自己审查一下", "跳过审查"
+
+如果是，则对完成的文件调用 design-review 技能。
+
+### 5c: 更新系统索引
+
+在 GDD 完成（并可选地经过审查）之后：
+
+- 读取系统索引
+- 更新目标系统的行：
+  - 如果运行了 design-review 并且结论是 APPROVED: 状态 -> "Approved" (已批准)
+  - 如果运行了 design-review 并且结论是 NEEDS REVISION: 状态 -> "In Review" (审查中)
+  - 如果跳过了 design-review: 状态 -> "Designed" (已设计，待审查)
+  - 如果用户选择了"我先自己审查一下": 状态 -> "Designed"
+  - 设计文档: 链接到 `design/gdd/[系统名称].md`
+- 更新进度跟踪器的计数
+
+提问: "我可以在 `design/gdd/systems-index.md` 中更新系统索引吗？"
+
+### 5d: 更新会话状态
+
+更新 `production/session-state/active.md`，包含：
+- 任务 (Task): [系统名称] GDD
+- 状态 (Status): Complete (完成) (或 In Review，如果运行了 design-review)
+- 文件 (File): design/gdd/[系统名称].md
+- 节 (Sections): 8 节全部写入
+- 下一步 (Next): [建议设计顺序中的下一个系统]
+
+### 5e: 建议下一步
+
+使用 `AskUserQuestion`：
+- "下一步做什么？"
+  - 选项：
+    - "设计下一个系统 ([下一个系统])" — 如果还有尚未设计的系统
+    - "修复审查发现的问题" — 如果 design-review 标记了问题
+    - "本会话到此结束"
+    - "运行 `/gate-check`" — 如果设计了足够多的 MVP 系统
+
+---
+
+## 6. 专家智能体路由
+
+此技能将专业领域的知识委派给专家智能体。主会话协调整个流程；智能体提供专家内容。
+
+| 系统类别 | 主要智能体 | 辅助智能体 |
 |----------------|---------------|---------------------|
-| Combat, damage, health | `game-designer` | `systems-designer` (formulas), `ai-programmer` (enemy AI) |
-| Economy, loot, crafting | `economy-designer` | `systems-designer` (curves), `game-designer` (loops) |
-| Progression, XP, skills | `game-designer` | `systems-designer` (curves), `economy-designer` (sinks) |
-| Dialogue, quests, lore | `game-designer` | `narrative-director` (story), `writer` (content) |
-| UI systems (HUD, menus) | `game-designer` | `ux-designer` (flows), `ui-programmer` (feasibility) |
-| Audio systems | `game-designer` | `audio-director` (direction), `sound-designer` (specs) |
-| AI, pathfinding, behavior | `game-designer` | `ai-programmer` (implementation), `systems-designer` (scoring) |
-| Level/world systems | `game-designer` | `level-designer` (spatial), `world-builder` (lore) |
-| Camera, input, controls | `game-designer` | `ux-designer` (feel), `gameplay-programmer` (feasibility) |
+| 战斗、伤害、生命值 | `game-designer` | `systems-designer` (公式), `ai-programmer` (敌人 AI) |
+| 经济、战利品、制作 | `economy-designer` | `systems-designer` (曲线), `game-designer` (循环) |
+| 进度、经验值、技能 | `game-designer` | `systems-designer` (曲线), `economy-designer` (消耗点) |
+| 对话、任务、传说 | `game-designer` | `narrative-director` (故事), `writer` (内容) |
+| UI 系统 (HUD, 菜单) | `game-designer` | `ux-designer` (流程), `ui-programmer` (可行性) |
+| 音频系统 | `game-designer` | `audio-director` (方向), `sound-designer` (规范) |
+| AI、寻路、行为 | `game-designer` | `ai-programmer` (实现), `systems-designer` (评分) |
+| 关卡/世界系统 | `game-designer` | `level-designer` (空间), `world-builder` (传说) |
+| 摄像机、输入、控制 | `game-designer` | `ux-designer` (手感), `gameplay-programmer` (可行性) |
 
-**When delegating via Task tool**:
-- Provide: system name, game concept summary, dependency GDD excerpts, the specific
-  section being worked on, and what question needs expert input
-- The agent returns analysis/proposals to the main session
-- The main session presents the agent's output to the user via `AskUserQuestion`
-- The user decides; the main session writes to file
-- Agents do NOT write to files directly — the main session owns all file writes
-
----
-
-## 7. Recovery & Resume
-
-If the session is interrupted (compaction, crash, new session):
-
-1. Read `production/session-state/active.md` — it records the current system and
-   which sections are complete
-2. Read `design/gdd/[system-name].md` — sections with real content are done;
-   sections with `[To be designed]` still need work
-3. Resume from the next incomplete section — no need to re-discuss completed ones
-
-This is why incremental writing matters: every approved section survives any
-disruption.
+**通过 Task 工具委派时**:
+- 提供：系统名称、游戏概念摘要、依赖项 GDD 摘录、正在处理的具体部分，以及需要专家输入什么问题
+- 智能体将分析/提案返回给主会话
+- 主会话通过 `AskUserQuestion` 将智能体的输出呈现给用户
+- 由用户决定；主会话写入文件
+- 智能体**绝不**直接写入文件 —— 主会话拥有所有文件写入权限
 
 ---
 
-## Collaborative Protocol
+## 7. 恢复和继续
 
-This skill follows the collaborative design principle at every step:
+如果会话被中断（压缩、崩溃、新会话）：
 
-1. **Question -> Options -> Decision -> Draft -> Approval** for every section
-2. **AskUserQuestion** at every decision point (Explain -> Capture pattern):
-   - Phase 2: "Ready to start, or need more context?"
-   - Phase 3: "May I create the skeleton?"
-   - Phase 4 (each section): Design questions, approach options, draft approval
-   - Phase 5: "Run design review? Update systems index? What's next?"
-3. **"May I write to [filepath]?"** before the skeleton and before each section write
-4. **Incremental writing**: Each section is written to file immediately after approval
-5. **Session state updates**: After every section write
-6. **Cross-referencing**: Every section checks existing GDDs for conflicts
-7. **Specialist routing**: Complex sections get expert agent input, presented to
-   the user for decision — never written silently
+1. 读取 `production/session-state/active.md` — 它记录了当前系统和哪些部分已完成
+2. 读取 `design/gdd/[系统名称].md` — 具有真实内容的部分已完成；带有 `[待设计]` 的部分仍需要工作
+3. 从下一个未完成的部分继续 — 不需要重新讨论已完成的部分
 
-**Never** auto-generate the full GDD and present it as a fait accompli.
-**Never** write a section without user approval.
-**Never** contradict an existing approved GDD without flagging the conflict.
-**Always** show where decisions come from (dependency GDDs, pillars, user choices).
+这就是为什么增量写入很重要：每一个被批准的部分都能在任何中断中留存下来。
+
+---
+
+## 协作协议
+
+此技能在每一步都遵循协作设计原则：
+
+1. 对于每一节都是 **提问 -> 选项 -> 决定 -> 草稿 -> 批准**
+2. 在每个决策点使用 **AskUserQuestion** (解释 -> 捕获模式)：
+   - 阶段 2: "准备好开始了吗，还是需要更多上下文？"
+   - 阶段 3: "我可以创建骨架吗？"
+   - 阶段 4 (每一节): 设计问题、方法选项、草稿批准
+   - 阶段 5: "运行设计审查？更新系统索引？下一步做什么？"
+3. 在创建骨架之前和写入每一节之前询问 **"我可以写入 [文件路径] 吗？"**
+4. **增量写入**: 每一节在获得批准后立即写入文件
+5. **会话状态更新**: 在写入每一节之后
+6. **交叉引用**: 每一节都检查现有的 GDD 是否有冲突
+7. **专家路由**: 复杂的部分获取专家智能体的输入，呈现给用户做决定 —— 从不默默写入
+
+**永远不要**自动生成完整的 GDD 并将其作为既定事实呈现。
+**永远不要**在未经用户批准的情况下写入某个部分。
+**永远不要**在未标记冲突的情况下与现有的已批准的 GDD 发生矛盾。
+**始终**展示决策的来源（依赖项 GDD、支柱、用户选择）。
