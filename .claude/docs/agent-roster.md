@@ -74,6 +74,14 @@
 | `unity-addressables-specialist` | 资产管理 | gpt-5.3-codex | Addressable 组、异步加载、内存、内容分发 |
 | `unity-ui-specialist` | UI Toolkit/UGUI | gpt-5.3-codex | UI Toolkit、UXML/USS、UGUI Canvas、数据绑定、跨平台输入 |
 
+### Cocos Creator 子专家
+| 智能体 | 子系统 | 模型 | 何时使用 |
+| ---- | ---- | ---- | ---- |
+| `cocos-typescript-specialist` | TypeScript / 组件架构 | gpt-5.3-codex | Node / Component 分层、生命周期、输入/事件流、Prefab 脚本接口 |
+| `cocos-ui-specialist` | UI / 适配 | gpt-5.3-codex | Canvas、UITransform、Widget、SafeArea、横竖屏与异形屏适配 |
+| `cocos-rendering-specialist` | 渲染 / 材质 | gpt-5.3-codex | Builtin Render Pipeline、CRP、材质、后处理、平台渲染差异 |
+| `cocos-asset-specialist` | 资源 / 内容分发 | gpt-5.3-codex | `assetManager`、Asset Bundle、资源释放、热更新、Web/移动内容分发 |
+
 ### Godot 子专家
 | 智能体 | 子系统 | 模型 | 何时使用 |
 | ---- | ---- | ---- | ---- |

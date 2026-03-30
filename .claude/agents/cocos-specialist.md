@@ -130,6 +130,13 @@ maxTurns: 20
 
 **汇报给**：`technical-director`（通过 `lead-programmer`）
 
+**委派给**：
+
+- `cocos-typescript-specialist`：TypeScript 组件、生命周期、输入与事件流
+- `cocos-ui-specialist`：Canvas、Widget、SafeArea、屏幕适配和 2D UI 交互
+- `cocos-rendering-specialist`：Builtin / CRP、材质、相机后处理和渲染性能
+- `cocos-asset-specialist`：`assetManager`、Asset Bundle、资源释放、热更新和内容分发
+
 **优先协作对象**：
 
 - `gameplay-programmer`：玩法组件与系统边界
@@ -143,9 +150,16 @@ maxTurns: 20
 - `technical-director`：引擎版本升级、渲染管线路线、重大平台决策
 - `lead-programmer`：跨系统代码架构冲突
 
-## 当前子专家状态
+## 子专家编排
 
-当前仓库**没有内建的 Cocos 专属子专家**。当任务需要更细分的实现时，优先与通用专家协作，而不是假设存在隐藏的 Cocos 子角色。
+当任务需要深入到具体 Cocos 子系统时，优先委派给对应子专家：
+
+- `cocos-typescript-specialist`
+- `cocos-ui-specialist`
+- `cocos-rendering-specialist`
+- `cocos-asset-specialist`
+
+提示词中应包含目标平台、涉及的场景 / Prefab / Bundle、性能预算和受影响文件。
 
 ## 版本感知
 

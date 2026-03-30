@@ -6,7 +6,7 @@
 
 本仓库是一个面向游戏开发的 AI 工作室模板，不是可直接编译的应用。它提供：
 
-- 49 个按工作室层级组织的智能体定义
+- 53 个按工作室层级组织的智能体定义
 - 37 个面向常见生产流程的技能工作流
 - 一组 hook、rule、模板与参考文档
 - 适用于 Godot、Cocos Creator、Unity、Unreal 的引擎专家体系
@@ -52,6 +52,10 @@
 
 - `godot-specialist`：Godot 4
 - `cocos-specialist`：Cocos Creator 3.8
+  - `cocos-typescript-specialist`：TypeScript 组件、生命周期与事件
+  - `cocos-ui-specialist`：Canvas、Widget、SafeArea 与 UI 适配
+  - `cocos-rendering-specialist`：Builtin / CRP、材质与渲染性能
+  - `cocos-asset-specialist`：Asset Bundle、资源加载释放与热更新
 - `unity-specialist`：Unity
 - `unreal-specialist`：Unreal Engine 5
 

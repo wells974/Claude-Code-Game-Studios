@@ -52,7 +52,10 @@
       godot-gdextension-specialist -- 原生: C++/Rust 绑定, GDExtension, 构建系统
 
     cocos-specialist (Cocos 专家)   -- Cocos Creator 主管: TypeScript 组件化, Asset Bundle, Widget/SafeArea, Web/移动发布
-      (当前无内建子专家)            -- 需要细分实现时，优先与 gameplay-programmer / ui-programmer / technical-artist 协作
+      cocos-typescript-specialist  -- TypeScript: 组件架构, 生命周期, 输入事件, Prefab 脚本边界
+      cocos-ui-specialist          -- UI: Canvas, UITransform, Widget, SafeArea, 屏幕适配
+      cocos-rendering-specialist   -- 渲染: Builtin/CRP, 材质, 后处理, 平台渲染差异
+      cocos-asset-specialist       -- 资源: assetManager, Asset Bundle, 释放策略, 热更新
 
 ### 图例说明
 ```

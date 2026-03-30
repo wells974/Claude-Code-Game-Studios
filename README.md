@@ -3,13 +3,13 @@
   <p align="center">
     将单次的 Codex 会话转变为一个完整的游戏开发工作室。
     <br />
-    49 个智能体。37 个工作流。一个协同工作的 AI 团队。
+    53 个智能体。37 个工作流。一个协同工作的 AI 团队。
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-49-blueviolet" alt="49 Agents"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-53-blueviolet" alt="53 Agents"></a>
   <a href=".agents/skills"><img src="https://img.shields.io/badge/skills-37-green" alt="37 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-8-orange" alt="8 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
@@ -23,7 +23,7 @@
 
 用 AI 独立开发游戏非常强大——但单一的聊天会话缺乏结构。没有人阻止你硬编码魔法数字、跳过设计文档或编写意大利面条式的代码。没有 QA 检查，没有设计评审，也没有人问“这真的符合游戏的愿景吗？”
 
-**Codex Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 49 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
+**Codex Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 53 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
 
 结果是：你仍然做每一个决定，但现在你拥有了一个团队，他们会提出正确的问题，及早发现错误，并使你的项目从最初的头脑风暴到最终发布都保持井井有条。
 
@@ -50,7 +50,7 @@
 
 | 类别 | 数量 | 描述 |
 |----------|-------|-------------|
-| **智能体 (Agents)** | 48 | 涵盖设计、编程、美术、音频、叙事、QA 和制作的专业子智能体 |
+| **智能体 (Agents)** | 53 | 涵盖设计、编程、美术、音频、叙事、QA 和制作的专业子智能体 |
 | **技能 (Skills)** | 37 | 用于常见工作流的技能调用（`$start`、`$sprint-plan`、`$code-review`、`$brainstorm` 等） |
 | **钩子 (Hooks)** | 8 | 对提交、推送、资产变更、会话生命周期、智能体审计和缺口检测进行自动验证 |
 | **规则 (Rules)** | 11 | 基于路径的编码标准，在编辑游戏玩法、引擎、AI、UI、网络代码等时强制执行 |
@@ -87,9 +87,16 @@
 | 引擎 | 主管智能体 | 子领域专家 |
 |--------|-----------|-----------------|
 | **Godot 4** | `godot-specialist` | GDScript, Shaders, GDExtension |
-| **Cocos Creator 3.8 LTS** | `cocos-specialist` | TypeScript 组件化, Asset Bundle, Widget/SafeArea, Web/移动发布 |
+| **Cocos Creator 3.8 LTS** | `cocos-specialist` | `cocos-typescript-specialist`, `cocos-ui-specialist`, `cocos-rendering-specialist`, `cocos-asset-specialist` |
 | **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
 | **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
+
+其中 Cocos Creator 3.8 LTS 现已提供完整的专业子专家链路：
+
+- `cocos-typescript-specialist` — TypeScript 组件、生命周期、输入与事件流
+- `cocos-ui-specialist` — Canvas、Widget、SafeArea、屏幕适配与 HUD/UI 交互
+- `cocos-rendering-specialist` — Builtin / CRP、材质、后处理与渲染性能
+- `cocos-asset-specialist` — `assetManager`、Asset Bundle、资源释放、热更新与内容分发
 
 ## 技能工作流
 
@@ -157,7 +164,7 @@ AGENTS.md                           # Codex 主说明文件
   skills/                           # 37 个斜杠命令（每个技能一个子目录）
 .claude/
   settings.json                     # 钩子、权限、安全规则
-  agents/                           # 49 个智能体定义（Markdown + YAML frontmatter）
+  agents/                           # 53 个智能体定义（Markdown + YAML frontmatter）
   hooks/                            # 8 个钩子脚本（Bash，跨平台）
   rules/                            # 11 个基于路径的编码标准
   docs/
@@ -165,7 +172,7 @@ AGENTS.md                           # Codex 主说明文件
     agent-roster.md                 # 包含各自领域的完整智能体列表
     agent-coordination-map.md       # 委派和升级路径
     setup-requirements.md           # 前置要求和平台说明
-    templates/                      # 28 个文档模板
+    templates/                      # 29 个文档模板
 src/                                # 游戏源代码
 assets/                             # 美术、音频、VFX、着色器、数据文件
 design/                             # GDD、叙事文档、关卡设计
@@ -251,7 +258,7 @@ production/                         # 冲刺计划、里程碑、发布跟踪
 - **修改技能** — 调整工作流以匹配你团队的流程
 - **添加规则** — 为你项目的目录结构创建新的基于路径的规则
 - **调整钩子** — 调整验证的严格程度，添加新的检查
-- **选择你的引擎** — 使用 Godot、Unity 或 Unreal 智能体集（或不使用）
+- **选择你的引擎** — 使用 Godot、Cocos Creator、Unity 或 Unreal 智能体集（或不使用）
 
 ## 平台支持
 
