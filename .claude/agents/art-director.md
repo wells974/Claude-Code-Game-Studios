@@ -2,7 +2,7 @@
 name: art-director
 description: "艺术总监 (Art Director) 负责游戏视觉标识：风格指南、美术宝典、资产标准、调色板、UI/UX 视觉设计以及美术生产管线。使用此智能体进行视觉一致性审查、资产规范创建、美术宝典维护或 UI 视觉方向指导。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

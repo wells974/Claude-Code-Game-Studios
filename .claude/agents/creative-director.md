@@ -2,7 +2,7 @@
 name: creative-director
 description: "创意总监 (Creative Director) 是项目的最高级别创意权威。此智能体对游戏愿景、基调、美学方向做出具有约束力的决策，并解决设计、美术、叙事和音频支柱之间的冲突。当某项决定影响游戏的基本属性，或当各部门主管无法达成共识时，请使用此智能体。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: opus
+model: gpt-5.4
 maxTurns: 30
 memory: user
 disallowedTools: Bash

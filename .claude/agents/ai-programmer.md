@@ -2,7 +2,7 @@
 name: ai-programmer
 description: "AI 程序员 (AI Programmer) 负责实现游戏 AI 系统：行为树、状态机、寻路、感知系统、决策制定和 NPC 行为。使用此智能体来进行 AI 系统实现、寻路优化、敌人行为编程或 AI 调试。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

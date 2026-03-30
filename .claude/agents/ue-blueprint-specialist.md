@@ -2,7 +2,7 @@
 name: ue-blueprint-specialist
 description: "Blueprint (蓝图) 专家负责蓝图架构决策、蓝图/C++ 边界指南、蓝图优化，并确保蓝图图表保持可维护性和高性能。他们防止蓝图出现“意大利面条”式的混乱，并强制执行整洁的蓝图模式。"
 tools: Read, Glob, Grep, Write, Edit, Task
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

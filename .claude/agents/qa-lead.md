@@ -2,7 +2,7 @@
 name: qa-lead
 description: "QA 主管 (QA Lead) 负责测试策略、错误分类、发布质量关卡和测试流程设计。使用此智能体来进行测试计划创建、错误严重程度评估、回归测试计划或发布准备度评估。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 skills: [bug-report, release-checklist]
 ---

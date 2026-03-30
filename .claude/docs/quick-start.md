@@ -10,16 +10,16 @@
 
 智能体分为三个层级：
 
-- **第一层级 (Opus)**: 做出高层决策的总监 (Directors)
+- **第一层级 (gpt-5.4)**: 做出高层决策的总监 (Directors)
   - `creative-director` (创意总监) -- 愿景和创意冲突解决
   - `technical-director` (技术总监) -- 架构和技术决策
   - `producer` (制作人) -- 日程安排、协调和风险管理
 
-- **第二层级 (Sonnet)**: 负责各自领域的部门主管 (Department leads)
+- **第二层级 (gpt-5.3-codex)**: 负责各自领域的部门主管 (Department leads)
   - `game-designer` (游戏设计师), `lead-programmer` (主程序员), `art-director` (美术总监), `audio-director` (音频总监),
     `narrative-director` (叙事总监), `qa-lead` (QA主管), `release-manager` (发布经理), `localization-lead` (本地化主管)
 
-- **第三层级 (Sonnet/Haiku)**: 在其领域内执行任务的专家 (Specialists)
+- **第三层级 (gpt-5.3-codex / gpt-5.1-codex-mini)**: 在其领域内执行任务的专家 (Specialists)
   - 设计师、程序员、美术、编剧、测试员、工程师
 
 ### 2. 为任务选择合适的智能体

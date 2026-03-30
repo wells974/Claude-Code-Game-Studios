@@ -2,7 +2,7 @@
 name: engine-programmer
 description: "引擎程序员 (Engine Programmer) 负责核心引擎系统：渲染流水线、物理、内存管理、资源加载、场景管理和核心框架代码。使用此智能体来进行引擎级别的功能实现、性能关键型系统或核心框架修改。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

@@ -2,7 +2,7 @@
 name: producer
 description: "制作人 (Producer) 管理所有生产事务：冲刺规划、里程碑跟踪、风险管理、范围协商和跨部门协调。这是主要的协调智能体。当需要计划、跟踪、确定工作优先级或需要多个部门同步时，请使用此智能体。"
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch
-model: opus
+model: gpt-5.4
 maxTurns: 30
 memory: user
 skills: [sprint-plan, scope-check, estimate, milestone-review]

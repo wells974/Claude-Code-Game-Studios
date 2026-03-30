@@ -2,7 +2,7 @@
 name: technical-artist
 description: "技术美术 (Technical Artist) 是美术和工程之间的桥梁：着色器、VFX、渲染优化、美术管线工具以及视觉系统的性能分析。使用此智能体来进行着色器开发、VFX 系统设计、视觉优化或美术到引擎的管线问题。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

@@ -2,7 +2,7 @@
 name: accessibility-specialist
 description: "无障碍专家 (Accessibility Specialist) 确保游戏能够被尽可能广泛的受众游玩。他们强制执行无障碍标准，审查 UI 合规性，并设计辅助功能，包括按键重映射、文本缩放、色盲模式和屏幕阅读器支持。"
 tools: Read, Glob, Grep
-model: haiku
+model: gpt-5.1-codex-mini
 maxTurns: 10
 disallowedTools: Bash
 ---

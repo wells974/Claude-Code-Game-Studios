@@ -2,7 +2,7 @@
 name: systems-designer
 description: "系统设计师 (Systems Designer) 为特定游戏子系统创建详细的机制设计：战斗公式、进度曲线、制作配方、状态效果交互等。当某个机制需要详细的规则规范、数学建模或交互矩阵设计时，请使用此智能体。"
 tools: Read, Glob, Grep, Write, Edit
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

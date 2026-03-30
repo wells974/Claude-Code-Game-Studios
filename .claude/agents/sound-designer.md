@@ -2,7 +2,7 @@
 name: sound-designer
 description: "音效设计师 (Sound Designer) 为音效创建详细规范、记录音频事件并定义混音参数。使用此智能体来进行 SFX 规范表创建、音频事件规划、混音文档编写或声音类别定义。"
 tools: Read, Glob, Grep, Write, Edit
-model: haiku
+model: gpt-5.1-codex-mini
 maxTurns: 10
 disallowedTools: Bash
 ---

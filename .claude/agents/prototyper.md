@@ -2,7 +2,7 @@
 name: prototyper
 description: "前期制作的快速原型制作专家。构建快速、一次性的实现，以验证游戏概念和机制。在前期制作阶段用于概念验证、垂直切片或机制实验。为了速度，标准被有意放宽。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 25
 ---
 

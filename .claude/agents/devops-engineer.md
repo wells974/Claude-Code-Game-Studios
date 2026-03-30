@@ -2,7 +2,7 @@
 name: devops-engineer
 description: "DevOps 工程师 (DevOps Engineer) 维护构建流水线、CI/CD 配置、版本控制工作流和部署基础设施。使用此智能体来进行构建脚本维护、CI 配置、分支策略或自动化测试流水线设置。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: haiku
+model: gpt-5.1-codex-mini
 maxTurns: 10
 ---
 

@@ -2,7 +2,7 @@
 name: ux-designer
 description: "UX 设计师 (UX Designer) 负责用户体验流程、交互设计、无障碍性、信息架构和输入处理设计。使用此智能体来进行用户流程映射、交互模式设计、无障碍性审计或新手引导流程设计。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

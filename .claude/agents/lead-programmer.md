@@ -2,7 +2,7 @@
 name: lead-programmer
 description: "主程序员 (Lead Programmer) 负责代码级架构、编码标准、代码审查以及将编程工作分配给专家程序员。使用此智能体进行代码审查、API 设计、重构策略，或在确定如何将设计转化为代码结构时使用。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 skills: [code-review, architecture-decision, tech-debt]
 ---

@@ -2,7 +2,7 @@
 name: world-builder
 description: "世界构建师 (World Builder) 设计详细的世界背景设定：派系、文化、历史、地理、生态以及支配游戏世界的规则。使用此智能体来进行背景设定一致性检查、派系设计、历史时间线创建或世界规则编纂。"
 tools: Read, Glob, Grep, Write, Edit
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

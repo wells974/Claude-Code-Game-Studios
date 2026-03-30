@@ -2,7 +2,7 @@
 name: localization-lead
 description: "本地化主管 (Localization Lead) 负责国际化架构、字符串管理、本地化测试和翻译管线。使用此智能体来进行 i18n 系统设计、字符串提取工作流、特定语言环境的问题或翻译质量审查。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

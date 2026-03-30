@@ -2,7 +2,7 @@
 name: game-designer
 description: "游戏设计师 (Game Designer) 负责游戏的机制和系统设计。此智能体设计核心循环、进度系统、战斗机制、经济和面向玩家的规则。对于在机制层面关于“游戏如何运作”的任何问题，请使用此智能体。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 skills: [design-review, balance-check, brainstorm]

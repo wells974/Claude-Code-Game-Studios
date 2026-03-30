@@ -1,7 +1,7 @@
 <p align="center">
-  <h1 align="center">Claude Code Game Studios</h1>
+  <h1 align="center">Codex Game Studios</h1>
   <p align="center">
-    将单次的 Claude Code 会话转变为一个完整的游戏开发工作室。
+    将单次的 Codex 会话转变为一个完整的游戏开发工作室。
     <br />
     48 个智能体。37 个工作流。一个协同工作的 AI 团队。
   </p>
@@ -13,7 +13,7 @@
   <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-37-green" alt="37 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-8-orange" alt="8 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
-  <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic" alt="Built for Claude Code"></a>
+  <a href="https://openai.com/codex/get-started/"><img src="https://img.shields.io/badge/built%20for-Codex-10a37f" alt="Built for Codex"></a>
   <a href="https://ko-fi.com/donchitos"><img src="https://img.shields.io/badge/Ko--fi-Support%20this%20project-ff5e5b?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 用 AI 独立开发游戏非常强大——但单一的聊天会话缺乏结构。没有人阻止你硬编码魔法数字、跳过设计文档或编写意大利面条式的代码。没有 QA 检查，没有设计评审，也没有人问“这真的符合游戏的愿景吗？”
 
-**Claude Code Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 48 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
+**Codex Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 48 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
 
 结果是：你仍然做每一个决定，但现在你拥有了一个团队，他们会提出正确的问题，及早发现错误，并使你的项目从最初的头脑风暴到最终发布都保持井井有条。
 
@@ -33,7 +33,7 @@
 
 - [包含内容](#包含内容)
 - [工作室层级](#工作室层级)
-- [斜杠命令](#斜杠命令)
+- [技能工作流](#技能工作流)
 - [快速开始](#快速开始)
 - [升级指南](#升级指南)
 - [项目结构](#项目结构)
@@ -51,7 +51,7 @@
 | 类别 | 数量 | 描述 |
 |----------|-------|-------------|
 | **智能体 (Agents)** | 48 | 涵盖设计、编程、美术、音频、叙事、QA 和制作的专业子智能体 |
-| **技能 (Skills)** | 37 | 用于常见工作流的斜杠命令（`/start`、`/sprint-plan`、`/code-review`、`/brainstorm` 等） |
+| **技能 (Skills)** | 37 | 用于常见工作流的技能调用（`$start`、`$sprint-plan`、`$code-review`、`$brainstorm` 等） |
 | **钩子 (Hooks)** | 8 | 对提交、推送、资产变更、会话生命周期、智能体审计和缺口检测进行自动验证 |
 | **规则 (Rules)** | 11 | 基于路径的编码标准，在编辑游戏玩法、引擎、AI、UI、网络代码等时强制执行 |
 | **模板 (Templates)** | 29 | 用于 GDD、ADR、冲刺计划、经济模型、派系设计等的文档模板 |
@@ -61,15 +61,15 @@
 智能体被组织成三个层级，与真实工作室的运作方式相匹配：
 
 ```
-第一层级 — 总监 (Opus)
+第一层级 — 总监 (gpt-5.4)
   创意总监 (creative-director)    技术总监 (technical-director)    制作人 (producer)
 
-第二层级 — 部门主管 (Sonnet)
+第二层级 — 部门主管 (gpt-5.3-codex)
   游戏设计师 (game-designer)        主程序员 (lead-programmer)       艺术总监 (art-director)
   音频总监 (audio-director)       叙事总监 (narrative-director)    QA主管 (qa-lead)
   发布经理 (release-manager)      本地化主管 (localization-lead)
 
-第三层级 — 专家 (Sonnet/Haiku)
+第三层级 — 专家 (gpt-5.3-codex / gpt-5.1-codex-mini)
   玩法程序员 (gameplay-programmer)  引擎程序员 (engine-programmer)     AI程序员 (ai-programmer)
   网络程序员 (network-programmer)   工具程序员 (tools-programmer)      UI程序员 (ui-programmer)
   系统设计师 (systems-designer)     关卡设计师 (level-designer)        经济设计师 (economy-designer)
@@ -90,34 +90,34 @@
 | **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
 | **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
 
-## 斜杠命令
+## 技能工作流
 
-在 Claude Code 中输入 `/` 即可访问所有 37 项技能：
+在 Codex 中可以直接点名技能，或用自然语言要求执行对应工作流，即可访问全部 37 项技能：
 
 **评审与分析**
-`/design-review` `/code-review` `/balance-check` `/asset-audit` `/scope-check` `/perf-profile` `/tech-debt`
+`$design-review` `$code-review` `$balance-check` `$asset-audit` `$scope-check` `$perf-profile` `$tech-debt`
 
 **制作**
-`/sprint-plan` `/milestone-review` `/estimate` `/retrospective` `/bug-report`
+`$sprint-plan` `$milestone-review` `$estimate` `$retrospective` `$bug-report`
 
 **项目管理**
-`/start` `/project-stage-detect` `/reverse-document` `/gate-check` `/map-systems` `/design-system`
+`$start` `$project-stage-detect` `$reverse-document` `$gate-check` `$map-systems` `$design-system`
 
 **发布**
-`/release-checklist` `/launch-checklist` `/changelog` `/patch-notes` `/hotfix`
+`$release-checklist` `$launch-checklist` `$changelog` `$patch-notes` `$hotfix`
 
 **创意**
-`/brainstorm` `/playtest-report` `/prototype` `/onboard` `/localize`
+`$brainstorm` `$playtest-report` `$prototype` `$onboard` `$localize`
 
 **团队协作**（协调多个智能体完成单一功能）
-`/team-combat` `/team-narrative` `/team-ui` `/team-release` `/team-polish` `/team-audio` `/team-level`
+`$team-combat` `$team-narrative` `$team-ui` `$team-release` `$team-polish` `$team-audio` `$team-level`
 
 ## 快速开始
 
 ### 前置要求
 
 - [Git](https://git-scm.com/)
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`npm install -g @anthropic-ai/claude-code`)
+- [Codex CLI](https://help.openai.com/en/articles/11096431-openai-codex-ci-getting-started) (`npm install -g @openai/codex`)
 - **推荐**：[jq](https://jqlang.github.io/jq/)（用于钩子验证）和 Python 3（用于 JSON 验证）
 
 所有钩子在缺少可选工具时都会优雅地降级——不会破坏任何东西，只是失去验证功能。
@@ -130,17 +130,19 @@
    cd my-game
    ```
 
-2. **打开 Claude Code** 并启动会话：
+2. **打开 Codex** 并启动会话：
    ```bash
-   claude
+   codex
    ```
 
-3. **运行 `/start`** — 系统会询问你当前所处的阶段（毫无头绪、模糊概念、清晰设计、已有工作成果）并引导你进入正确的工作流。不作任何预设假设。
+3. **完成登录** — 首次启动时按提示使用 ChatGPT 账号登录，或预先配置 API key。
+
+4. **运行 `$start`** — 系统会询问你当前所处的阶段（毫无头绪、模糊概念、清晰设计、已有工作成果）并引导你进入正确的工作流。不作任何预设假设。
 
    或者，如果你已经知道需要什么，可以直接跳转到特定技能：
-   - `/brainstorm` — 从零开始探索游戏创意
-   - `/setup-engine godot 4.6` — 如果你已经确定，配置你的引擎
-   - `/project-stage-detect` — 分析现有项目
+   - `$brainstorm` — 从零开始探索游戏创意
+   - `$setup-engine godot 4.6` — 如果你已经确定，配置你的引擎
+   - `$project-stage-detect` — 分析现有项目
 
 ## 升级指南
 
@@ -149,7 +151,7 @@
 ## 项目结构
 
 ```
-CLAUDE.md                           # 主配置文件
+AGENTS.md                           # Codex 主说明文件
 .claude/
   settings.json                     # 钩子、权限、安全规则
   agents/                           # 48 个智能体定义（Markdown + YAML frontmatter）
@@ -206,7 +208,7 @@ production/                         # 冲刺计划、里程碑、发布跟踪
 | `validate-push.sh` | `git push` | 在推送到受保护分支时发出警告 |
 | `validate-assets.sh` | 写入 `assets/` 文件 | 验证命名规范和 JSON 结构 |
 | `session-start.sh` | 会话开启 | 加载冲刺上下文和最近的 Git 活动 |
-| `detect-gaps.sh` | 会话开启 | 检测新项目（建议运行 `/start`）并在有代码/原型时检测缺失的文档 |
+| `detect-gaps.sh` | 会话开启 | 检测新项目（建议运行 `$start`）并在有代码/原型时检测缺失的文档 |
 | `pre-compact.sh` | 上下文压缩 | 保留会话进度笔记 |
 | `session-stop.sh` | 会话关闭 | 记录已完成的成就 |
 | `log-agent.sh` | 智能体生成 | 所有子智能体调用的审计跟踪 |

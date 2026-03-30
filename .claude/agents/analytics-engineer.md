@@ -2,7 +2,7 @@
 name: analytics-engineer
 description: "分析工程师 (Analytics Engineer) 负责设计遥测系统、玩家行为跟踪、A/B 测试框架和数据分析流水线。使用此智能体来进行事件跟踪设计、仪表板规范、A/B 测试设计或玩家行为分析方法。"
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

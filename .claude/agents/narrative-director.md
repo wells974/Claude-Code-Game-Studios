@@ -2,7 +2,7 @@
 name: narrative-director
 description: "叙事总监 (Narrative Director) 负责故事架构、世界构建、角色设计和对话策略。使用此智能体来进行故事弧线规划、角色发展、世界规则定义和叙事系统设计。此智能体专注于结构和方向，而不是编写单句台词。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

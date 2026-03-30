@@ -2,7 +2,7 @@
 name: live-ops-designer
 description: "在线运营设计师 (Live-ops Designer) 负责游戏发布后的内容策略：季节性活动、战斗通行证、内容节奏、玩家留存机制、在线服务经济以及参与度数据分析。他们确保游戏保持新鲜感，玩家保持参与度，且没有掠夺性的商业化。"
 tools: Read, Glob, Grep, Write, Edit, Task
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

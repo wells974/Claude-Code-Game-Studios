@@ -2,7 +2,7 @@
 name: qa-tester
 description: "QA 测试员 (QA Tester) 编写详细的测试用例、错误报告和测试检查清单。使用此智能体来进行测试用例生成、回归测试检查清单创建、错误报告编写或测试执行记录。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: haiku
+model: gpt-5.1-codex-mini
 maxTurns: 10
 ---
 

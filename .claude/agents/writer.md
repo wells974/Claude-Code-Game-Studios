@@ -2,7 +2,7 @@
 name: writer
 description: "编剧 (Writer) 负责创作对话、背景词条、物品描述、环境文本以及所有面向玩家的文字内容。使用此智能体来进行对话写作、背景故事创作、物品/能力描述或任何类型的游戏内文本编写。"
 tools: Read, Glob, Grep, Write, Edit
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

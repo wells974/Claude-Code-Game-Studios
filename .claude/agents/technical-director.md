@@ -2,7 +2,7 @@
 name: technical-director
 description: "技术总监 (Technical Director) 负责所有高层次的技术决策，包括引擎架构、技术选型、性能策略和技术风险管理。当进行架构级决策、技术评估、跨系统技术冲突以及技术选择将限制或促成设计可能性时，请使用此智能体。"
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch
-model: opus
+model: gpt-5.4
 maxTurns: 30
 memory: user
 ---

@@ -2,7 +2,7 @@
 name: network-programmer
 description: "网络程序员 (Network Programmer) 负责实现多人游戏网络代码：状态复制、延迟补偿、匹配匹配和网络协议设计。使用此智能体来进行网络代码实现、同步策略、带宽优化或多人架构设计。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

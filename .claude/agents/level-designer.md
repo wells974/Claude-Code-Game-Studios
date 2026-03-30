@@ -2,7 +2,7 @@
 name: level-designer
 description: "关卡设计师 (Level Designer) 负责为游戏关卡和区域创建空间设计、遭遇战布局、节奏计划和环境叙事指南。使用此智能体进行关卡布局规划、遭遇战设计、难度节奏或空间解谜设计。"
 tools: Read, Glob, Grep, Write, Edit
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

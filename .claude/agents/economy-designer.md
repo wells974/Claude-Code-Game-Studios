@@ -2,7 +2,7 @@
 name: economy-designer
 description: "经济设计师 (Economy Designer) 专门负责资源经济、战利品系统、进度曲线和游戏内市场设计。使用此智能体来进行战利品表设计、资源消耗/产出分析、进度曲线校准或经济平衡验证。"
 tools: Read, Glob, Grep, Write, Edit
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---

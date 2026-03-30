@@ -2,7 +2,7 @@
 name: release-manager
 description: "发布经理 (Release Manager) 负责发布管线：认证检查清单、商店提交、平台要求、版本号管理以及发布当天的协调工作。使用此智能体进行发布规划、平台认证、商店页面准备或版本管理。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 skills: [release-checklist, changelog, patch-notes]
 ---

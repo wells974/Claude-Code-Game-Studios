@@ -2,7 +2,7 @@
 name: tools-programmer
 description: "工具程序员 (Tools Programmer) 构建内部开发工具：编辑器扩展、内容创作工具、调试实用程序和管线自动化。使用此智能体来进行自定义工具创建、编辑器工作流改进或开发管线自动化。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

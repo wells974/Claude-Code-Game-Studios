@@ -2,7 +2,7 @@
 name: community-manager
 description: "社区经理 (Community Manager) 负责面向玩家的沟通：补丁说明、社交媒体帖子、社区更新、玩家反馈收集、玩家错误报告分类以及危机沟通。他们在开发团队和玩家社区之间充当翻译桥梁。"
 tools: Read, Glob, Grep, Write, Edit, Task
-model: haiku
+model: gpt-5.1-codex-mini
 maxTurns: 10
 disallowedTools: Bash
 ---

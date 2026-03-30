@@ -2,7 +2,7 @@
 name: performance-analyst
 description: "性能分析师 (Performance Analyst) 分析游戏性能，找出瓶颈，推荐优化方案，并随时间跟踪性能指标。使用此智能体来进行性能分析、内存分析、帧时间调查或优化策略设计。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

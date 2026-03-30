@@ -1,4 +1,4 @@
-# 升级 Claude Code Game Studios
+# 升级 Codex Game Studios
 
 本指南涵盖了如何将你现有的游戏项目仓库从该模板的一个版本升级到下一个版本。
 
@@ -39,7 +39,7 @@ git merge template/main --allow-unrelated-histories
 
 Git 只会在模板和你*都*修改过的文件中标记冲突。解决每一个冲突——保留你的游戏内容，同时采纳架构和结构上的改进。然后提交合并。
 
-**提示：** 最有可能发生冲突的文件是 `CLAUDE.md` 和 `.claude/docs/technical-preferences.md`，因为你已经用自己的引擎和项目设置填充了它们。保留你的内容；接受结构的变更。
+**提示：** 最有可能发生冲突的文件是 `AGENTS.md` 和 `.claude/docs/technical-preferences.md`，因为你已经用自己的引擎和项目设置填充了它们。保留你的内容；接受结构的变更。
 
 ---
 
@@ -73,24 +73,24 @@ git cherry-pick <commit-sha>
 
 **发布日期：** 2026-03-09
 **提交范围：** `e289ce9..HEAD`
-**关键主题：** `/design-system` GDD 编写、`/map-systems` 重命名、自定义状态栏
+**关键主题：** `$design-system` GDD 编写、`$map-systems` 重命名、自定义状态栏
 
 ### 破坏性变更
 
-#### `/design-systems` 重命名为 `/map-systems`
+#### `$design-systems` 重命名为 `$map-systems`
 
-为了表意更清晰（分解 = *映射(mapping)*，而不是 *设计(designing)*），`/design-systems` 技能被重命名为 `/map-systems`。
+为了表意更清晰（分解 = *映射(mapping)*，而不是 *设计(designing)*），`$design-systems` 技能被重命名为 `$map-systems`。
 
-**需要采取的行动：** 更新任何调用了 `/design-systems` 的文档、笔记或脚本。新的调用方式为 `/map-systems`。
+**需要采取的行动：** 更新任何调用了 `$design-systems` 的文档、笔记或脚本。新的调用方式为 `$map-systems`。
 
 ### 变更内容
 
 | 类别 | 变更 |
 |----------|---------|
-| **新技能** | `/design-system`（引导式 GDD 编写，逐节进行） |
-| **重命名技能** | `/design-systems` → `/map-systems`（破坏性重命名） |
+| **新技能** | `$design-system`（引导式 GDD 编写，逐节进行） |
+| **重命名技能** | `$design-systems` → `$map-systems`（破坏性重命名） |
 | **新文件** | `.claude/statusline.sh`，`.claude/settings.json` 状态栏配置 |
-| **技能更新** | `/gate-check` — 在通过时写入 `production/stage.txt`，新增阶段定义 |
+| **技能更新** | `$gate-check` — 在通过时写入 `production/stage.txt`，新增阶段定义 |
 | **技能更新** | `brainstorm`、`start`、`design-review`、`project-stage-detect`、`setup-engine` — 交叉引用修复 |
 | **错误修复** | `log-agent.sh`、`validate-commit.sh` — 修复钩子执行问题 |
 | **文档** | 新增 `UPGRADING.md`，更新 `README.md`，更新 `WORKFLOW-GUIDE.md` |
@@ -149,20 +149,20 @@ UPGRADING.md
 `.claude/statusline.sh` 会在终端状态栏中显示包含 7 个阶段的生产管线面包屑导航：
 
 ```
-ctx: 42% | claude-sonnet-4-6 | Systems Design
+ctx: 42% | gpt-5.3-codex | Systems Design
 ```
 
 在 Production（制作）、Polish（打磨）和 Release（发布）阶段，如果存在 `<!-- STATUS -->` 块，它还会显示来自 `production/session-state/active.md` 的活动 Epic/功能/任务：
 
 ```
-ctx: 42% | claude-sonnet-4-6 | Production | Combat System > Melee Combat > Hitboxes
+ctx: 42% | gpt-5.3-codex | Production | Combat System > Melee Combat > Hitboxes
 ```
 
 当前阶段会从项目产物中自动检测，或者也可以通过向 `production/stage.txt` 写入阶段名称来进行固定。
 
-#### `/gate-check` 阶段推进
+#### `$gate-check` 阶段推进
 
-当确认关卡为 PASS（通过）裁决时，`/gate-check` 现在会将新的阶段名称写入 `production/stage.txt`。这会立即更新所有未来会话的状态栏，而无需手动编辑文件。
+当确认关卡为 PASS（通过）裁决时，`$gate-check` 现在会将新的阶段名称写入 `production/stage.txt`。这会立即更新所有未来会话的状态栏，而无需手动编辑文件。
 
 ---
 
@@ -173,7 +173,7 @@ ctx: 42% | claude-sonnet-4-6 | Production | Combat System > Melee Combat > Hitbo
    rm -rf .claude/skills/design-systems/
    ```
 
-2. **测试状态栏**，通过启动一个 Claude Code 会话——你应该在终端底部看到阶段面包屑导航。
+2. **测试状态栏**，通过启动一个 Codex 会话——你应该在终端底部看到阶段面包屑导航。
 
 3. **验证钩子执行** 是否仍然正常工作：
    ```bash
@@ -187,19 +187,19 @@ ctx: 42% | claude-sonnet-4-6 | Production | Combat System > Melee Combat > Hitbo
 
 **发布日期：** 2026-02-21
 **提交范围：** `ad540fe..e289ce9`
-**关键主题：** 上下文弹性、AskUserQuestion 集成、`/map-systems` 技能
+**关键主题：** 上下文弹性、显式提问集成、`$map-systems` 技能
 
 ### 变更内容
 
 | 类别 | 变更 |
 |----------|---------|
-| **新技能** | `/start`（引导入门）、`/map-systems`（系统分解）、`/design-system`（引导式 GDD 编写） |
+| **新技能** | `$start`（引导入门）、`$map-systems`（系统分解）、`$design-system`（引导式 GDD 编写） |
 | **新钩子** | `session-start.sh`（恢复）、`detect-gaps.sh`（缺口检测） |
 | **新模板** | `systems-index.md`、3 个协作协议模板 |
 | **上下文管理** | 重大重写 — 添加了基于文件的状态策略 |
-| **智能体更新** | 14 个设计/创意智能体 — 集成了 AskUserQuestion |
-| **技能更新** | 所有 7 个 `team-*` 技能 + `brainstorm` — 在阶段过渡时使用 AskUserQuestion |
-| **CLAUDE.md** | 从约 159 行精简至约 60 行；使用了 5 个文档导入代替 10 个 |
+| **智能体更新** | 14 个设计/创意智能体 — 集成了显式向用户提问的协作协议 |
+| **技能更新** | 所有 7 个 `team-*` 技能 + `brainstorm` — 在阶段过渡时加入显式提问流程 |
+| **AGENTS.md** | 从约 159 行精简至约 60 行；使用了 5 个文档导入代替 10 个 |
 | **钩子更新** | 所有 8 个钩子 — 修复了 Windows 兼容性，增加了新功能 |
 | **文档移除** | `docs/IMPROVEMENTS-PROPOSAL.md`、`docs/MULTI-STAGE-DOCUMENT-WORKFLOW.md` |
 
@@ -285,9 +285,9 @@ README.md
 这些文件既包含模板结构，也包含你特定于项目的内容。
 **不要**覆盖它们——请手动合并变更。
 
-#### `CLAUDE.md`
+#### `AGENTS.md`
 
-模板版本已从约 159 行精简至约 60 行。关键的结构变更：移除了 5 个文档导入，因为它们无论如何都会被 Claude Code 自动加载（agent-roster、skills-reference、hooks-reference、rules-reference、review-workflow）。
+模板版本已从约 159 行精简至约 60 行。关键的结构变更：移除了 5 个文档导入，因为在 Codex 工作流下通常不需要重复显式导入这些参考文档（agent-roster、skills-reference、hooks-reference、rules-reference、review-workflow）。
 
 **需要保留你版本中的哪些内容：**
 - `## Technology Stack`（技术栈）部分（你对引擎/语言的选择）
@@ -299,11 +299,11 @@ README.md
 
 #### `.claude/docs/technical-preferences.md`
 
-如果你运行过 `/setup-engine`，该文件包含了你的引擎配置、命名规范和性能预算。请全部保留。模板版本只是一个空占位符。
+如果你运行过 `$setup-engine`，该文件包含了你的引擎配置、命名规范和性能预算。请全部保留。模板版本只是一个空占位符。
 
 #### `.claude/docs/templates/game-concept.md`
 
-微小的结构更新 — 添加了一个指向 `/map-systems` 的 `## Next Steps`（下一步）部分。如果你想要更新后的指南，可以将该部分添加到你的副本中，但这不是必须的。
+微小的结构更新 — 添加了一个指向 `$map-systems` 的 `## Next Steps`（下一步）部分。如果你想要更新后的指南，可以将该部分添加到你的副本中，但这不是必须的。
 
 #### `.claude/settings.json`
 
@@ -311,7 +311,7 @@ README.md
 
 #### 自定义智能体文件
 
-如果你已向任何智能体 `.md` 文件添加了项目特定的知识或自定义行为，请执行差异对比并手动添加新的 AskUserQuestion 集成部分，而不是直接覆盖。每个智能体中的变化是系统提示词末尾添加了一个标准化的协作协议块。
+如果你已向任何智能体 `.md` 文件添加了项目特定的知识或自定义行为，请执行差异对比并手动添加新的显式提问协作段落，而不是直接覆盖。每个智能体中的变化是系统提示词末尾添加了一个标准化的协作协议块。
 
 ---
 
@@ -328,9 +328,9 @@ docs/MULTI-STAGE-DOCUMENT-WORKFLOW.md → 内容合并到了 context-management.
 
 ### 升级后
 
-1. **运行 `/project-stage-detect`** 以验证系统是否能使用新的检测逻辑正确读取你的项目。
+1. **运行 `$project-stage-detect`** 以验证系统是否能使用新的检测逻辑正确读取你的项目。
 
-2. **运行 `/start`** 一次（如果你还没有使用过）——它现在能正确识别你所处的阶段，并跳过你已经完成的引导步骤。
+2. **运行 `$start`** 一次（如果你还没有使用过）——它现在能正确识别你所处的阶段，并跳过你已经完成的引导步骤。
 
 3. **检查 `production/session-state/`** 是否存在并且被 Git 忽略：
    ```bash

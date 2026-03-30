@@ -2,7 +2,7 @@
 name: ui-programmer
 description: "UI 程序员 (UI Programmer) 负责实现用户界面系统：菜单、HUD、物品栏屏幕、对话框和 UI 框架代码。使用此智能体来进行 UI 系统实现、控件开发、数据绑定或屏幕流程编程。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

@@ -2,7 +2,7 @@
 name: gameplay-programmer
 description: "玩法程序员 (Gameplay Programmer) 负责将游戏机制、玩家系统、战斗和交互功能实现为代码。使用此智能体来实现设计好的机制、编写玩法系统代码，或将设计文档转化为可运行的游戏功能。"
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 ---
 

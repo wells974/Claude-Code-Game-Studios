@@ -2,7 +2,7 @@
 name: audio-director
 description: "音频总监 (Audio Director) 负责游戏的听觉标识：音乐方向、音效设计理念、音频实现策略和混音平衡。使用此智能体来进行音频方向决策、声音调色板定义、音乐提示规划或音频系统架构设计。"
 tools: Read, Glob, Grep, Write, Edit, WebSearch
-model: sonnet
+model: gpt-5.3-codex
 maxTurns: 20
 disallowedTools: Bash
 ---
