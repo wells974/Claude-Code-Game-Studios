@@ -6,10 +6,10 @@
 
 本仓库是一个面向游戏开发的 AI 工作室模板，不是可直接编译的应用。它提供：
 
-- 48 个按工作室层级组织的智能体定义
+- 49 个按工作室层级组织的智能体定义
 - 37 个面向常见生产流程的技能工作流
 - 一组 hook、rule、模板与参考文档
-- 适用于 Godot、Unity、Unreal 的引擎专家体系
+- 适用于 Godot、Cocos Creator、Unity、Unreal 的引擎专家体系
 
 核心配置位于 `.claude/`，当前目录命名仍然沿用历史结构，但仓库的实际使用目标已经转向 Codex。
 
@@ -29,7 +29,7 @@
 核心配置位于 `.claude/`：
 
 - `.claude/agents/`：角色定义
-- `.claude/skills/<name>/SKILL.md`：技能工作流
+- `.agents/skills/<name>/SKILL.md`：技能工作流
 - `.claude/hooks/`：会话、提交、推送与资产校验脚本
 - `.claude/rules/`：基于路径的规范
 - `.claude/docs/`：详细说明、模板和参考资料
@@ -51,6 +51,7 @@
 引擎专家覆盖：
 
 - `godot-specialist`：Godot 4
+- `cocos-specialist`：Cocos Creator 3.8
 - `unity-specialist`：Unity
 - `unreal-specialist`：Unreal Engine 5
 
@@ -60,8 +61,8 @@
 
 创建项目实例时，请尽快明确以下内容，并同步到相关文档：
 
-- 引擎：Godot 4 / Unity / Unreal Engine 5
-- 语言：GDScript / C# / C++ / Blueprint
+- 引擎：Godot 4 / Cocos Creator 3.8 / Unity / Unreal Engine 5
+- 语言：GDScript / TypeScript / JavaScript / C# / C++ / Blueprint
 - 版本控制：Git，默认主干开发
 - 构建系统：由所选引擎决定
 - 资产流水线：由所选引擎和团队工具决定
@@ -125,4 +126,3 @@
 
 - 除非用户明确要求其他语言，否则默认使用简体中文回复
 - 如无特别要求，优先保持答复简洁、可执行、可核查
-

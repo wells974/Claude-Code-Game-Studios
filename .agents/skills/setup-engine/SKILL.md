@@ -31,24 +31,24 @@ allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Task
 1. **什么类型的游戏？**（2D、3D 还是两者都有？）
 2. **什么平台？**（PC、移动端、主机、网页？）
 3. **团队规模和经验？**（单人新手、单人老手、小团队？）
-4. **有任何强烈的语言偏好吗？**（GDScript、C#、C++、可视化脚本？）
+4. **有任何强烈的语言偏好吗？**（TypeScript、GDScript、C#、C++、可视化脚本？）
 5. **引擎许可预算？**（只考虑免费，还是可以接受商业许可？）
 
 ### 给出建议
 
 使用此决策矩阵：
 
-| 因素 | Godot 4 | Unity | Unreal Engine 5 |
-|--------|---------|-------|-----------------|
-| **最适合** | 2D 游戏，小型 3D，单人/小团队 | 移动端，中等规模 3D，跨平台 | AAA 级 3D，照片级真实，大团队 |
-| **语言** | GDScript (+ C#, 通过扩展支持 C++) | C# | C++ / Blueprint (蓝图) |
-| **成本** | 免费，MIT 许可证 | 收入阈值以下免费 | 收入阈值以下免费，之后 5% 分成 |
-| **学习曲线** | 平缓 | 中等 | 陡峭 |
-| **2D 支持** | 极佳（原生） | 良好（但本质是 3D 引擎） | 可能但不理想 |
-| **3D 质量上限** | 良好（快速改进中） | 非常好 | 业界最佳 |
-| **Web 导出** | 是（原生） | 是（有限制） | 否 |
-| **主机导出** | 通过第三方 | 是（需要许可证） | 是 |
-| **开源** | 是 | 否 | 源码可用 |
+| 因素 | Godot 4 | Cocos Creator | Unity | Unreal Engine 5 |
+|--------|---------|---------------|-------|-----------------|
+| **最适合** | 2D 游戏，小型 3D，单人/小团队 | 移动端、网页、小游戏、2D / 2.5D、中小团队 | 移动端，中等规模 3D，跨平台 | AAA 级 3D，照片级真实，大团队 |
+| **语言** | GDScript (+ C#, 通过扩展支持 C++) | TypeScript / JavaScript | C# | C++ / Blueprint (蓝图) |
+| **成本** | 免费，MIT 许可证 | 免费，开源 | 收入阈值以下免费 | 收入阈值以下免费，之后 5% 分成 |
+| **学习曲线** | 平缓 | 平缓到中等 | 中等 | 陡峭 |
+| **2D 支持** | 极佳（原生） | 极佳（工作流成熟） | 良好（但本质是 3D 引擎） | 可能但不理想 |
+| **3D 质量上限** | 良好（快速改进中） | 良好（轻量 3D、风格化项目） | 非常好 | 业界最佳 |
+| **Web 导出** | 是（原生） | 是（强项） | 是（有限制） | 否 |
+| **移动平台** | 良好 | 极强 | 极强 | 良好 |
+| **开源** | 是 | 是 | 否 | 源码可用 |
 
 展示前 1-2 个推荐，并说明与用户回答相关的理由。
 让用户选择 —— 永远不要强迫推荐。
@@ -78,6 +78,14 @@ allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Task
 - **资产管线 (Asset Pipeline)**: Godot 导入系统 + 自定义资源管线
 ```
 
+**对于 Cocos Creator:**
+```markdown
+- **引擎 (Engine)**: Cocos Creator [版本]
+- **语言 (Language)**: TypeScript (主要), JavaScript (兼容)
+- **构建系统 (Build System)**: Cocos Creator Build Pipeline + 原生平台模板
+- **资产管线 (Asset Pipeline)**: Asset Manager + Asset Bundle + Prefab/Scene 工作流
+```
+
 **对于 Unity:**
 ```markdown
 - **引擎 (Engine)**: Unity [版本]
@@ -98,7 +106,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Task
 
 ## 5. 填充技术偏好
 
-更新 AGENTS.md 后，使用特定于引擎的默认值创建或更新 `.Codex/docs/technical-preferences.md`。先读取现有模板，然后填入：
+更新 AGENTS.md 后，使用特定于引擎的默认值创建或更新 `.claude/docs/technical-preferences.md`。先读取现有模板，然后填入：
 
 ### 引擎和语言部分 (Engine & Language)
 - 填入在第 4 步中所选的引擎信息
@@ -112,6 +120,14 @@ allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Task
 - 文件: snake_case 匹配类名 (例如 `player_controller.gd`)
 - 场景: PascalCase 匹配根节点 (例如 `PlayerController.tscn`)
 - 常量: UPPER_SNAKE_CASE (全大写蛇形, 例如 `MAX_HEALTH`)
+
+**对于 Cocos Creator (TypeScript):**
+- 类 / 组件: PascalCase (例如 `PlayerController`)
+- 变量 / 方法: camelCase (例如 `moveSpeed`, `takeDamage()`)
+- 私有序列化字段: _camelCase (例如 `_moveSpeed`)
+- 文件: kebab-case (例如 `player-controller.ts`)
+- Prefab / 场景: PascalCase 或按功能分目录管理
+- 常量: UPPER_SNAKE_CASE
 
 **对于 Unity (C#):**
 - 类: PascalCase (大驼峰, 例如 `PlayerController`)
@@ -149,6 +165,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Task
 **已知的近似覆盖范围**（随模型变化更新此内容）：
 - LLM 知识截止日期: **2025年5月**
 - Godot: 训练数据可能覆盖到 ~4.3
+- Cocos Creator: 训练数据可能覆盖到 ~3.7 / 早期 3.8
 - Unity: 训练数据可能覆盖到 ~2023.x / 早期的 6000.x
 - Unreal: 训练数据可能覆盖到 ~5.3 / 早期的 5.4
 

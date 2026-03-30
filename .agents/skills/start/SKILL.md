@@ -20,7 +20,7 @@ allowed-tools: Read, Glob, Grep, AskUserQuestion
 **不要**主动显示这些结果 — 它们为你的建议提供依据，而不是作为对话的开场白。
 
 检查：
-- **引擎已配置？** 读取 `.Codex/docs/technical-preferences.md`。如果 Engine 字段包含 `[TO BE CONFIGURED]`，则说明引擎未设置。
+- **引擎已配置？** 读取 `.claude/docs/technical-preferences.md`。如果 Engine 字段包含 `[TO BE CONFIGURED]`，则说明引擎未设置。
 - **游戏概念存在？** 检查是否存在 `design/gdd/game-concept.md`。
 - **源代码存在？** 使用 glob 搜索 `src/` 中的源文件 (`*.gd`, `*.cs`, `*.cpp`, `*.h`, `*.rs`, `*.py`, `*.js`, `*.ts`)。
 - **原型存在？** 检查 `prototypes/` 中的子目录。

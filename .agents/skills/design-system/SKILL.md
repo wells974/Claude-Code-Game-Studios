@@ -73,7 +73,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite
 
 一旦用户确认，**立即**创建带有空章节标题的 GDD 文件。这确保了增量写入有目标。
 
-使用 `.Codex/docs/templates/game-design-document.md` 中的模板结构：
+使用 `.claude/docs/templates/game-design-document.md` 中的模板结构：
 
 ```markdown
 # [系统名称]

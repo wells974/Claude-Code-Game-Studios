@@ -2,7 +2,7 @@
 
 ## 这是什么？
 
-这是一个专为游戏开发设计的、完整的 Claude Code 智能体架构。它将 48 个专门的 AI 智能体组织成一个工作室层级结构，模拟了真实的游戏开发团队，具有明确的职责、委派规则和协调协议。它包含针对 Godot、Unity 和 Unreal 的引擎专家智能体 —— 每个引擎都有专门负责主要引擎子系统的子专家。所有的设计智能体和模板都基于成熟的游戏设计理论（MDA 框架、自我决定理论、心流状态、Bartle 玩家类型）。请使用与您项目匹配的引擎集合。
+这是一个专为游戏开发设计的、完整的 Claude Code 智能体架构。它将 49 个专门的 AI 智能体组织成一个工作室层级结构，模拟了真实的游戏开发团队，具有明确的职责、委派规则和协调协议。它包含针对 Godot、Cocos Creator、Unity 和 Unreal 的引擎专家智能体 —— 每个引擎都有专门负责主要引擎子系统的子专家，Cocos 目前提供主管级专家。所有的设计智能体和模板都基于成熟的游戏设计理论（MDA 框架、自我决定理论、心流状态、Bartle 玩家类型）。请使用与您项目匹配的引擎集合。
 
 ## 如何使用
 
@@ -48,6 +48,7 @@
 | 检查无障碍合规性 | `accessibility-specialist` |
 | 获取 Unreal 引擎建议 | `unreal-specialist` |
 | 获取 Unity 建议 | `unity-specialist` |
+| 获取 Cocos Creator 建议 | `cocos-specialist` |
 | 获取 Godot 建议 | `godot-specialist` |
 | 设计 GAS 能力/效果 | `ue-gas-specialist` |
 | 定义 BP/C++ 边界 | `ue-blueprint-specialist` |
@@ -156,7 +157,7 @@
    - 生成 3 个概念，帮助您选择一个，定义核心循环和支柱
    - 生成游戏概念文档并推荐引擎
 2. **设置引擎** — 运行 `/setup-engine` (使用头脑风暴推荐的引擎)
-   - 配置 CLAUDE.md，检测知识盲区，填充参考文档
+   - 配置 AGENTS.md，检测知识盲区，填充参考文档
    - 创建包含命名约定、性能预算和引擎特定默认值的 `.claude/docs/technical-preferences.md`
    - 如果引擎版本比 LLM 的训练数据新，它会从网络获取当前文档，以便智能体建议正确的 API
 3. **验证概念** — 运行 `/design-review design/gdd/game-concept.md`
@@ -199,11 +200,12 @@
 ## 文件结构参考
 
 ```
-CLAUDE.md                          -- 主配置 (先阅读此文件, ~60行)
+AGENTS.md                          -- 主配置 (先阅读此文件)
+.agents/
+  skills/                          -- 37 个 slash 命令定义 (YAML frontmatter)
 .claude/
   settings.json                    -- Claude Code 钩子和项目设置
-  agents/                          -- 48 个智能体定义 (YAML frontmatter)
-  skills/                          -- 37 个 slash 命令定义 (YAML frontmatter)
+  agents/                          -- 49 个智能体定义 (YAML frontmatter)
   hooks/                           -- 8 个由 settings.json 连接的钩子脚本 (.sh)
   rules/                           -- 11 个特定路径的规则文件
   docs/

@@ -2,7 +2,7 @@
 
 > **如何使用智能体架构从零开始开发并发布一款游戏。**
 >
-> 本指南将引导你完成使用 48 个智能体系统、37 个斜杠命令和自动化钩子的游戏开发的每个阶段。它假设你已经安装了 Claude Code 并且正在从项目根目录进行工作。
+> 本指南将引导你完成使用 49 个智能体系统、37 个斜杠命令和自动化钩子的游戏开发的每个阶段。它假设你已经安装了 Claude Code 并且正在从项目根目录进行工作。
 
 ---
 
@@ -67,14 +67,14 @@ cd my-game
 
 **`/setup-engine` 的作用：**
 
-- 在 `CLAUDE.md` 中固定引擎和版本
+- 在 `AGENTS.md` 中固定引擎和版本
 - 使用命名规范、性能预算和引擎特定的默认值填充 `.claude/docs/technical-preferences.md`
 - 检测知识空白（引擎版本比大语言模型训练数据更新），并从网络获取当前文档，以便智能体提出正确的 API 建议
 - 在 `docs/engine-reference/` 中创建版本固定的参考文档
 
-**为什么这很重要：** 一旦你设置了引擎，系统就知道要使用哪些引擎专家智能体。如果你选择 Godot，像 `godot-specialist`、`godot-gdscript-specialist` 和 `godot-shader-specialist` 这样的智能体将成为你的首选专家。Unity 和 Unreal 专家仍然可用，但不会是首选。
+**为什么这很重要：** 一旦你设置了引擎，系统就知道要使用哪些引擎专家智能体。如果你选择 Godot，像 `godot-specialist`、`godot-gdscript-specialist` 和 `godot-shader-specialist` 这样的智能体将成为你的首选专家；如果你选择 Cocos Creator，则 `cocos-specialist` 会成为首选引擎顾问。其他引擎专家仍然可用，但不会是首选。
 
-> **手动替代方案：** 如果你愿意，也可以直接编辑 `CLAUDE.md` 中的技术栈 (Technology Stack) 部分。
+> **手动替代方案：** 如果你愿意，也可以直接编辑 `AGENTS.md` 中的技术栈 (Technology Stack) 部分。
 
 ### 步骤 0.3：验证钩子是否正常工作
 
@@ -92,7 +92,7 @@ Recent commits:
 
 ### 步骤 0.4：创建你的目录结构
 
-`CLAUDE.md` 中列出的目录尚未全部存在。根据需要创建它们 -- 系统期望这样的布局：
+`AGENTS.md` 中列出的目录尚未全部存在。根据需要创建它们 -- 系统期望这样的布局：
 
 ```
 src/                  # 游戏源代码
@@ -1570,6 +1570,7 @@ git push origin main --tags
 | 审计安全 | `security-engineer` | 3 |
 | 与玩家沟通 | `community-manager` | 3 |
 | Godot 特定帮助 | `godot-specialist` | 3 |
+| Cocos Creator 特定帮助 | `cocos-specialist` | 3 |
 | Unity 特定帮助 | `unity-specialist` | 3 |
 | Unreal 特定帮助 | `unreal-specialist` | 3 |
 

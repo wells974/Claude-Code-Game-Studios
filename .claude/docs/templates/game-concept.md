@@ -210,7 +210,7 @@ MDA (机制-动态-美学 / Mechanics-Dynamics-Aesthetics) 框架确保我们从
 
 | 考虑因素 | 评估 |
 | ---- | ---- |
-| **推荐引擎** | [Godot / Unity / Unreal 以及原因 — 考虑范围，团队专长，目标平台] |
+| **推荐引擎** | [Godot / Cocos Creator / Unity / Unreal 以及原因 — 考虑范围，团队专长，目标平台] |
 | **关键技术挑战** | [这款游戏在技术上有什么难点？] |
 | **美术风格** | [像素 / 2D / 2.5D / 3D风格化 / 3D写实] |
 | **美术管线复杂度** | [低 (资产商店 + 修改) / 中 (自定义 2D) / 高 (自定义 3D)] |
@@ -279,7 +279,7 @@ MDA (机制-动态-美学 / Mechanics-Dynamics-Aesthetics) 框架确保我们从
 ## 下一步 (Next Steps)
 
 - [ ] 获得 creative-director 的概念批准
-- [ ] 根据引擎选择填写 CLAUDE.md 技术栈 (`/setup-engine`)
+- [ ] 根据引擎选择填写 AGENTS.md 技术栈 (`/setup-engine`)
 - [ ] 创建游戏支柱文档 (`/design-review` 进行验证)
 - [ ] 将概念分解为系统 (`/map-systems` — 映射依赖，分配优先级，指导每个系统的 GDD 编写)
 - [ ] 创建第一个架构决策记录 (`/architecture-decision`)

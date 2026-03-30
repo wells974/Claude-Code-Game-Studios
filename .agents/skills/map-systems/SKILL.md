@@ -30,7 +30,7 @@ allowed-tools: Read, Glob, Grep, Write
    - **Beta (P2)**：内容缩放、进度、元游戏。
    - **Polish (P3)**：成就、高级设置、可有可无的功能。
 
-6. **生成系统映射**，如果尚不存在，则使用 `.Codex/docs/templates/systems-index.md` 模板：
+6. **生成系统映射**，如果尚不存在，则使用 `.claude/docs/templates/systems-index.md` 模板：
 
 ```markdown
 # 游戏系统索引

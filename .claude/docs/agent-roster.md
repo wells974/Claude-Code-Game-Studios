@@ -55,6 +55,7 @@
 | ---- | ---- | ---- | ---- |
 | `unreal-specialist` (UE 专家) | Unreal Engine 5 | gpt-5.3-codex | Blueprint vs C++ 决策、GAS 概述、UE 子系统、Unreal 优化 |
 | `unity-specialist` (Unity 专家) | Unity | gpt-5.3-codex | MonoBehaviour vs DOTS 决策、Addressables、URP/HDRP、Unity 优化 |
+| `cocos-specialist` (Cocos 专家) | Cocos Creator 3.8 | gpt-5.3-codex | TypeScript 组件化、Asset Bundle、Widget/SafeArea、Web/移动发布 |
 | `godot-specialist` (Godot 专家) | Godot 4 | gpt-5.3-codex | GDScript 模式、节点/场景架构、信号、Godot 优化 |
 
 ### Unreal Engine 子专家

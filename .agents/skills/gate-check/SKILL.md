@@ -68,7 +68,7 @@ allowed-tools: Read, Glob, Grep, Bash, Write
 
 **所需工件:**
 - [ ] 已选择引擎（AGENTS.md 技术栈不是 `[CHOOSE]`）
-- [ ] 已配置技术偏好（已填充 `.Codex/docs/technical-preferences.md`）
+- [ ] 已配置技术偏好（已填充 `.claude/docs/technical-preferences.md`）
 - [ ] 在 `docs/architecture/` 中至少有 1 个架构决策记录 (ADR)
 - [ ] 引擎参考文档存在于 `docs/engine-reference/` 中
 

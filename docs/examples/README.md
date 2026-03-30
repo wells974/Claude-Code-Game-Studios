@@ -194,4 +194,4 @@
 - **完整的原则文档:** [docs/COLLABORATIVE-DESIGN-PRINCIPLE.md](../COLLABORATIVE-DESIGN-PRINCIPLE.md)
 - **工作流指南:** [docs/WORKFLOW-GUIDE.md](../WORKFLOW-GUIDE.md)
 - **智能体花名册:** [.claude/docs/agent-roster.md](../../.claude/docs/agent-roster.md)
-- **CLAUDE.md (协作协议):** [CLAUDE.md](../../CLAUDE.md#collaboration-protocol)
+- **AGENTS.md (协作协议):** [AGENTS.md](../../AGENTS.md)

@@ -3,14 +3,14 @@
   <p align="center">
     将单次的 Codex 会话转变为一个完整的游戏开发工作室。
     <br />
-    48 个智能体。37 个工作流。一个协同工作的 AI 团队。
+    49 个智能体。37 个工作流。一个协同工作的 AI 团队。
   </p>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
-  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-48-blueviolet" alt="48 Agents"></a>
-  <a href=".claude/skills"><img src="https://img.shields.io/badge/skills-37-green" alt="37 Skills"></a>
+  <a href=".claude/agents"><img src="https://img.shields.io/badge/agents-49-blueviolet" alt="49 Agents"></a>
+  <a href=".agents/skills"><img src="https://img.shields.io/badge/skills-37-green" alt="37 Skills"></a>
   <a href=".claude/hooks"><img src="https://img.shields.io/badge/hooks-8-orange" alt="8 Hooks"></a>
   <a href=".claude/rules"><img src="https://img.shields.io/badge/rules-11-red" alt="11 Rules"></a>
   <a href="https://openai.com/codex/get-started/"><img src="https://img.shields.io/badge/built%20for-Codex-10a37f" alt="Built for Codex"></a>
@@ -23,7 +23,7 @@
 
 用 AI 独立开发游戏非常强大——但单一的聊天会话缺乏结构。没有人阻止你硬编码魔法数字、跳过设计文档或编写意大利面条式的代码。没有 QA 检查，没有设计评审，也没有人问“这真的符合游戏的愿景吗？”
 
-**Codex Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 48 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
+**Codex Game Studios** 通过为你的 AI 会话提供真实工作室的结构来解决这个问题。你得到的不再是一个通用的助手，而是 49 个专门的智能体，它们按照工作室的层级组织——守护愿景的总监，负责各自领域的部门主管，以及执行具体工作的专家。每个智能体都有明确的职责、升级路径和质量把控关卡。
 
 结果是：你仍然做每一个决定，但现在你拥有了一个团队，他们会提出正确的问题，及早发现错误，并使你的项目从最初的头脑风暴到最终发布都保持井井有条。
 
@@ -82,11 +82,12 @@
 
 ### 引擎专家
 
-该模板包含适用于三大主流引擎的智能体集。请使用与你的项目相匹配的集合：
+该模板包含适用于四类常用引擎的智能体集。请使用与你的项目相匹配的集合：
 
 | 引擎 | 主管智能体 | 子领域专家 |
 |--------|-----------|-----------------|
 | **Godot 4** | `godot-specialist` | GDScript, Shaders, GDExtension |
+| **Cocos Creator 3.8 LTS** | `cocos-specialist` | TypeScript 组件化, Asset Bundle, Widget/SafeArea, Web/移动发布 |
 | **Unity** | `unity-specialist` | DOTS/ECS, Shaders/VFX, Addressables, UI Toolkit |
 | **Unreal Engine 5** | `unreal-specialist` | GAS, Blueprints, Replication, UMG/CommonUI |
 
@@ -152,10 +153,11 @@
 
 ```
 AGENTS.md                           # Codex 主说明文件
+.agents/
+  skills/                           # 37 个斜杠命令（每个技能一个子目录）
 .claude/
   settings.json                     # 钩子、权限、安全规则
-  agents/                           # 48 个智能体定义（Markdown + YAML frontmatter）
-  skills/                           # 37 个斜杠命令（每个技能一个子目录）
+  agents/                           # 49 个智能体定义（Markdown + YAML frontmatter）
   hooks/                            # 8 个钩子脚本（Bash，跨平台）
   rules/                            # 11 个基于路径的编码标准
   docs/

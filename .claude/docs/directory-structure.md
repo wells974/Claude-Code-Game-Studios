@@ -2,8 +2,10 @@
 
 ```text
 /
-├── CLAUDE.md                    # 主配置文件
-├── .claude/                     # 智能体定义、技能、钩子、规则、文档
+├── AGENTS.md                    # 主配置文件
+├── .agents/                     # 技能定义
+│   └── skills/                  # 斜杠命令 / 技能工作流
+├── .claude/                     # 智能体定义、钩子、规则、文档
 ├── src/                         # 游戏源代码 (core, gameplay, ai, networking, ui, tools)
 ├── assets/                      # 游戏资产 (art, audio, vfx, shaders, data)
 ├── design/                      # 游戏设计文档 (gdd, narrative, levels, balance)

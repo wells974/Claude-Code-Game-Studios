@@ -154,7 +154,7 @@ allowed-tools: Read, Glob, Grep, Write, WebSearch, AskUserQuestion
 
 ---
 
-4. **生成游戏概念文档**，使用 `.Codex/docs/templates/game-concept.md` 处的模板。填写头脑风暴对话中的所有部分，包括 MDA 分析、玩家动机概况和心流状态设计部分。
+4. **生成游戏概念文档**，使用 `.claude/docs/templates/game-concept.md` 处的模板。填写头脑风暴对话中的所有部分，包括 MDA 分析、玩家动机概况和心流状态设计部分。
 
 5. **保存到** `design/gdd/game-concept.md`，根据需要创建目录。
 

@@ -82,7 +82,7 @@ allowed-tools: Read, Glob, Grep, Bash
 
 ### 4. 生成阶段报告
 
-使用模板：`.Codex/docs/templates/project-stage-report.md`
+使用模板：`.claude/docs/templates/project-stage-report.md`
 
 **报告结构**：
 ```markdown
